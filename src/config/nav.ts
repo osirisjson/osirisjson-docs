@@ -34,22 +34,22 @@ export const navEntries: NavEntry[] = [
 				items: [
 					{
 						label: 'The manifesto',
-						href: `${ORG_SITE}/en/commitments/manifesto`,
+						href: `${ORG_SITE}/commitments/manifesto/`,
 						target: '_blank',
 					},
-					{ label: 'Security', href: `${ORG_SITE}/en/commitments/security`, target: '_blank' },
-					{ label: 'Roadmap', href: `${ORG_SITE}/en/commitments/roadmap`, target: '_blank' },
+					{ label: 'Security', href: `${ORG_SITE}/commitments/security/`, target: '_blank' },
+					{ label: 'Roadmap', href: `${ORG_SITE}/commitments/roadmap/`, target: '_blank' },
 					{
 						label: 'Maintainers',
-						href: `${ORG_SITE}/en/commitments/maintainers`,
+						href: `${ORG_SITE}/commitments/maintainers/`,
 						target: '_blank',
 					},
 					{
 						label: 'Code of conduct',
-						href: `${ORG_SITE}/en/commitments/codeofconduct`,
+						href: `${ORG_SITE}/commitments/codeofconduct/`,
 						target: '_blank',
 					},
-					{ label: 'Governance', href: `${ORG_SITE}/en/commitments/governance`, target: '_blank' },
+					{ label: 'Governance', href: `${ORG_SITE}/commitments/governance/`, target: '_blank' },
 				],
 			},
 		],
@@ -64,7 +64,7 @@ export const navEntries: NavEntry[] = [
 				items: [
 					{
 						label: 'Specification Reference',
-						href: `${ORG_SITE}/en/specification`,
+						href: `${ORG_SITE}/specification/v1.0/`,
 						target: '_blank',
 					},
 					{
@@ -74,7 +74,7 @@ export const navEntries: NavEntry[] = [
 					},
 					{
 						label: 'Media kit',
-						href: `${ORG_SITE}/en/media-kit`,
+						href: `${ORG_SITE}/media-kit/`,
 						target: '_blank',
 					},
 					{
@@ -94,6 +94,6 @@ export const navEntries: NavEntry[] = [
 	{
 		type: 'link',
 		label: 'Newsroom',
-		href: `${ORG_SITE}/en/news`,
+		href: `${ORG_SITE}/news/`,
 	},
 ];

@@ -124,7 +124,7 @@ Run the producer once per tenant. Each `az login` authenticates to one tenant. U
 
 ## Purpose
 
-The `--purpose` flag implements [OSIRIS JSON specification chapter 13.1.3 (data minimization)](http://osirisjson.org/en/specification#1313-data-minimization). Collection is always exhaustive; emission is shaped by the declared purpose so the same producer run can serve both lightweight visualization use cases and audit / compliance use cases.
+The `--purpose` flag implements [OSIRIS JSON specification chapter 13.1.3 (data minimization)](https://osirisjson.org/specification/v1.0/#1313-data-minimization). Collection is always exhaustive; emission is shaped by the declared purpose so the same producer run can serve both lightweight visualization use cases and audit / compliance use cases.
 
 | Value                     | Behavior                                                                                                                                                                                                                                                |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -333,7 +333,7 @@ OSIRIS JSON **defines a vendor-neutral JSON format for describing infrastructure
 
 ### Connection types
 
-Connection edges use OSIRIS JSON v1.0 predefined subtypes per [specification chapter 5.2.3](http://osirisjson.org/en/specification#523-standard-connection-types-v10) so consumers can tell topology layers apart.
+Connection edges use OSIRIS JSON v1.0 predefined subtypes per [specification chapter 5.2.3](https://osirisjson.org/specification/v1.0/#523-standard-connection-types-v10) so consumers can tell topology layers apart.
 
 | OSIRIS JSON connection type | Used for                                                                                                                                                                                                                                  |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -357,7 +357,7 @@ Connection edges use OSIRIS JSON v1.0 predefined subtypes per [specification cha
 
 ### Resource types
 
-Resource types follow the [OSIRIS JSON v1.0 specification](http://osirisjson.org/en/specification#7-resource-type-taxonomy). Core types are used where defined; Azure-specific types use the `osiris.azure.*` namespace.
+Resource types follow the [OSIRIS JSON v1.0 specification](https://osirisjson.org/specification/v1.0/#7-resource-type-taxonomy). Core types are used where defined; Azure-specific types use the `osiris.azure.*` namespace.
 
 **Core types:**
 
