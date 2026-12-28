@@ -1,0 +1,28 @@
+#!/bin/sh
+# Scans the commits you are about to push for passwords, tokens and keys.
+# Turn it on once per clone: git config core.hooksPath .githooks
+# GitHub runs the same scan, but by then the secret is already public.
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+	echo 'Push stopped: gitleaks is not installed, so the secret scan cannot run.' >&2
+	echo 'Install it from https://github.com/gitleaks/gitleaks#installing' >&2
+	exit 1
+fi
+
+# Git sends one line for each branch or tag being pushed.
+while read -r _ local_commit _ remote_commit; do
+	# All zeros means the branch is being deleted (local) or is new (remote).
+	case "$local_commit" in *[!0]*) ;; *) continue ;; esac
+
+	if git cat-file -e "$remote_commit^{commit}" 2>/dev/null; then
+		commits="$remote_commit..$local_commit"
+	else
+		commits="$local_commit --not --remotes"
+	fi
+
+	if ! gitleaks git --redact --no-banner --log-opts="$commits" . </dev/null; then
+		echo 'Push stopped: remove the secret from your commits, then push again.' >&2
+		echo 'If it was a real secret, also replace it where it is used.' >&2
+		exit 1
+	fi
+done
