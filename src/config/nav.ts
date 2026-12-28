@@ -89,7 +89,7 @@ export const navEntries: NavEntry[] = [
 	{
 		type: 'link',
 		label: 'Learn',
-		href: '/',
+		href: '/docs/',
 	},
 	{
 		type: 'link',

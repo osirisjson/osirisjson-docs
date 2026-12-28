@@ -14,7 +14,7 @@ The OSIRIS JSON AWS producer connects to Amazon Web Services via the AWS Go SDK 
 ## Prerequisites
 
 <Steps>
-	1. Install the OSIRIS Producer see the [How to Install](/docs/producers/install) page for more install options.
+	1. Install the OSIRIS Producer see the [How to Install](/osiris-producers/installation/) page for more install options.
 	2. Configure AWS credentials using one of these methods:
 		- `aws configure --profile <name>` for static credentials
 		- `aws configure sso` for IAM Identity Center (SSO)
@@ -219,7 +219,7 @@ The AWS producer collects all available data by default per the OSIRIS JSON spec
 
 ### Resource types
 
-Resource types follow the [OSIRIS JSON v1.0 specification](/docs/spec/v10/07-resourcetypetaxonomy). Core types are used where defined; AWS-specific types use the `osiris.aws.*` namespace.
+Resource types follow the [OSIRIS JSON v1.0 specification](https://osirisjson.org/specification/v1.0/#7-resource-type-taxonomy). Core types are used where defined; AWS-specific types use the `osiris.aws.*` namespace.
 
 **Core types:**
 
