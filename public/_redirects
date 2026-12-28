@@ -9,3 +9,21 @@
 /media-kit/ /artwork/ 302
 /en/media-kit /artwork/ 302
 /en/media-kit/ /artwork/ 302
+
+# The guides moved into the documentation section.
+/osiris-producers/* /docs/producers/:splat 302
+/osiris-consumers/* /docs/consumers/:splat 302
+/introduction/* /docs/introduction/:splat 302
+/validate/* /docs/validate/:splat 302
+/developer-guidelines/* /docs/developer-guidelines/:splat 302
+/community/style-guidelines/* /docs/community/style-guidelines/:splat 302
+
+# Page by page: /community/ is its own section, and the JSON files in /examples/ keep their address.
+/community/contributing /docs/community/contributing/ 302
+/community/contributing/ /docs/community/contributing/ 302
+/community/support /docs/community/support/ 302
+/community/support/ /docs/community/support/ 302
+/examples/it-infrastructure /docs/examples/it-infrastructure/ 302
+/examples/it-infrastructure/ /docs/examples/it-infrastructure/ 302
+/examples/ot-infrastructure /docs/examples/ot-infrastructure/ 302
+/examples/ot-infrastructure/ /docs/examples/ot-infrastructure/ 302

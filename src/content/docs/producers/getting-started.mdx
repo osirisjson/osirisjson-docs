@@ -10,7 +10,7 @@ hero:
   tagline: Get a portable snapshot of your IT and OT Infrastructure normalized in OSIRIS JSON format.
   image:
     alt: OSIRIS JSON Producers
-    file: ../../../assets/hero/osiris-producers/getting-started.svg
+    file: ../../../assets/hero/producers/getting-started.svg
   actions:
     - text: View the Source Code on GitHub
       link: https://github.com/osirisjson/osiris-producers
@@ -26,7 +26,7 @@ import { CardGrid, Card, Badge, Steps } from '@astrojs/starlight/components';
 
 OSIRIS JSON Producers are super lightweight applications [written in Go](https://go.dev/) available on Windows, MacOS, Linux that after being installed are able to **generate a private portable and normalized snapshot of your IT/OT on-premise, hybrid or cloud infrastructure** at a point in time **without need** of extra dependencies like third-party services or SaaS solutions, AI Platforms and MCP Servers. **You execute them on your workstation or a server under your full complete control.**
 
-It connects directly **from your own environment** to infrastructure sources such as hyperscalers, public cloud and hosting providers, on-premise IT systems (like for example hypervisors,bare metal servers,storage,network etc.) and OT systems. It discovers inventory and topology data, normalizes proprietary informations and emits a valid OSIRIS JSON Document like [OSIRIS JSON IT infrastructure example](/examples/it-infrastructure/) and [OSIRIS JSON OT infrastructure example](/examples/ot-infrastructure/).
+It connects directly **from your own environment** to infrastructure sources such as hyperscalers, public cloud and hosting providers, on-premise IT systems (like for example hypervisors,bare metal servers,storage,network etc.) and OT systems. It discovers inventory and topology data, normalizes proprietary informations and emits a valid OSIRIS JSON Document like [OSIRIS JSON IT infrastructure example](/docs/examples/it-infrastructure/) and [OSIRIS JSON OT infrastructure example](/docs/examples/ot-infrastructure/).
 
 - **No** AI platform, MCP server or AI agent are required
 - **No** SaaS or intermediary API are required
@@ -136,8 +136,8 @@ If you are using a platform or device not currently listed below we encourage yo
 
 | Provider                                                           | Scope                                     | Status                                       |
 | ------------------------------------------------------------------ | ----------------------------------------- | -------------------------------------------- |
-| [Microsoft Azure](/osiris-producers/hyperscalers/microsoft-azure/) | Virtual Networks, VMs, Load Balancers     | <Badge text="available" variant="success" /> |
-| [Amazon Web Services](/osiris-producers/hyperscalers/amazon-aws/)  | VPC, EC2, ELB, Transit Gateway            | <Badge text="available" variant="success" /> |
+| [Microsoft Azure](/docs/producers/hyperscalers/microsoft-azure/) | Virtual Networks, VMs, Load Balancers     | <Badge text="available" variant="success" /> |
+| [Amazon Web Services](/docs/producers/hyperscalers/amazon-aws/)  | VPC, EC2, ELB, Transit Gateway            | <Badge text="available" variant="success" /> |
 | Google Cloud Platform                                              | VPC, Compute Engine, Cloud Load Balancing | <Badge text="under development" variant="note" /> |
 | Cloudflare														 | To be defined							 | <Badge text="planned" variant="default" /> |
 
@@ -162,7 +162,7 @@ If you are using a platform or device not currently listed below we encourage yo
 
 | Vendor                                    | Scope               | Status                                       |
 | ----------------------------------------- | ------------------- | -------------------------------------------- |
-| [Cisco](/osiris-producers/network/cisco/) | APIC, NX-OS, IOS-XE | <Badge text="available" variant="success" /> |
+| [Cisco](/docs/producers/network/cisco/) | APIC, NX-OS, IOS-XE | <Badge text="available" variant="success" /> |
 | Arista                                    | EOS                 | <Badge text="planned" variant="default" /> |
 | HPE Aruba Networking Central              | EOS                 | <Badge text="under development" variant="note" /> |
 | UniFi                                     | UniFi OS            | <Badge text="planned" variant="default" /> |
@@ -170,7 +170,7 @@ If you are using a platform or device not currently listed below we encourage yo
 
 ## Installing OSIRIS JSON Producers
 
-see the [How to Install](/osiris-producers/installation/) page for install instructions.
+see the [How to Install](/docs/producers/installation/) page for install instructions.
 
 ## Typical workflow
 

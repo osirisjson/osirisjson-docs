@@ -14,7 +14,7 @@ OSIRIS JSON Producers for Azure connect to Microsoft Azure via the Azure CLI (`a
 ## Prerequisites
 
 <Steps>
-	1. Install OSIRIS JSON Producers - see the [How to Install](/osiris-producers/installation/) page for more install options. 
+	1. Install OSIRIS JSON Producers - see the [How to Install](/docs/producers/installation/) page for more install options. 
 	2. Install the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) 
 	3. Authenticate: `az login` 
 	4. The authenticated user must have **Reader** role (or equivalent read permission) on the target subscription(s). For full data collection including effective routes, the user also needs `Microsoft.Network/networkInterfaces/effectiveRouteTable/action` permission (included in Network Contributor and above). If this permission is absent, OSIRIS JSON Producers skip effective route collection with an INFO log and continue normally.
@@ -291,7 +291,7 @@ Metric Alert and Action Group resources are gated to `--purpose audit` because t
 
 #### What is intentionally not collected
 
-OSIRIS JSON **defines a vendor-neutral JSON format for describing infrastructure resources, their properties and their topological relationships** - it is not an Infrastructure-as-Code or similar format. You can read more here [What is OSIRIS JSON](/introduction/what-is-osiris/). The following are intentionally **out of scope**:
+OSIRIS JSON **defines a vendor-neutral JSON format for describing infrastructure resources, their properties and their topological relationships** - it is not an Infrastructure-as-Code or similar format. You can read more here [What is OSIRIS JSON](/docs/introduction/what-is-osiris/). The following are intentionally **out of scope**:
 
 - Backup / retention policies under Recovery Services Vault and Backup Vault (the vaults and protected-item edges are emitted; the policy bodies are not).
 - Database-tier policy: SQL auditing, threat-detection, TDE, firewall rules, security-alert-policy.

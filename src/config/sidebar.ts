@@ -42,28 +42,28 @@ export const osirisjsonSidebarSections: SidebarSection[] = [
 	{
 		heading: 'Overview',
 		nodes: [
-			page('Welcome', 'introduction/welcome'),
-			page('What is OSIRIS JSON', 'introduction/what-is-osiris'),
-			page('Use cases', 'introduction/use-cases'),
+			page('Welcome', 'docs/introduction/welcome'),
+			page('What is OSIRIS JSON', 'docs/introduction/what-is-osiris'),
+			page('Use cases', 'docs/introduction/use-cases'),
 		],
 	},
 	{
 		heading: 'The OSIRIS JSON Consumers',
-		nodes: [page('Get started', 'osiris-consumers/getting-started')],
+		nodes: [page('Get started', 'docs/consumers/getting-started')],
 	},
 	{
 		heading: 'The OSIRIS JSON Producers',
 		nodes: [
-			page('Get started', 'osiris-producers/getting-started'),
-			page('How to install', 'osiris-producers/installation'),
-			page('Security context', 'osiris-producers/security'),
+			page('Get started', 'docs/producers/getting-started'),
+			page('How to install', 'docs/producers/installation'),
+			page('Security context', 'docs/producers/security'),
 			{
 				type: 'group',
 				label: 'Networking',
 				collapsed: true,
 				nodes: [
-					page('Cisco', 'osiris-producers/network/cisco'),
-					page('HPE', 'osiris-producers/network/hpe-aruba-networking-central'),
+					page('Cisco', 'docs/producers/network/cisco'),
+					page('HPE', 'docs/producers/network/hpe-aruba-networking-central'),
 				],
 			},
 			{
@@ -71,8 +71,8 @@ export const osirisjsonSidebarSections: SidebarSection[] = [
 				label: 'Hyperscalers',
 				collapsed: true,
 				nodes: [
-					page('Amazon AWS', 'osiris-producers/hyperscalers/amazon-aws'),
-					page('Microsoft Azure', 'osiris-producers/hyperscalers/microsoft-azure'),
+					page('Amazon AWS', 'docs/producers/hyperscalers/amazon-aws'),
+					page('Microsoft Azure', 'docs/producers/hyperscalers/microsoft-azure'),
 				],
 			},
 		],
@@ -85,8 +85,8 @@ export const osirisjsonSidebarSections: SidebarSection[] = [
 				label: 'Validation tools',
 				collapsed: true,
 				nodes: [
-					page('Toolbox CLI', 'validate/toolbox-cli'),
-					page('Validation levels', 'validate/validation-levels'),
+					page('Toolbox CLI', 'docs/validate/toolbox-cli'),
+					page('Validation levels', 'docs/validate/validation-levels'),
 				],
 			},
 			{
@@ -94,8 +94,8 @@ export const osirisjsonSidebarSections: SidebarSection[] = [
 				label: 'Infrastructure examples',
 				collapsed: true,
 				nodes: [
-					page('IT infrastructure', 'examples/it-infrastructure'),
-					page('OT infrastructure', 'examples/ot-infrastructure'),
+					page('IT infrastructure', 'docs/examples/it-infrastructure'),
+					page('OT infrastructure', 'docs/examples/ot-infrastructure'),
 				],
 			},
 		],
@@ -108,8 +108,8 @@ export const osirisjsonSidebarSections: SidebarSection[] = [
 				label: 'Developer Guidelines',
 				collapsed: true,
 				nodes: [
-					page('Welcome', 'developer-guidelines/welcome'),
-					page('Architecture', 'developer-guidelines/architecture'),
+					page('Welcome', 'docs/developer-guidelines/welcome'),
+					page('Architecture', 'docs/developer-guidelines/architecture'),
 					{
 						type: 'group',
 						label: 'OSIRIS JSON Producers SDK',
@@ -117,12 +117,12 @@ export const osirisjsonSidebarSections: SidebarSection[] = [
 						nodes: [
 							page(
 								'OSIRIS JSON Producers guidelines',
-								'developer-guidelines/producers/producer-guidelines',
+								'docs/developer-guidelines/producers/producer-guidelines',
 							),
-							page('SDK Reference', 'developer-guidelines/producers/producer-sdk'),
+							page('SDK Reference', 'docs/developer-guidelines/producers/producer-sdk'),
 							page(
 								'Writing OSIRIS JSON Producers',
-								'developer-guidelines/producers/writing-a-producer',
+								'docs/developer-guidelines/producers/writing-a-producer',
 							),
 						],
 					},
@@ -138,15 +138,15 @@ export const osirisjsonSidebarSections: SidebarSection[] = [
 				label: 'Community',
 				collapsed: true,
 				nodes: [
-					page('Contributing', 'community/contributing'),
-					page('Support', 'community/support'),
+					page('Contributing', 'docs/community/contributing'),
+					page('Support', 'docs/community/support'),
 					{
 						type: 'group',
 						label: 'Style guidelines',
 						collapsed: true,
 						nodes: [
-							page('Introduction', 'community/style-guidelines/introduction'),
-							page('Components', 'community/style-guidelines/components'),
+							page('Introduction', 'docs/community/style-guidelines/introduction'),
+							page('Components', 'docs/community/style-guidelines/components'),
 						],
 					},
 				],
@@ -163,6 +163,7 @@ const sectionSidebars: Record<string, SidebarSection[]> = {
 	],
 	'/lexicon/': [{ heading: 'Lexicon', nodes: [page('Overview', 'lexicon')] }],
 	'/artwork/': [{ heading: 'Artwork', nodes: [page('Overview', 'artwork')] }],
+	'/download/': [{ heading: 'Download', nodes: [page('Overview', 'download')] }],
 };
 
 const findSectionSidebar = (pathname: string) =>
@@ -185,6 +186,6 @@ const toStarlight = (sections: SidebarSection[], key: 'slug' | 'link'): Starligh
 
 export const starlightSidebar = toStarlight(osirisjsonSidebarSections, 'slug');
 
-/** Starlight only knows slugs inside src/content/docs/, so other sections use addresses. */
+/** Starlight only knows the slugs of documentation pages, so other sections use addresses. */
 export const starlightSidebarFor = (pathname: string): StarlightSidebar =>
 	toStarlight(sidebarSectionsFor(pathname), 'link');
