@@ -9,19 +9,44 @@ export default defineConfig({
 	site: 'https://osirisjson.org',
 	integrations: [
 		mermaid({
-			theme: 'default',
+			theme: 'base',
 			autoTheme: false,
+			// Colors from src/styles/osirisjson-theme.css. Mermaid cannot read CSS variables.
+			mermaidConfig: {
+				themeVariables: {
+					darkMode: true,
+					background: '#0a2237',
+					primaryColor: '#142c49',
+					primaryTextColor: '#faf9f5',
+					primaryBorderColor: '#6f8093',
+					secondaryColor: '#23355f',
+					tertiaryColor: '#0a2237',
+					tertiaryTextColor: '#faf9f5',
+					tertiaryBorderColor: '#6f8093',
+					lineColor: '#a9b1b6',
+					textColor: '#faf9f5',
+					edgeLabelBackground: '#0a2237',
+					clusterBkg: '#061d2e',
+					clusterBorder: '#6f8093',
+				},
+			},
 		}),
 		starlight({
 			title: 'OSIRIS JSON Docs',
 			logo: {
-				src: './src/assets/logo/osiris-logo-color-positive.svg',
+				src: './src/assets/logo/osiris-logo-color-negative.svg',
 				alt: 'OSIRIS JSON',
 				replacesTitle: true,
 			},
 			customCss: ['./src/styles/osirisjson-theme.css'],
 			// Use Starlight's Markdown features, such as notes and heading links, outside src/content/docs/.
-			markdown: { processedDirs: ['./src/content/specification/', './src/content/lexicon/'] },
+			markdown: {
+				processedDirs: [
+					'./src/content/specification/',
+					'./src/content/lexicon/',
+					'./src/content/artwork/',
+				],
+			},
 			editLink: {
 				baseUrl: 'https://github.com/osirisjson/osirisjson-docs/edit/dev/',
 			},
@@ -48,7 +73,7 @@ export default defineConfig({
 		}),
 		sitemap({
 			// Sample pages for now, development is in progress
-			filter: (page) => !/\/(lexicon|specification)\//.test(page),
+			filter: (page) => !/\/(artwork|lexicon|specification)\//.test(page),
 		}),
 	],
 	vite: {

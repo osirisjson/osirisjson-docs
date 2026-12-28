@@ -73,14 +73,8 @@ export const navEntries: NavEntry[] = [
 						target: '_blank',
 					},
 					{
-						label: 'Media kit',
-						href: `${ORG_SITE}/media-kit/`,
-						target: '_blank',
-					},
-					{
-						label: 'Presentation slide deck',
-						href: `${ORG_SITE}/assets/media-kit/osiris-json-value-deck.pdf`,
-						target: '_blank',
+						label: 'Artwork',
+						href: '/artwork/',
 					},
 				],
 			},

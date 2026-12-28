@@ -162,6 +162,7 @@ const sectionSidebars: Record<string, SidebarSection[]> = {
 		{ heading: 'Versions', nodes: [page('Version 1.0', 'specification/v1.0')] },
 	],
 	'/lexicon/': [{ heading: 'Lexicon', nodes: [page('Overview', 'lexicon')] }],
+	'/artwork/': [{ heading: 'Artwork', nodes: [page('Overview', 'artwork')] }],
 };
 
 const findSectionSidebar = (pathname: string) =>

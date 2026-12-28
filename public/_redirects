@@ -3,3 +3,9 @@
 # Temporary (302) until the address is approved as permanent.
 /en/specification /specification/v1.0/ 302
 /en/specification/ /specification/v1.0/ 302
+
+# The media kit is now the Artwork section.
+/media-kit /artwork/ 302
+/media-kit/ /artwork/ 302
+/en/media-kit /artwork/ 302
+/en/media-kit/ /artwork/ 302
