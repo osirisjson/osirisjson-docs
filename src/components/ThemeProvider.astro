@@ -1,10 +1,4 @@
 ---
-// docs.osirisjson.org is launched initially light-only to align to osirisjson.org
-// no toggle exists anywhere in the UI, so just force the theme instead of running Starlight's stock
-// localStorage/prefers-color-scheme detection (which would otherwise still
-// flip visitors with OS-level dark mode into Starlight's dark tokens).
+// Starlight serves every page with data-theme="dark". There is no theme switch, so this
+// replaces Starlight's own script, which would follow the visitor's system setting.
 ---
-
-<script is:inline>
-	document.documentElement.dataset.theme = 'light';
-</script>

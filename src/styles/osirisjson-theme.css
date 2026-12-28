@@ -1,6 +1,6 @@
-/* OSIRIS JSON theme for Astro. https://osirisjson.org/media-kit/
-   Ported from osirisjson.org/ - the daisyUI "osiris-light" theme there
-   is the source of truth for these colors.*/
+/* OSIRIS JSON theme for Astro. https://osirisjson.org/artwork/
+   Dark blue is the default. The light colors stay available behind
+   data-theme='light'. */
 
 /* Starlight's cascade-layer order. Must stay first: this file uses
    `@layer starlight.core` and may load before Starlight's own CSS,
@@ -79,8 +79,6 @@
 	--osirisjson-sidebar-group-text-size: var(
 		--sl-text-xs
 	); /* top-level group labels, e.g. "Introduction" */
-	--osirisjson-sidebar-active-bg: #fcfbf0;
-	--osirisjson-sidebar-active-text: #23355f;
 
 	/* Right sidebar (table of contents) */
 	--osirisjson-toc-text-size: var(--sl-text-xs);
@@ -114,8 +112,105 @@
 	display: none;
 }
 
-/* Light mode - daisyUI "osiris-light" */
+/* The OSIRIS JSON color palette. */
+:root {
+	--osirisjson-baritone-blue: #011826;
+	--osirisjson-navy: #142c49;
+	--osirisjson-indigo: #23355f;
+	--osirisjson-parchment: #faf9f5;
+	--osirisjson-alabaster: #edeae1;
+	--osirisjson-ivory: #fcfbf0;
+	--osirisjson-linen: #f2efe6;
+	--osirisjson-green: #68b55e;
+	--osirisjson-amber: #f59e0b;
+	--osirisjson-red: #ef4444;
+}
+
+/* Dark mode, the default. Blues for surfaces, creams for text, amber for accents.
+   Values written as color codes are tints between two palette colors. */
 :root,
+::backdrop {
+	--sl-color-white: var(--osirisjson-parchment);
+	--sl-color-gray-1: var(--osirisjson-alabaster);
+	--sl-color-gray-2: #d3d4d0;
+	--sl-color-gray-3: #a9b1b6;
+	--sl-color-gray-4: #6f8093;
+	--sl-color-gray-5: #2f4569;
+	--sl-color-gray-6: var(--osirisjson-navy);
+	--sl-color-black: var(--osirisjson-baritone-blue);
+
+	--sl-color-accent-low: var(--osirisjson-indigo);
+	--sl-color-accent: var(--osirisjson-amber);
+	--sl-color-accent-high: var(--osirisjson-amber);
+
+	--sl-color-bg: var(--osirisjson-baritone-blue);
+	--sl-color-bg-nav: #0a2237;
+	--sl-color-bg-sidebar: #061d2e;
+	--sl-color-bg-inline-code: var(--osirisjson-navy);
+	--sl-color-bg-accent: var(--osirisjson-ivory); /* buttons and links */
+
+	--sl-color-text: var(--osirisjson-alabaster);
+	--sl-color-text-accent: var(--osirisjson-amber);
+	--sl-color-text-invert: var(--osirisjson-baritone-blue);
+
+	--sl-color-hairline: #2f4569;
+	--sl-color-hairline-light: #2f4569;
+	--sl-color-hairline-shade: #2f4569;
+
+	--sl-color-backdrop-overlay: rgba(1, 24, 38, 0.75);
+
+	--osirisjson-surface: #0a2237; /* cards, hero, code and diagrams */
+	--osirisjson-code-bg: var(--osirisjson-surface);
+	--osirisjson-table-header-bg: var(--osirisjson-navy);
+	--osirisjson-table-stripe-bg: var(--osirisjson-surface);
+	--osirisjson-table-border: #2f4569;
+	--osirisjson-sidebar-active-bg: var(--osirisjson-indigo);
+	--osirisjson-sidebar-active-text: var(--osirisjson-ivory);
+}
+
+:root {
+	--sl-badge-note-border: #5b9bd0;
+	--sl-badge-note-bg: #5b9bd026;
+	--sl-badge-note-text: var(--osirisjson-parchment);
+
+	--sl-badge-success-border: var(--osirisjson-green);
+	--sl-badge-success-bg: #68b55e26;
+	--sl-badge-success-text: var(--osirisjson-parchment);
+
+	--sl-badge-tip-border: #b58ad6;
+	--sl-badge-tip-bg: #b58ad626;
+	--sl-badge-tip-text: var(--osirisjson-parchment);
+
+	--sl-badge-caution-border: var(--osirisjson-amber);
+	--sl-badge-caution-bg: #f59e0b26;
+	--sl-badge-caution-text: var(--osirisjson-parchment);
+
+	--sl-badge-danger-border: var(--osirisjson-red);
+	--sl-badge-danger-bg: #ef444426;
+	--sl-badge-danger-text: var(--osirisjson-parchment);
+
+	--sl-badge-default-border: var(--sl-color-gray-4);
+	--sl-badge-default-bg: var(--osirisjson-navy);
+	--sl-badge-default-text: var(--osirisjson-parchment);
+
+	--osirisjson-aside-note-border: #5b9bd0;
+	--osirisjson-aside-note-bg: #5b9bd01a;
+	--osirisjson-aside-note-text-accent: var(--osirisjson-parchment);
+
+	--osirisjson-aside-tip-border: #b58ad6;
+	--osirisjson-aside-tip-bg: #b58ad61a;
+	--osirisjson-aside-tip-text-accent: var(--osirisjson-parchment);
+
+	--osirisjson-aside-caution-border: var(--osirisjson-amber);
+	--osirisjson-aside-caution-bg: #f59e0b1a;
+	--osirisjson-aside-caution-text-accent: var(--osirisjson-parchment);
+
+	--osirisjson-aside-danger-border: var(--osirisjson-red);
+	--osirisjson-aside-danger-bg: #ef44441a;
+	--osirisjson-aside-danger-text-accent: var(--osirisjson-parchment);
+}
+
+/* Light mode */
 :root[data-theme='light'] {
 	--sl-color-bg: #edeae1; /* Alabaster, main page background */
 	--sl-color-bg-nav: #faf9f5;
@@ -132,10 +227,12 @@
 	--sl-color-hairline-shade: #d6d4c9;
 	--osirisjson-table-header-bg: #faf9f5; /* --color-base-100: Parchment */
 	--osirisjson-table-border: #d6d4c9; /* --color-neutral-content */
-	--osirisjson-code-bg: #f2efe6;
+	--osirisjson-surface: #f2efe6;
+	--osirisjson-table-stripe-bg: #fcfbf0;
+	--osirisjson-sidebar-active-bg: #fcfbf0;
+	--osirisjson-sidebar-active-text: #23355f;
 }
 
-:root,
 :root[data-theme='light'] {
 	--sl-badge-note-border: #1c71a6;
 	--sl-badge-note-bg: #1c71a610;
@@ -162,7 +259,6 @@
 	--sl-badge-default-text: #7a4e47;
 }
 
-:root,
 :root[data-theme='light'] {
 	--osirisjson-aside-note-border: #1c71a6;
 	--osirisjson-aside-note-bg: #1c71a610;
@@ -379,7 +475,7 @@
 }
 
 .sl-markdown-content tr:nth-child(2n):not(:where(.not-content *)) {
-	background-color: var(--sl-color-bg-inline-code);
+	background-color: var(--osirisjson-table-stripe-bg);
 }
 
 .expressive-code pre {
@@ -463,7 +559,7 @@
 }
 
 .sl-markdown-content .card a:not(:where(.not-content *)) {
-	color: #23355f;
+	color: var(--sl-color-text-accent);
 }
 
 .sl-link-button {
@@ -539,7 +635,7 @@
 
 .hero {
 	padding: var(--sl-content-pad-x);
-	background-color: #f2efe6;
+	background-color: var(--osirisjson-surface);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: 0.5rem;
 }
@@ -714,7 +810,7 @@ button > kbd,
 }
 
 .osirisjson-header .try-osirisjson-link:hover {
-	background-color: #23355f;
+	background-color: var(--sl-color-text-accent);
 }
 
 .osirisjson-header .search-wrapper {
