@@ -1,15 +1,15 @@
 ---
-title: 'OSIRIS JSON Go Producer SDK'
-description: 'Documentation for the Go Producer SDK. Learn how to leverage built-in builders, validators, deterministic ID generation, and the golden fixtures test harness.'
+title: 'OSIRIS JSON Producers SDK for Go'
+description: 'Documentation for the OSIRIS JSON Producers SDK for Go. Learn how to leverage built-in builders, validators, deterministic ID generation, and the golden fixtures test harness.'
 lastUpdated: 2026-07-10T09:00:00Z
 sidebar:
-  label: 'Go Producer SDK'
+  label: 'OSIRIS JSON Producers SDK'
   order: 2
 ---
 
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-The **Go Producer SDK** provides Go developers with the base primitives needed to build reliable discovery agents. By utilizing the SDK, you ensure that your producer conforms to the core OSIRIS JSON schema, implements deterministic sorting, validates constraints, and provides robust local testing.
+The **OSIRIS JSON Producers SDK for Go** provides Go developers with the base primitives needed to build reliable discovery agents. By utilizing the SDK, you ensure that your OSIRIS JSON Producers conform to the core OSIRIS JSON schema, implement deterministic sorting, validate constraints, and provide robust local testing.
 
 ---
 
@@ -84,7 +84,7 @@ vlanGroupID := sdk.GroupID(sdk.GroupIDInput{
 
 ## 3. Golden Fixture & Determinism Testing
 
-Producers must include snapshot tests to verify their output. The `testharness` package compares the generated OSIRIS JSON payload against a checked-in "golden" JSON fixture and asserts that the producer output is fully deterministic.
+OSIRIS JSON Producers must include snapshot tests to verify their output. The `testharness` package compares the generated OSIRIS JSON payload against a checked-in "golden" JSON fixture and asserts that their output is fully deterministic.
 
 If the output changes, tests fail. Developers can update the golden snapshots by setting the `OSIRIS_UPDATE_GOLDEN=1` environment variable.
 

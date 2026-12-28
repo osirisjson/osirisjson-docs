@@ -1,6 +1,6 @@
 ---
-title: 'OSIRIS JSON Producer for Microsoft Azure'
-description: 'OSIRIS JSON producer for Microsoft Azure hyperscaler platform. Produce an OSIRIS JSON document from your Microsoft Azure tenant including subscriptions and its resources.'
+title: 'OSIRIS JSON Producers for Microsoft Azure'
+description: 'OSIRIS JSON Producers for Microsoft Azure hyperscaler platform. Produce an OSIRIS JSON document from your Microsoft Azure tenant including subscriptions and its resources.'
 lastUpdated: 2026-06-07T00:00:00Z
 sidebar:
   label: 'Microsoft Azure'
@@ -9,18 +9,18 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-The OSIRIS JSON Azure producer connects to Microsoft Azure via the Azure CLI (`az`) and generates OSIRIS JSON snapshots of your subscription topology. As of `v0.5.0` the producer covers networking, compute, storage, identity, databases, containers, integration, observability, backup, automation and management group tiers, including their cross-resource dependency edges (Private Endpoint to PaaS targets, App Service to App Insights, Log Analytics, RSV, Backup Vault to protected items, AKS to subnets and node pools, etc.).
+OSIRIS JSON Producers for Azure connect to Microsoft Azure via the Azure CLI (`az`) and generate OSIRIS JSON snapshots of your subscription topology. As of `v0.5.0` they cover networking, compute, storage, identity, databases, containers, integration, observability, backup, automation and management group tiers, including their cross-resource dependency edges (Private Endpoint to PaaS targets, App Service to App Insights, Log Analytics, RSV, Backup Vault to protected items, AKS to subnets and node pools, etc.).
 
 ## Prerequisites
 
 <Steps>
-	1. Install the OSIRIS Producer - see the [How to Install](/osiris-producers/installation/) page for more install options. 
+	1. Install OSIRIS JSON Producers - see the [How to Install](/osiris-producers/installation/) page for more install options. 
 	2. Install the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) 
 	3. Authenticate: `az login` 
-	4. The authenticated user must have **Reader** role (or equivalent read permission) on the target subscription(s). For full data collection including effective routes, the user also needs `Microsoft.Network/networkInterfaces/effectiveRouteTable/action` permission (included in Network Contributor and above). If this permission is absent, the producer skips effective route collection with an INFO log and continues normally.
+	4. The authenticated user must have **Reader** role (or equivalent read permission) on the target subscription(s). For full data collection including effective routes, the user also needs `Microsoft.Network/networkInterfaces/effectiveRouteTable/action` permission (included in Network Contributor and above). If this permission is absent, OSIRIS JSON Producers skip effective route collection with an INFO log and continue normally.
 </Steps>
 
-You can execute the producer on your local machine or invoke it using a scheduled job with a service account on your preferred platform.
+You can execute OSIRIS JSON Producers on your local machine or invoke them using a scheduled job with a service account on your preferred platform.
 
 ## CLI usage
 
@@ -46,7 +46,7 @@ Run without flags to get an easy interactive subscription picker:
 osirisjson-producer azure
 ```
 
-The producer discovers all accessible subscriptions and presents a numbered list. Select using individual numbers (`1,3,5`), ranges (`30-55`), combinations (`1,3,30-55`), or type `all`.
+OSIRIS JSON Producers discover all accessible subscriptions and present a numbered list. Select using individual numbers (`1,3,5`), ranges (`30-55`), combinations (`1,3,30-55`), or type `all`.
 
 ### Multi-subscription mode
 
@@ -86,7 +86,7 @@ The CSV template uses these columns:
 | `tenant_id`         |          | Azure AD / Entra ID tenant UUID                                              |
 | `environment`       |          | Deployment stage: `dv`, `np`, `pr` (development, non-production, production) |
 | `region`            |          | Filter to Azure region (empty = all regions)                                 |
-| `notes`             |          | Free-text notes (ignored by producer)                                        |
+| `notes`             |          | Free-text notes (ignored by OSIRIS JSON Producers)                                        |
 
 ## Output hierarchy
 
@@ -105,7 +105,7 @@ Each subscription produces a self-contained OSIRIS JSON document. Cross-subscrip
 
 ### Multi-tenant environments
 
-Run the producer once per tenant. Each `az login` authenticates to one tenant. Use `az login --tenant <tenant-id>` to switch. The output hierarchy groups documents by tenant automatically.
+Run OSIRIS JSON Producers once per tenant. Each `az login` authenticates to one tenant. Use `az login --tenant <tenant-id>` to switch. The output hierarchy groups documents by tenant automatically.
 
 ## Flags reference
 
@@ -124,14 +124,14 @@ Run the producer once per tenant. Each `az login` authenticates to one tenant. U
 
 ## Purpose
 
-The `--purpose` flag implements [OSIRIS JSON specification chapter 13.1.3 (data minimization)](https://osirisjson.org/specification/v1.0/#1313-data-minimization). Collection is always exhaustive; emission is shaped by the declared purpose so the same producer run can serve both lightweight visualization use cases and audit / compliance use cases.
+The `--purpose` flag implements [OSIRIS JSON specification chapter 13.1.3 (data minimization)](https://osirisjson.org/specification/v1.0/#1313-data-minimization). Collection is always exhaustive; emission is shaped by the declared purpose so the same run of OSIRIS JSON Producers can serve both lightweight visualization use cases and audit / compliance use cases.
 
 | Value                     | Behavior                                                                                                                                                                                                                                                |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `documentation` (default) | Minimal fields: identity, type, provider traceability, names, tags and high-level relationships. Per-resource `properties` and `extensions` maps are stripped. Suited for diagrams, inventory dashboards and high-level documentation.                  |
 | `audit`                   | Every readable field, after sensitive-field redaction. Full `properties` and `extensions` maps for every resource, connection and group. Suited for compliance reviews, audits, configuration drift or deep documentation and accurate topology design. |
 
-The selected value is recorded in the document under `metadata.scope.purpose` so consumers can tell which grade of detail they are reading.
+The selected value is recorded in the document under `metadata.scope.purpose` so OSIRIS JSON Consumers can tell which grade of detail they are reading.
 
 :::caution
 Secrets are always redacted regardless of purpose. The audit projection adds detail (IP addresses, NSG rules, SKU subfields, BGP details, etc.); it never adds authentication material. Database admin passwords, Cosmos / Redis / Service Bus / Event Hubs access keys, App Insights instrumentation keys and Log Analytics shared keys are never collected.
@@ -145,9 +145,9 @@ osirisjson-producer azure -S a1b2c3d4-e5f6-7890-abcd-ef1234567890
 osirisjson-producer azure -S a1b2c3d4-e5f6-7890-abcd-ef1234567890 --purpose audit
 ```
 
-## What OSIRIS JSON producer for Microsoft Azure collects
+## What OSIRIS JSON Producers for Microsoft Azure collect
 
-The OSIRIS JSON producer for Microsoft Azure collects a complete inventory of supported resource types via the Azure CLI on every run. The following tables group what is queried.
+OSIRIS JSON Producers for Microsoft Azure collect a complete inventory of supported resource types via the Azure CLI on every run. The following tables group what is queried.
 
 ### Networking
 
@@ -333,7 +333,7 @@ OSIRIS JSON **defines a vendor-neutral JSON format for describing infrastructure
 
 ### Connection types
 
-Connection edges use OSIRIS JSON v1.0 predefined subtypes per [specification chapter 5.2.3](https://osirisjson.org/specification/v1.0/#523-standard-connection-types-v10) so consumers can tell topology layers apart.
+Connection edges use OSIRIS JSON v1.0 predefined subtypes per [specification chapter 5.2.3](https://osirisjson.org/specification/v1.0/#523-standard-connection-types-v10) so OSIRIS JSON Consumers can tell topology layers apart.
 
 | OSIRIS JSON connection type | Used for                                                                                                                                                                                                                                  |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -403,7 +403,7 @@ Azure resource IDs follow the pattern `azure::<ARM-resource-id>`, using the full
 
 ### Region canonicalization
 
-`provider.region` and `metadata.scope.regions` are canonicalized to Azure's slug form (lowercase, no spaces). The `az` CLI returns `location` inconsistently across resource types: most ARM resources use `westeurope` / `eastus2`, while App Service Plans and Web Apps surface the display form (`West Europe`). The producer normalizes to the slug so a single-region subscription does not appear as two regions in `metadata.scope.regions`.
+`provider.region` and `metadata.scope.regions` are canonicalized to Azure's slug form (lowercase, no spaces). The `az` CLI returns `location` inconsistently across resource types: most ARM resources use `westeurope` / `eastus2`, while App Service Plans and Web Apps surface the display form (`West Europe`). OSIRIS JSON Producers normalize to the slug so a single-region subscription does not appear as two regions in `metadata.scope.regions`.
 
 ### RBAC requirements
 
@@ -413,7 +413,7 @@ Azure resource IDs follow the pattern `azure::<ARM-resource-id>`, using the full
 | Reader + `effectiveRouteTable/action` | Everything above + NIC effective routes                                                                                                                                                                                                            |
 | Network Contributor / Owner           | Full dataset without restrictions                                                                                                                                                                                                                  |
 
-The producer tests permission on the first NIC and gracefully skips effective route collection if the permission is denied. All other data is collected regardless.
+OSIRIS JSON Producers test permission on the first NIC and gracefully skip effective route collection if the permission is denied. All other data is collected regardless.
 
 ## Examples
 

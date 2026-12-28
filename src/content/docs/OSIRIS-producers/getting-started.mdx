@@ -1,15 +1,15 @@
 ---
 title: 'OSIRIS JSON Producers'
-description: 'an OSIRIS JSON producer generates a private normalized snapshot of IT, OT or cloud infrastructure at a point in time without need to connect to any third-party service or AI Platforms.'
+description: 'OSIRIS JSON Producers generate a private normalized snapshot of IT, OT or cloud infrastructure at a point in time without need to connect to any third-party service or AI Platforms.'
 lastUpdated: 2026-06-21T00:00:00Z
 sidebar:
   label: 'Getting started'
   order: 0
 hero:
-  title: 'The OSIRIS JSON Producer'
+  title: 'The OSIRIS JSON Producers'
   tagline: Get a portable snapshot of your IT and OT Infrastructure normalized in OSIRIS JSON format.
   image:
-    alt: OSIRIS JSON Producer
+    alt: OSIRIS JSON Producers
     file: ../../../assets/hero/osiris-producers/getting-started.svg
   actions:
     - text: View the Source Code on GitHub
@@ -22,9 +22,9 @@ hero:
 
 import { CardGrid, Card, Badge, Steps } from '@astrojs/starlight/components';
 
-# What is an OSIRIS JSON Producer
+# What are OSIRIS JSON Producers
 
-an OSIRIS JSON producer is a super lightweight application [written in Go](https://go.dev/) available on Windows, MacOS, Linux that after being installed is able to **generate a private portable and normalized snapshot of your IT/OT on-premise, hybrid or cloud infrastructure** at a point in time **without need** of extra dependencies like third-party services or SaaS solutions, AI Platforms and MCP Servers. **You execute it on your workstation or a server under your full complete control.**
+OSIRIS JSON Producers are super lightweight applications [written in Go](https://go.dev/) available on Windows, MacOS, Linux that after being installed are able to **generate a private portable and normalized snapshot of your IT/OT on-premise, hybrid or cloud infrastructure** at a point in time **without need** of extra dependencies like third-party services or SaaS solutions, AI Platforms and MCP Servers. **You execute them on your workstation or a server under your full complete control.**
 
 It connects directly **from your own environment** to infrastructure sources such as hyperscalers, public cloud and hosting providers, on-premise IT systems (like for example hypervisors,bare metal servers,storage,network etc.) and OT systems. It discovers inventory and topology data, normalizes proprietary informations and emits a valid OSIRIS JSON Document like [OSIRIS JSON IT infrastructure example](/examples/it-infrastructure/) and [OSIRIS JSON OT infrastructure example](/examples/ot-infrastructure/).
 
@@ -34,9 +34,9 @@ It connects directly **from your own environment** to infrastructure sources suc
 - **No** additional software development is required
 - Your infrastructure data stays under your control like your API keys or login credentials to retrieve the informations and generate an OSIRIS JSON document
 
-OSIRIS JSON producer bridge the gap between proprietary infrastructure language/format and the freedom of an open, vendor-neutral JSON format.
+OSIRIS JSON Producers bridge the gap between proprietary infrastructure language/format and the freedom of an open, vendor-neutral JSON format.
 
-### The OSIRIS JSON Producer Architecture High-Level Diagram
+### The OSIRIS JSON Producers Architecture High-Level Diagram
 ```mermaid
 flowchart TD 
     subgraph VP ["Vendor / Platform"]
@@ -58,7 +58,7 @@ flowchart TD
     end
     
     subgraph OC ["The OSIRIS JSON Consumers"]
-        C["Consumers under development<br/>Read OSIRIS JSON documents"]
+        C["OSIRIS JSON Consumers under development<br/>Read OSIRIS JSON documents"]
         AD["Architecture documentation reports"]
         AU["Audit reports"]
         DF["Snapshot diff view"]
@@ -101,12 +101,12 @@ flowchart TD
     style UC fill:transparent,stroke:#555,stroke-width:1px,color:inherit
 ```
 
-## What an OSIRIS JSON producers will do in detail
+## What OSIRIS JSON Producers will do in detail
 
-After installing it on your workstation or on a server of your choice, when you execute an OSIRIS JSON producer il will performs four steps:
+After installing them on your workstation or on a server of your choice, when you execute OSIRIS JSON Producers they will perform four steps:
 
 <Steps>
-	1. **Discovery** - The OSIRIS JSON producer connect using credentials (can be your user account or better a
+	1. **Discovery** - OSIRIS JSON Producers connect using credentials (can be your user account or better a
 	dedicated read-only service account or API keys) to the target platform or device of your choice and enumerate all
 	resources within scope allowed by the assigned account/API permission.
 	2. **Normalization** - Map vendor-specific data models into OSIRIS JSON
@@ -120,14 +120,14 @@ After installing it on your workstation or on a server of your choice, when you 
 	file. You can use the document as you like. For example with your AI platform or MCP server for
 	enhanced reasoning without any need to connect AI/MCP to your infrastructure, or to create
 	reports, schedule autogeneration for audit or configuration drift identification or you can use to
-	feed CMDB/IPAM/DCIM or generate diagrams in Draw.io/Mermaidjs. OSIRIS JSON Consumer is under
+	feed CMDB/IPAM/DCIM or generate diagrams in Draw.io/Mermaidjs. OSIRIS JSON Consumers are under
 	development once ready you would use the program to generate report and topology of your
 	infrastructure with zero dependency and in total privacy.
 </Steps>
 
-## Available OSIRIS JSON producers
+## Available OSIRIS JSON Producers
 
-Producers are released incrementally while others are planned and will follow.
+OSIRIS JSON Producers are released incrementally while others are planned and will follow.
 If you are using a platform or device not currently listed below we encourage you to [open a new discussion on GitHub](https://github.com/orgs/osirisjson/discussions/categories/roadmap).
 
 ### Hyperscalers Cloud and Hosting Providers
@@ -177,7 +177,7 @@ see the [How to Install](/osiris-producers/installation/) page for install instr
 For solution architects and auditors, the recommended workflow is:
 
 <Steps>
-	1. **Run the producer** against your target platform with appropriate credentials.
+	1. **Run OSIRIS JSON Producers** against your target platform with appropriate credentials.
 	2. **Validate
 	the output** using `@osirisjson/cli` with the `strict` profile.
 	3. **Review the snapshot** as an

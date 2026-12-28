@@ -1,0 +1,13 @@
+---
+// Shows src/content/specification/index.mdx.
+import { getEntry, render } from 'astro:content';
+import SectionPage from '../../components/SectionPage.astro';
+
+const entry = await getEntry('sections', 'specification');
+if (!entry) throw new Error('Missing src/content/specification/index.mdx');
+const { Content, headings } = await render(entry);
+---
+
+<SectionPage data={entry.data} headings={headings}>
+	<Content />
+</SectionPage>

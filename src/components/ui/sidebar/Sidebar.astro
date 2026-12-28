@@ -2,13 +2,13 @@
 import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
 import SidebarGroup from './SidebarGroup.astro';
 import SidebarLink from './SidebarLink.astro';
-import { osirisSidebarSections } from '../../../config/sidebar';
+import { sidebarSectionsFor } from '../../../config/sidebar';
 
 const currentPath = Astro.url.pathname;
 ---
 
 {
-	osirisSidebarSections.map((section) => (
+	sidebarSectionsFor(currentPath).map((section) => (
 		<div class="sidebar-section">
 			<p class="sidebar-section-heading">{section.heading}</p>
 			<ul class="top-level">

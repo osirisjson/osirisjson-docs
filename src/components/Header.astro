@@ -1,7 +1,7 @@
 ---
 // Custom header replacing Starlight's default: logo (left), then a single
 // right-hand cluster with Commitments/Resources dropdowns, Learn/Newsroom,
-// GitHub, Search, and Try OSIRIS (Search sits between GitHub and Try OSIRIS).
+// GitHub, Search, and Install OSIRIS JSON (Search sits between GitHub and Install OSIRIS JSON).
 import Search from 'virtual:starlight/components/Search';
 
 import NavDropdown from './NavDropdown.astro';
@@ -12,7 +12,7 @@ import githubIconRaw from '../assets/icons/brand/github.svg?raw';
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 ---
 
-<div class="osiris-header">
+<div class="osirisjson-header">
 	<div class="title-wrapper sl-flex">
 		<a href={siteTitleHref} class="site-title sl-flex">
 			<img src={logo.src} width={logo.width} height={logo.height} alt="OSIRIS JSON" />
@@ -50,8 +50,8 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 		<div class="search-wrapper">
 			<Search />
 		</div>
-		<a href="/osiris-producers/installation/" class="try-osiris-link sl-hidden md:sl-flex"
-			>Download OSIRIS</a
+		<a href="/osiris-producers/installation/" class="try-osirisjson-link sl-hidden md:sl-flex"
+			>Install OSIRIS JSON</a
 		>
 	</div>
 </div>

@@ -1,6 +1,6 @@
 ---
-title: 'OSIRIS JSON Producer for Amazon AWS'
-description: 'OSIRIS JSON producer for Amazon AWS hyperscaler platform. Produce an OSIRIS JSON document from your AWS infrastructure including VPCs and their resources.'
+title: 'OSIRIS JSON Producers for Amazon AWS'
+description: 'OSIRIS JSON Producers for Amazon AWS hyperscaler platform. Produce an OSIRIS JSON document from your AWS infrastructure including VPCs and their resources.'
 lastUpdated: 2026-06-21T00:00:00Z
 sidebar:
   label: 'Amazon AWS'
@@ -9,19 +9,19 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-The OSIRIS JSON AWS producer connects to Amazon Web Services via the AWS Go SDK v2 and generates OSIRIS JSON snapshots document of your account topology: VPCs, subnets, security groups, transit gateways, direct connect, load balancers, EC2 instances and more.
+OSIRIS JSON Producers for AWS connect to Amazon Web Services via the AWS Go SDK v2 and generate OSIRIS JSON snapshots document of your account topology: VPCs, subnets, security groups, transit gateways, direct connect, load balancers, EC2 instances and more.
 
 ## Prerequisites
 
 <Steps>
-	1. Install the OSIRIS Producer see the [How to Install](/osiris-producers/installation/) page for more install options.
+	1. Install OSIRIS JSON Producers see the [How to Install](/osiris-producers/installation/) page for more install options.
 	2. Configure AWS credentials using one of these methods:
 		- `aws configure --profile <name>` for static credentials
 		- `aws configure sso` for IAM Identity Center (SSO)
 		- `osirisjson-producer aws setup-sso --start-url <URL>` for automated SSO setup
 		- Environment variables (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`)
 		- IAM instance profile (when running on EC2)
-	3. The authenticated user must have **ReadOnly access** to one or multiple target accounts. You can execute the producer on your local machine or invoke it using a scheduled job with a service account.
+	3. The authenticated user must have **ReadOnly access** to one or multiple target accounts. You can execute OSIRIS JSON Producers on your local machine or invoke them using a scheduled job with a service account.
 </Steps>
 
 ## CLI usage
@@ -58,7 +58,7 @@ Run without flags to get an interactive profile picker:
 osirisjson-producer aws
 ```
 
-The producer discovers all AWS CLI profiles from `~/.aws/config` and `~/.aws/credentials`, and presents a numbered list. Select using individual numbers (`1,3,5`), ranges (`30-55`), combinations (`1,3,30-55`), or type `all`. Then choose between all default regions (17 regions) or enter specific regions.
+OSIRIS JSON Producers discover all AWS CLI profiles from `~/.aws/config` and `~/.aws/credentials`, and present a numbered list. Select using individual numbers (`1,3,5`), ranges (`30-55`), combinations (`1,3,30-55`), or type `all`. Then choose between all default regions (17 regions) or enter specific regions.
 
 ### Single mode
 
@@ -103,7 +103,7 @@ The CSV template uses these columns:
 | `account_name` |          | Human-readable label (used as output folder name)         |
 | `regions`      |          | Comma-separated region list (empty = all default regions) |
 | `environment`  |          | Deployment stage: `dv`, `np`, `pr`                        |
-| `notes`        |          | Free-text notes (ignored by producer)                     |
+| `notes`        |          | Free-text notes (ignored by OSIRIS JSON Producers)                     |
 
 ## Output hierarchy
 
@@ -145,11 +145,11 @@ Each region produces a self-contained OSIRIS JSON document. Global resources (Ro
 
 ## What it collects
 
-The AWS producer collects all available data by default per the OSIRIS JSON specification - there is no detail level toggle. The following resource types are queried via the AWS SDK v2:
+OSIRIS JSON Producers for AWS collect all available data by default per the OSIRIS JSON specification - there is no detail level toggle. The following resource types are queried via the AWS SDK v2:
 
-**Core OSIRIS types:**
+**Core OSIRIS JSON types:**
 
-| AWS Resource                 | OSIRIS Type              | AWS API                       |
+| AWS Resource                 | OSIRIS JSON Type              | AWS API                       |
 | ---------------------------- | ------------------------ | ----------------------------- |
 | VPC                          | `network.vpc`            | ec2:DescribeVpcs              |
 | Subnet                       | `network.subnet`         | ec2:DescribeSubnets           |
@@ -162,7 +162,7 @@ The AWS producer collects all available data by default per the OSIRIS JSON spec
 
 **Custom types (`osiris.aws.*` namespace):**
 
-| AWS Resource                 | OSIRIS Type                            | AWS API                                      |
+| AWS Resource                 | OSIRIS JSON Type                            | AWS API                                      |
 | ---------------------------- | -------------------------------------- | -------------------------------------------- |
 | Route Table                  | `osiris.aws.routetable`                | ec2:DescribeRouteTables                      |
 | Internet Gateway             | `osiris.aws.gateway.internet`          | ec2:DescribeInternetGateways                 |

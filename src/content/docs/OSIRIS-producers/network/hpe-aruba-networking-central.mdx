@@ -1,6 +1,6 @@
 ---
-title: 'OSIRIS JSON Producer for HPE Aruba Networking Central platform'
-description: 'OSIRIS JSON producer for HPE infrastructure for Aruba Networking Central platform.'
+title: 'OSIRIS JSON Producers for HPE Aruba Networking Central platform'
+description: 'OSIRIS JSON Producers for HPE infrastructure for Aruba Networking Central platform.'
 lastUpdated: 2026-07-28T00:00:00Z
 sidebar:
   label: 'HPE'
@@ -9,11 +9,11 @@ sidebar:
 
 import { Aside,CardGrid, Card, Badge } from '@astrojs/starlight/components';
 
-The OSIRIS JSON HPE producer connects to HPE infrastructure platforms (in its first 0.1.0 release, Aruba Central is supported and others will come later) and generates OSIRIS JSON snapshots of your network topology, devices, interfaces, and connections.
+OSIRIS JSON Producers for HPE connect to HPE infrastructure platforms (in their first 0.1.0 release, Aruba Central is supported and others will come later) and generate OSIRIS JSON snapshots of your network topology, devices, interfaces, and connections.
 
 ## Prerequisites
 
-1. Install the OSIRIS Producer - see the [How to Install](/osiris-producers/installation/) page for more install options.
+1. Install OSIRIS JSON Producers - see the [How to Install](/osiris-producers/installation/) page for more install options.
 
 ## Supported platforms
 
@@ -27,10 +27,10 @@ The OSIRIS JSON HPE producer connects to HPE infrastructure platforms (in its fi
 
 ## Authentication
 
-The Aruba Central producer supports two credential types:
+OSIRIS JSON Producers for Aruba Central support two credential types:
 
 1. **API Gateway application**: Standard `client_id` and `client_secret` plus an OAuth2 token pair (`access_token` and `refresh_token`), created via the Central UI or OAuth2 flow.
-2. **HPE GreenLake Personal API client**: A self-service `client_id` and `client_secret` pair (generated at `common.cloud.hpe.com/manage-account/api`). No access/refresh token pair is needed upfront; the producer mints tokens automatically against the GreenLake SSO endpoint.
+2. **HPE GreenLake Personal API client**: A self-service `client_id` and `client_secret` pair (generated at `common.cloud.hpe.com/manage-account/api`). No access/refresh token pair is needed upfront; OSIRIS JSON Producers mint tokens automatically against the GreenLake SSO endpoint.
 
 <Aside type="caution">There are deliberately no CLI flags like `--client-id` or `--client-secret` to prevent secrets from leaking into shell history. Always supply credentials via a token file or the interactive prompts.</Aside>
 
@@ -39,7 +39,7 @@ The Aruba Central producer supports two credential types:
 
 ### Single mode
 
-By default, the producer runs interactively. It will auto-detect your cluster and list the sites available in your account, prompting you to select one or more. Each selected site generates its own separate OSIRIS JSON document.
+By default, OSIRIS JSON Producers run interactively. They will auto-detect your cluster and list the sites available in your account, prompting you to select one or more. Each selected site generates its own separate OSIRIS JSON document.
 
 ```bash
 # Default mode
@@ -51,7 +51,7 @@ osirisjson-producer arubacentral --purpose audit
 
 ### Run without login interaction
 
-The producer is designed to run without interactive login if needed.
+OSIRIS JSON Producers are designed to run without interactive login if needed.
 
 ```bash
 # This writes a `arubacentral-token.json` skeleton. Populate it with your credentials.
@@ -92,9 +92,9 @@ osirisjson-producer arubacentral --all --token-file ./arubacentral-token.json -o
 | `--include-raw-body`  |       | Attaches full API responses to resources. Requires `--purpose audit`.                 |
 | `--safe-failure-mode` |       | Secret handling: `fail-closed` (default), `log-and-redact`, `off`.                    |
 
-## What the producer collects
+## What OSIRIS JSON Producers collect
 
-The OSIRIS JSON producer for Aruba Networking Central extracts the following inventory and topology:
+OSIRIS JSON Producers for Aruba Networking Central extract the following inventory and topology:
 
 **Run in documentation mode (Default)**
 
@@ -108,7 +108,7 @@ The OSIRIS JSON producer for Aruba Networking Central extracts the following inv
 | Clients               | `osiris.hpe.arubacentral.client` (unified wired/wireless clients)                             |
 | Neighbors (Topology)  | LLDP/CDP adjacencies mapping device-to-device connections (`network` connections)             |
 | Unmanaged devices     | `osiris.hpe.arubacentral.device` (Stubs out 3rd-party edge devices found via CDP/LLDP)        |
-| Config Health & Sites | Maps Aruba's config-health compliance and site-health to OSIRIS `status` fields               |
+| Config Health & Sites | Maps Aruba's config-health compliance and site-health to OSIRIS JSON `status` fields               |
 
 **Run in audit mode adds**
 
@@ -134,7 +134,7 @@ Re-running the command adds new timestamped files alongside prior ones, creating
 
 ## OSIRIS JSON output structure
 
-The Aruba Central producer emits the standard OSIRIS JSON envelope:
+OSIRIS JSON Producers for Aruba Central emit the standard OSIRIS JSON envelope:
 
 ```json
 {

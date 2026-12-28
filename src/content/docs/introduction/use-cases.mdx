@@ -53,11 +53,11 @@ Below are the ten high-impact use cases where OSIRIS JSON bridges the gap betwee
 
     **The Solution**
 
-    Feed OSIRIS JSON snapshots into the OSIRIS Consumers pipeline to automatically generate Markdown documentation and interactive Mermaid.js and high quality automated Draw.io diagrams.
+    Feed OSIRIS JSON snapshots into the OSIRIS JSON Consumers pipeline to automatically generate Markdown documentation and interactive Mermaid.js and high quality automated Draw.io diagrams.
 
     **The Advantage**
 
-    Visuals and documentation are always perfectly synced with the actual state of the infrastructure. When the something changes, the CI/CD pipeline simply pulls a new OSIRIS snapshot and regenerates the diagrams and documentation automatically.
+    Visuals and documentation are always perfectly synced with the actual state of the infrastructure. When the something changes, the CI/CD pipeline simply pulls a new OSIRIS JSON snapshot and regenerates the diagrams and documentation automatically.
   </Card>
 
   <Card title="4. Deterministic Configuration Drift Detection">
@@ -71,7 +71,7 @@ Below are the ten high-impact use cases where OSIRIS JSON bridges the gap betwee
 
     **The Advantage**
 
-    Because OSIRIS uses a strict, vendor-neutral schema, you can run a simple, programmatic diff between the JSON files to instantly identify missing resources, altered connections, or modified metadata regardless of the underlying provider or vendor namespace.
+    Because OSIRIS JSON uses a strict, vendor-neutral schema, you can run a simple, programmatic diff between the JSON files to instantly identify missing resources, altered connections, or modified metadata regardless of the underlying provider or vendor namespace.
   </Card>
 
   <Card title="5. Zero-Knowledge Handover & Incident Triage">
@@ -109,7 +109,7 @@ Below are the ten high-impact use cases where OSIRIS JSON bridges the gap betwee
 
     **The Solution**
 
-    Run an OSIRIS Producer on the legacy environment to capture all compute, storage, and networking dependencies.
+    Run OSIRIS JSON Producers on the legacy environment to capture all compute, storage, and networking dependencies.
 
     **The Advantage**
 
@@ -127,7 +127,7 @@ Below are the ten high-impact use cases where OSIRIS JSON bridges the gap betwee
 
     **The Advantage**
 
-    Because OSIRIS maps infrastructure as a graph with explicit source and target relationships, security teams can programmatically traverse the graph to identify every single resource exposed to the compromised node, isolating the threat immediately.
+    Because OSIRIS JSON maps infrastructure as a graph with explicit source and target relationships, security teams can programmatically traverse the graph to identify every single resource exposed to the compromised node, isolating the threat immediately.
   </Card>
 
   <Card title="9. IT/OT Convergence & Industrial Control Auditing">
@@ -141,7 +141,7 @@ Below are the ten high-impact use cases where OSIRIS JSON bridges the gap betwee
 
     **The Advantage**
 
-    OSIRIS JSON Producers is designed to run with zero third-party dependencies, completely offline and on-premise making it perfect for OT environments with strict air-gapping requirements. Auditors and security officers get a single, vendor-neutral topology mapping the boundaries between IT enterprise networks and OT control systems. They can programmatically verify zoning compliance and detect illegal cross-boundary connections without executing invasive active discovery scans that risk interrupting sensitive industrial machinery.
+    OSIRIS JSON Producers are designed to run with zero third-party dependencies, completely offline and on-premise making it perfect for OT environments with strict air-gapping requirements. Auditors and security officers get a single, vendor-neutral topology mapping the boundaries between IT enterprise networks and OT control systems. They can programmatically verify zoning compliance and detect illegal cross-boundary connections without executing invasive active discovery scans that risk interrupting sensitive industrial machinery.
   </Card>
 
   <Card title="10. Private and on-premise Infrastructure Snapshots with Automation First Philosophy and AI when needed">

@@ -58,10 +58,10 @@ Explore the catalog of physical and facility infrastructure examples. Open or do
 When analyzing these examples, keep the following architectural concepts in mind:
 
 ### 1. Unified ID Space for Hybrid Assets
-In OT systems are highly standardized and traditional compared to IT in constant evolution and devices may not have typical identifiers like cloud-like UUIDs or ARNs. OSIRIS uses deterministic, physical IDs (often derived from serial numbers, MAC addresses, or manually assigned facility-based tags like ISA-95 hierarchical strings, e.g., `ot::mxp::fac-01::door-01::ctrl`). This unifies physical assets with virtual instances under a single ID space.
+In OT systems are highly standardized and traditional compared to IT in constant evolution and devices may not have typical identifiers like cloud-like UUIDs or ARNs. OSIRIS JSON uses deterministic, physical IDs (often derived from serial numbers, MAC addresses, or manually assigned facility-based tags like ISA-95 hierarchical strings, e.g., `ot::mxp::fac-01::door-01::ctrl`). This unifies physical assets with virtual instances under a single ID space.
 
 ### 2. Multi-Protocol Edge Connections
-While IT network connections are typically TCP/IP Ethernet links, OT relies on diverse transports (e.g., Modbus, BACnet, serial connections, PoE). OSIRIS connections use custom subtypes to explicitly model these protocols and physical power requirements without breaking base validation rules.
+While IT network connections are typically TCP/IP Ethernet links, OT relies on diverse transports (e.g., Modbus, BACnet, serial connections, PoE). OSIRIS JSON connections use custom subtypes to explicitly model these protocols and physical power requirements without breaking base validation rules.
 
 ### 3. Security Boundary Representation
-OT security relies on strict zoning (such as the Purdue Model). OSIRIS groups are used to represent these security zones (e.g., Level 0 to Level 4) and firewalled interfaces. This enables security auditors to programmatically verify that no direct connections traverse the boundary between the public internet and control-room PLCs.
+OT security relies on strict zoning (such as the Purdue Model). OSIRIS JSON groups are used to represent these security zones (e.g., Level 0 to Level 4) and firewalled interfaces. This enables security auditors to programmatically verify that no direct connections traverse the boundary between the public internet and control-room PLCs.

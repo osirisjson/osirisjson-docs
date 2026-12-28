@@ -11,7 +11,7 @@ import { Badge, Steps, Card, CardGrid } from '@astrojs/starlight/components';
 
 Thank you for your interest in contributing to **OSIRIS JSON**.
 
-OSIRIS is a vendor-neutral, open specification for infrastructure resource interchange. It is community-driven, openly reviewable, and designed to be practical to implement working under full user control without any third-party SaaS licence or AI platform to operate.
+OSIRIS JSON is a vendor-neutral, open specification for infrastructure resource interchange. It is community-driven, openly reviewable, and designed to be practical to implement working under full user control without any third-party SaaS licence or AI platform to operate.
 
 This guide outlines our project roles, decision-making processes, and step-by-step instructions for proposing, reviewing, and implementing changes.
 
@@ -35,7 +35,7 @@ We believe that project responsibility should follow demonstrated trust, constru
   </Card>
 
   <Card title="Maintainer">
-    Responsible for the quality, coherence, and long-term direction of the specification, schemas, producers, and release notes. Maintainers have merge and release authority.
+    Responsible for the quality, coherence, and long-term direction of the specification, schemas, OSIRIS JSON Producers, and release notes. Maintainers have merge and release authority.
     
     <Badge text="Progression" variant="tip" /> Invited by existing maintainers after a sustained pattern of trusted work, technical leadership, and respect for the [Code of Conduct](https://osirisjson.org/commitments/codeofconduct/).
   </Card>
@@ -49,14 +49,14 @@ When evaluating changes to the specification, schemas, or tooling, the community
 - **Simplicity**: Favor lightweight, readable JSON over complex nesting.
 - **Vendor Neutrality**: The core specification must not favor any single cloud provider or hardware vendor.
 - **Extensibility**: Support customization (via the `extensions` map) without causing core schema fragmentation.
-- **Explicit over Implicit**: Document relationships and expectations explicitly rather than relying on consumer assumptions.
-- **Practicality**: The specification must remain straightforward for independent developers to implement in custom producers and consumers.
+- **Explicit over Implicit**: Document relationships and expectations explicitly rather than relying on assumptions about OSIRIS JSON Consumers.
+- **Practicality**: The specification must remain straightforward for independent developers to implement in custom OSIRIS JSON Producers and OSIRIS JSON Consumers.
 
 ---
 
 ## The Change Process
 
-Proposing a change to the OSIRIS JSON specification, schemas, producers or documentation follows a structured workflow:
+Proposing a change to the OSIRIS JSON specification, schemas, OSIRIS JSON Producers or documentation follows a structured workflow:
 
 <Steps>
   1. **Discuss the Problem**
@@ -86,7 +86,7 @@ Editorial changes are improvements that do not alter the requirements or behavio
 - Editorial changes can be merged quickly after basic review.
 
 ### 2. Normative Changes
-Normative changes alter requirements, schemas, validation logic, or the obligations of producers and consumers. OSIRIS JSON uses established [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119) keywords (e.g., `MUST`, `SHOULD`, `MAY`, `MUST NOT`) to define normative requirements. 
+Normative changes alter requirements, schemas, validation logic, or the obligations of OSIRIS JSON Producers and OSIRIS JSON Consumers. OSIRIS JSON uses established [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119) keywords (e.g., `MUST`, `SHOULD`, `MAY`, `MUST NOT`) to define normative requirements. 
 
 Normative changes require:
 - A detailed compatibility analysis.
