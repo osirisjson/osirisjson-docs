@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+	<defs>
+		<radialGradient id="glow" cx="14.704045" cy="7.1407671" r="15.875004" gradientTransform="matrix(50.308678,-0.02129498,0.08549039,63.904592,59.64848,-568.5152)" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#23355f" />
+			<stop offset="1" stop-color="#011826" />
+		</radialGradient>
+	</defs>
+	<rect width="1600" height="900" fill="url(#glow)" />
+</svg>

@@ -145,7 +145,7 @@
 
 	--sl-color-bg: var(--osirisjson-baritone-blue);
 	--sl-color-bg-nav: #0a2237;
-	--sl-color-bg-sidebar: #061d2e;
+	--sl-color-bg-sidebar: rgba(1, 24, 38, 0.45); /* lets the page background through */
 	--sl-color-bg-inline-code: var(--osirisjson-navy);
 	--sl-color-bg-accent: var(--osirisjson-ivory); /* buttons and links */
 
@@ -208,6 +208,21 @@
 	--osirisjson-aside-danger-border: var(--osirisjson-red);
 	--osirisjson-aside-danger-bg: #ef44441a;
 	--osirisjson-aside-danger-text-accent: var(--osirisjson-parchment);
+}
+
+/* Page background for dark mode. It stays in place while the page scrolls.
+   A fixed layer is used because background-attachment: fixed is unreliable on iOS. */
+@media screen {
+	:root:not([data-theme='light']) body::before {
+		content: '';
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: -1;
+		height: 100vh;
+		height: 100lvh;
+		background: url('../assets/background/dark.svg') center / cover no-repeat;
+		pointer-events: none;
+	}
 }
 
 /* Light mode */
