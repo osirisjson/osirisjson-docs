@@ -74,16 +74,16 @@ The website is built with [Astro](https://astro.build/) and
 [Starlight](https://starlight.astro.build/). Most pages are MDX files,
 which are Markdown files that can also use components.
 
-| Path                                        | What it contains                                            |
-| ------------------------------------------- | ----------------------------------------------------------- |
-| `src/content/docs/`                         | Website pages. Most contributions happen here.              |
-| `src/assets/`                               | Images used in pages                                        |
-| `src/components/`                           | Header, footer, sidebar and other interface parts           |
-| `src/components/ui/sidebar/sidebar-data.ts` | The sidebar menu that visitors see                          |
-| `src/config/nav.ts`                         | Links in the header menu                                    |
-| `src/styles/osiris-theme.css`               | Colors, fonts and layout                                    |
-| `public/`                                   | Files published unchanged, such as icons and JSON examples  |
-| `astro.config.mjs`                          | Site settings and the order of previous and next page links |
+| Path                          | What it contains                                                |
+| ----------------------------- | --------------------------------------------------------------- |
+| `src/content/docs/`           | OSIRIS JSON Documentation                                       |
+| `src/assets/`                 | Images used in pages                                            |
+| `src/components/`             | Header, footer, sidebar and other interface parts               |
+| `src/config/sidebar.ts`       | The sidebar menu, and the order of previous and next page links |
+| `src/config/nav.ts`           | Links in the header menu                                        |
+| `src/styles/osiris-theme.css` | Colors, fonts and layout                                        |
+| `public/`                     | Files published unchanged, such as icons and JSON examples      |
+| `astro.config.mjs`            | Site settings                                                   |
 
 A file's path gives you its address in lowercase. For example,
 `src/content/docs/introduction/welcome.mdx` becomes
@@ -111,8 +111,7 @@ To add a page:
 
 1. Create the file under `src/content/docs/`, using lowercase words
    separated by hyphens, such as `my-new-page.mdx`.
-2. Add the page to **both** `src/components/ui/sidebar/sidebar-data.ts`
-   and the `sidebar` list in `astro.config.mjs`. Without this, the page
+2. Add the page to `src/config/sidebar.ts`. Without this, the page
    exists but does not appear in the menu.
 3. Link to other pages by their address, such as `/introduction/welcome/`.
 
@@ -128,9 +127,9 @@ Then stop the server and run:
 npm run verify
 ```
 
-This checks formatting and types, builds the website and looks for
-broken internal links. If only the formatting check fails, run
-`npm run format` and try again.
+This checks formatting and types, builds the website, looks for broken
+internal links and confirms that the published Core Schema is unchanged.
+If only the formatting check fails, run `npm run format` and try again.
 
 ## Open your pull request
 
