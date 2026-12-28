@@ -77,6 +77,8 @@ which are Markdown files that can also use components.
 | Path                              | What it contains                                                |
 | --------------------------------- | --------------------------------------------------------------- |
 | `src/content/docs/`               | OSIRIS JSON Documentation                                       |
+| `src/content/home/`               | The homepage and the 404 page                                   |
+| `src/content/` (other folders)    | The other sections of the website, one folder each              |
 | `src/assets/`                     | Images used in pages                                            |
 | `src/components/`                 | Header, footer, sidebar and other interface parts               |
 | `src/config/sidebar.ts`           | The sidebar menu, and the order of previous and next page links |
@@ -87,7 +89,7 @@ which are Markdown files that can also use components.
 
 A file's path gives you its address in lowercase. For example,
 `src/content/docs/introduction/welcome.mdx` becomes
-`/introduction/welcome/`.
+`/docs/introduction/welcome/`.
 
 ## Edit or add a page
 
@@ -113,7 +115,8 @@ To add a page:
    separated by hyphens, such as `my-new-page.mdx`.
 2. Add the page to `src/config/sidebar.ts`. Without this, the page
    exists but does not appear in the menu.
-3. Link to other pages by their address, such as `/introduction/welcome/`.
+3. Link to other pages by their address, such as
+   `/docs/introduction/welcome/`.
 
 Use made-up data in examples and screenshots. Never include real
 hostnames, IP addresses, serial numbers, credentials or customer names.

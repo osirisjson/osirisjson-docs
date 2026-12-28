@@ -6,7 +6,7 @@ import Search from 'virtual:starlight/components/Search';
 
 import NavDropdown from './NavDropdown.astro';
 import { navEntries } from '../config/nav';
-import logo from '../assets/logo/osiris-logo-color-negative.svg';
+import logo from '../assets/logo/osirisjson-logo-color-negative.svg';
 import githubIconRaw from '../assets/icons/brand/github.svg?raw';
 
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
@@ -50,8 +50,6 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 		<div class="search-wrapper">
 			<Search />
 		</div>
-		<a href="/osiris-producers/installation/" class="try-osirisjson-link sl-hidden md:sl-flex"
-			>Install OSIRIS JSON</a
-		>
+		<a href="/download/" class="try-osirisjson-link sl-hidden md:sl-flex">Install OSIRIS JSON</a>
 	</div>
 </div>

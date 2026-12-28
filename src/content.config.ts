@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 
 // Only published pages appear in search engines and the site search.
@@ -13,17 +13,30 @@ const sectionPage = z.object({
 
 export const collections = {
 	docs: defineCollection({
-		loader: docsLoader(),
+		// Starlight's own loader publishes src/content/docs/ at the root of the website.
+		// Reading from src/content/ instead makes the folder path the page address:
+		//   docs/producers/installation.mdx -> /docs/producers/installation/
+		// Files in home/ are the exception. They hold the homepage (/) and the 404 page.
+		loader: glob({
+			base: './src/content',
+			pattern: '{docs,home}/**/[^_]*.{md,mdx}',
+			generateId: ({ entry }) =>
+				entry
+					.replace(/\.mdx?$/, '')
+					.replace(/^home\//, '')
+					.replace(/\/index$/, '')
+					.toLowerCase(),
+		}),
 		schema: docsSchema(),
 	}),
 	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
 
 	// The home page of each section, such as specification/index.mdx for /specification/.
-	// The documentation pages in src/content/docs/ belong to Starlight's own collection.
+	// The pages in src/content/docs/ and src/content/home/ belong to Starlight's own collection.
 	sections: defineCollection({
 		loader: glob({
 			base: './src/content',
-			pattern: ['*/index.mdx', '!docs/index.mdx'],
+			pattern: ['*/index.mdx', '!docs/index.mdx', '!home/index.mdx'],
 			generateId: ({ entry }) => entry.replace(/\/index\.mdx$/, ''),
 		}),
 		schema: sectionPage,

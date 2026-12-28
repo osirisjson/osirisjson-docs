@@ -34,7 +34,7 @@ export default defineConfig({
 		starlight({
 			title: 'OSIRIS JSON Docs',
 			logo: {
-				src: './src/assets/logo/osiris-logo-color-negative.svg',
+				src: './src/assets/logo/osirisjson-logo-color-negative.svg',
 				alt: 'OSIRIS JSON',
 				replacesTitle: true,
 			},
@@ -42,9 +42,11 @@ export default defineConfig({
 			// Use Starlight's Markdown features, such as notes and heading links, outside src/content/docs/.
 			markdown: {
 				processedDirs: [
+					'./src/content/home/',
 					'./src/content/specification/',
 					'./src/content/lexicon/',
 					'./src/content/artwork/',
+					'./src/content/download/',
 				],
 			},
 			editLink: {
@@ -73,7 +75,7 @@ export default defineConfig({
 		}),
 		sitemap({
 			// Sample pages for now, development is in progress
-			filter: (page) => !/\/(artwork|lexicon|specification)\//.test(page),
+			filter: (page) => !/\/(artwork|download|lexicon|specification)\//.test(page),
 		}),
 	],
 	vite: {
