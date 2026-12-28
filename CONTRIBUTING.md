@@ -118,6 +118,9 @@ To add a page:
 3. Link to other pages by their address, such as
    `/docs/introduction/welcome/`.
 
+If you move or rename a page, redirect its old address in
+`public/_redirects` and add it to `scripts/old-addresses.txt`.
+
 Use made-up data in examples and screenshots. Never include real
 hostnames, IP addresses, serial numbers, credentials or customer names.
 
@@ -131,7 +134,8 @@ npm run verify
 ```
 
 This checks formatting and types, builds the website, looks for broken
-internal links and compares the Core Schema with the [OSIRIS JSON repository](https://github.com/osirisjson/osiris/tree/main/schema),
+internal links, tests that old addresses still work and compares the
+Core Schema with the [OSIRIS JSON repository](https://github.com/osirisjson/osiris/tree/main/schema),
 which is its source. You need an internet connection for that last step.
 If only the formatting check fails, run `npm run format` and try again.
 
@@ -184,6 +188,8 @@ entirely from scratch by large language models.
 ## Community and licences
 
 Everyone taking part is expected to follow our [Code of Conduct](https://github.com/osirisjson/osiris/blob/main/CODE_OF_CONDUCT.md).
-Documentation is published under [CC BY 4.0](LICENSE) and code examples
-under the [MIT License](LICENSE-CODE). By contributing, you agree that
+Documentation is published under [CC BY 4.0](LICENSE), code examples
+under the [MIT License](LICENSE-CODE) and the source code written for this
+website under the [Apache License 2.0](LICENSE-APACHE). Astro, Starlight
+and other packages keep their own licences. By contributing, you agree that
 your work is shared under the licence that applies to it.

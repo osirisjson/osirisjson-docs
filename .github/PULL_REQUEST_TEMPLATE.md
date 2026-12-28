@@ -20,7 +20,7 @@ mobile. -->
 ## Review checklist
 
 <!-- CI runs on this pull request and checks formatting, types, the build,
-internal links, the OSIRIS JSON Core Schema and secrets.
+internal links, old addresses, the OSIRIS JSON Core Schema and secrets.
 Run `npm run verify` first to find most problems early. For a first
 contribution, a maintainer may need to start CI. -->
 

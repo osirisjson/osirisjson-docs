@@ -1,0 +1,63 @@
+# Published addresses that must keep working. `npm run check:addresses` tests them.
+#
+#   /old/ -> /new/   the old address redirects to the new page in one step
+#                    (without the final slash, Cloudflare may need a second step)
+#   /file            the address still opens directly, without a redirect
+#
+# When you move or rename a page, add its old address here and a redirect in
+# public/_redirects. Do not remove lines: other websites link to these addresses.
+
+# Documentation
+/community/contributing/ -> /docs/community/contributing/
+/community/style-guidelines/components/ -> /docs/community/style-guidelines/components/
+/community/style-guidelines/introduction/ -> /docs/community/style-guidelines/introduction/
+/community/support/ -> /docs/community/support/
+/developer-guidelines/architecture/ -> /docs/developer-guidelines/architecture/
+/developer-guidelines/producers/producer-guidelines/ -> /docs/developer-guidelines/producers/producer-guidelines/
+/developer-guidelines/producers/producer-sdk/ -> /docs/developer-guidelines/producers/producer-sdk/
+/developer-guidelines/producers/writing-a-producer/ -> /docs/developer-guidelines/producers/writing-a-producer/
+/developer-guidelines/welcome/ -> /docs/developer-guidelines/welcome/
+/examples/it-infrastructure/ -> /docs/examples/it-infrastructure/
+/examples/ot-infrastructure/ -> /docs/examples/ot-infrastructure/
+/introduction/use-cases/ -> /docs/introduction/use-cases/
+/introduction/welcome/ -> /docs/introduction/welcome/
+/introduction/what-is-osiris/ -> /docs/introduction/what-is-osiris/
+/osiris-consumers/getting-started/ -> /docs/consumers/getting-started/
+/osiris-producers/getting-started/ -> /docs/producers/getting-started/
+/osiris-producers/hyperscalers/amazon-aws/ -> /docs/producers/hyperscalers/amazon-aws/
+/osiris-producers/hyperscalers/microsoft-azure/ -> /docs/producers/hyperscalers/microsoft-azure/
+/osiris-producers/installation/ -> /docs/producers/installation/
+/osiris-producers/network/cisco/ -> /docs/producers/network/cisco/
+/osiris-producers/network/hpe-aruba-networking-central/ -> /docs/producers/network/hpe-aruba-networking-central/
+/osiris-producers/security/ -> /docs/producers/security/
+/validate/toolbox-cli/ -> /docs/validate/toolbox-cli/
+/validate/validation-levels/ -> /docs/validate/validation-levels/
+
+# Specification
+/en/specification -> /specification/v1.0/
+
+# Media kit
+/media-kit/ -> /artwork/
+/en/media-kit/ -> /artwork/
+
+# Core Schema and example files
+/schema/v1.0/osiris.schema.json
+/examples/v1.0/OT/on-premise/osiris_security_camera.json
+/examples/v1.0/OT/on-premise/osiris_minimal_ot_infrastructure.json
+/examples/v1.0/OT/on-premise/osirisjson_zebra_ZT610_industrial_printer.drawio
+/examples/v1.0/OT/on-premise/osiris_it_ot_cross_network_topology.json
+/examples/v1.0/OT/on-premise/osiris_industrial_printer.json
+/examples/v1.0/OT/on-premise/osiris_industrial_printer.drawio
+/examples/v1.0/OT/on-premise/osiris_door_access_control.json
+/examples/v1.0/IT/on-premise/osiris_on_premise_network_topology.json
+/examples/v1.0/IT/on-premise/osiris_minimal_on_premise_infrastructure.json
+/examples/v1.0/IT/on-premise/osirisjson_on_premise_network_topology.drawio
+/examples/v1.0/IT/hyperscalers/osiris_simple_hyperscaler_infrastructure.json
+/examples/v1.0/IT/hyperscalers/osiris_multi_hyperscaler_environment.json
+/examples/v1.0/IT/hyperscalers/osiris_multi_hyperscaler_environment.drawio
+/examples/v1.0/IT/hyperscalers/osiris_minimal_hyperscalers_infrastructure.json
+/examples/v1.0/IT/hyperscalers/osirisjson_multi_hyperscaler_environment.drawio
+/examples/v1.0/IT/hyperscalers/osiris_hyperscaler_infrastructure_belonging.json
+/examples/v1.0/IT/hybrid/osirisjson_hybrid_hyperscaler_on_premise.drawio
+/examples/v1.0/IT/hybrid/osiris_hybrid_hyperscaler_on_premise.json
+/examples/v1.0/IT/cloud/osiris_minimal_cloud_provider_infrastructure.json

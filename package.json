@@ -12,7 +12,8 @@
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"check:links": "node scripts/check-links.mjs",
-		"verify": "npm run format:check && npm run check && npm run build && npm run check:links && npm run check:schema",
+		"check:addresses": "node scripts/check-addresses.mjs",
+		"verify": "npm run format:check && npm run check && npm run build && npm run check:links && npm run check:addresses && npm run check:schema",
 		"check:schema": "node scripts/check-schema.mjs"
 	},
 	"dependencies": {
