@@ -115,7 +115,7 @@ const xShare = `https://x.com/intent/post?url=${encodedUrl}&text=${encodedTitle}
 					if ((node.parentElement?.tagName || '').toLowerCase() === 'pre') return children();
 					return `\`${children()}\``;
 				case 'pre': {
-					const code = node.querySelector('code');
+					const code = (node as Element).querySelector('code');
 					const lang = code?.className?.match(/language-(\w+)/)?.[1] || '';
 					const text = code?.textContent || (node as Element).textContent || '';
 					return `\`\`\`${lang}\n${text.trim()}\n\`\`\`\n\n`;

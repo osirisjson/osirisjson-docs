@@ -13,6 +13,8 @@ export default defineConfig({
 		}),
 		starlight({
 			title: 'OSIRIS JSON Docs',
+			// src/pages/404.astro provides the 404 page.
+			disable404Route: true,
 			logo: {
 				src: './src/assets/logo/osiris-logo-color-positive.svg',
 				alt: 'OSIRIS JSON',
