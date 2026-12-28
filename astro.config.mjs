@@ -5,7 +5,7 @@ import mermaid from 'astro-mermaid';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-	site: 'https://docs.osirisjson.org',
+	site: 'https://osirisjson.org',
 	integrations: [
 		mermaid({
 			theme: 'default',
