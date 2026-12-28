@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and general feedback
+    url: https://github.com/orgs/osirisjson/discussions
+    about: Ask a question or share an idea with the community.
+  - name: Report a website security vulnerability
+    url: https://github.com/osirisjson/osirisjson-docs/security/advisories/new
+    about: Report it privately. Please do not open a public issue.

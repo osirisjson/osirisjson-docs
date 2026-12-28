@@ -1,0 +1,35 @@
+name: Suggest a website improvement
+description: Share an idea that would make the website easier to use or more helpful.
+title: 'proposal: '
+labels: ['enhancement']
+assignees: []
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the website?
+      options:
+        - Homepage
+        - Navigation or search
+        - Documentation pages
+        - News and RSS
+        - Commitments or community pages
+        - Media kit and downloads
+        - Design or mobile experience
+        - Whole website or something else
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do on the website?
+      description: Tell us what is difficult or missing today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: Describe your idea. A sketch or a link to an example is welcome.
+    validations:
+      required: true

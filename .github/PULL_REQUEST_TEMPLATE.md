@@ -1,0 +1,27 @@
+## What changed and why?
+
+<!-- Identify the affected page, component or configuration.
+Link the issue or discussion for a proposal.
+Small editorial fixes can go directly to a PR. -->
+
+## Compatibility
+
+<!-- For a moved, renamed or removed page, heading or file, list the old
+and new URLs. Explain how existing links, downloads or feeds are
+affected.
+For editorial changes, state that no URL or heading changed. -->
+
+## Verification
+
+<!-- Include commands and results, and the pages and links you checked.
+For a visual change, add before and after screenshots on desktop and
+mobile. -->
+
+## Review checklist
+
+- [ ] `npm run format:check`, `npm run check` and `npm run build` pass.
+- [ ] I checked the affected pages, internal links and images in a local preview.
+- [ ] I checked technical statements against the relevant OSIRIS JSON Specification, core schema or released OSIRIS JSON software.
+- [ ] I used synthetic, RFC compliant documentation or anonymized data and removed real infrastructure references, credentials and any real identifying details.
+- [ ] I followed the policy on AI-generated content in [CONTRIBUTING.md](https://github.com/osirisjson/osirisjson-docs/blob/main/CONTRIBUTING.md).
+- [ ] I updated the navigation head, footer or sidebar, related pages where applicable.
