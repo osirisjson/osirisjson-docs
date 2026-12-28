@@ -10,7 +10,9 @@
 		"astro": "astro",
 		"check": "astro check",
 		"format": "prettier --write .",
-		"format:check": "prettier --check ."
+		"format:check": "prettier --check .",
+		"check:links": "node scripts/check-links.mjs",
+		"verify": "npm run format:check && npm run check && npm run build && npm run check:links"
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "^3.7.8",

@@ -19,9 +19,12 @@ mobile. -->
 
 ## Review checklist
 
-- [ ] `npm run format:check`, `npm run check` and `npm run build` pass.
-- [ ] I checked the affected pages, internal links and images in a local preview.
+<!-- CI runs on every push to a feature or hotfix branch. Working from a
+fork? Run `npm run verify` before opening the pull request. -->
+
+- [ ] The CI checks pass on my branch, or `npm run verify` passes locally.
+- [ ] I checked the affected pages and images in a local preview, on desktop and mobile widths.
 - [ ] I checked technical statements against the relevant OSIRIS JSON Specification, core schema or released OSIRIS JSON software.
 - [ ] I used synthetic, RFC compliant documentation or anonymized data and removed real infrastructure references, credentials and any real identifying details.
 - [ ] I followed the policy on AI-generated content in [CONTRIBUTING.md](https://github.com/osirisjson/osirisjson-docs/blob/main/CONTRIBUTING.md).
-- [ ] I updated the navigation head, footer or sidebar, related pages where applicable.
+- [ ] I updated the header navigation, footer, sidebar and related pages where applicable.
