@@ -37,7 +37,8 @@ and agents. This file adds what an agent needs to know.
 
 ## Do not break
 
-- **Addresses:** when a page moves, add a redirect to `public/_redirects`.
+- **Addresses:** when a page moves, add a redirect to `public/_redirects`
+  and the old address to `scripts/old-addresses.txt`.
   Keep heading links working where you can.
 - **OSIRIS JSON Core Schema:** `public/schema/` must match the
   [OSIRIS JSON repository](https://github.com/osirisjson/osiris/tree/main/schema)

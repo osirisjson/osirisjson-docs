@@ -52,7 +52,7 @@ jobs:
         run: npm run check
 
   build:
-    name: Build, links and schema
+    name: Build, links, addresses and schema
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -76,6 +76,9 @@ jobs:
 
       - name: Check internal links
         run: npm run check:links
+
+      - name: Check old addresses
+        run: npm run check:addresses
 
       - name: Compare Core Schema with OSIRIS JSON repository osirisjson/osiris
         run: npm run check:schema
