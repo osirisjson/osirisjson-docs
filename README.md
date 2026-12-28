@@ -42,7 +42,7 @@ keep their own licenses.
 | Core Schema, copied from [osirisjson/osiris](https://github.com/osirisjson/osiris) | `public/schema/`                                                                                 | [CC BY 4.0](https://github.com/osirisjson/osiris/blob/main/LICENSE) |
 | Names, logos and brand icons                                                       | `src/assets/logo/`, `src/assets/icons/brand/`                                                    | Not licensed for reuse, see below                                   |
 
-## Third-parties trademarks and Legal Notices
+## Third-party trademarks and legal notices
 
 Brands, products, platforms or services referenced in this documentation
 may be either trademarks or registered trademarks of their respective
