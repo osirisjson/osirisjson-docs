@@ -19,10 +19,12 @@ mobile. -->
 
 ## Review checklist
 
-<!-- CI runs on every push to a feature or hotfix branch. Working from a
-fork? Run `npm run verify` before opening the pull request. -->
+<!-- CI runs on this pull request and checks formatting, types, the build,
+internal links, the OSIRIS JSON Core Schema and secrets.
+Run `npm run verify` first to find most problems early. For a first
+contribution, a maintainer may need to start CI. -->
 
-- [ ] The CI checks pass on my branch, or `npm run verify` passes locally.
+- [ ] `npm run verify` passes locally, and I will fix any CI check that fails on this pull request.
 - [ ] I checked the affected pages and images in a local preview, on desktop and mobile widths.
 - [ ] I checked technical statements against the relevant OSIRIS JSON Specification, core schema or released OSIRIS JSON software.
 - [ ] I used synthetic, RFC compliant documentation or anonymized data and removed real infrastructure references, credentials and any real identifying details.
