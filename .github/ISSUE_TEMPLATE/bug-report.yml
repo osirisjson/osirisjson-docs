@@ -1,0 +1,55 @@
+name: Something on the website is not working
+description: Report a problem with a page, menu, search, form, download or display.
+title: 'fix: '
+labels: ['bug']
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Please leave out names, email addresses and other
+        personal details, including in references or screenshots.
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: Copy the address from your browser.
+      placeholder: 'https://osirisjson.org/docs/'
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is affected?
+      options:
+        - Page display or layout
+        - Menu or navigation
+        - Search or filters
+        - Notification signup form
+        - Image, diagram or video
+        - File download
+        - RSS feed
+        - Cookie preferences
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Tell us what you did and what you saw. A screenshot can help.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: 'Safari on iPhone, or Firefox on Windows'
+    validations:
+      required: true

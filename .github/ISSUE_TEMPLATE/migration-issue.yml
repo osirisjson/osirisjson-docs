@@ -1,0 +1,38 @@
+name: Broken or moved link
+description: Report a link, bookmark, download or feed address that no longer opens the right page.
+title: 'link: '
+labels: ['bug']
+assignees: []
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link that does not work
+      description: Copy the full address, including anything after "#".
+      placeholder: 'https://osirisjson.org/...'
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where did you find it?
+      description: Give the page address, or tell us if it came from a bookmark, search engine or another website.
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happens when you open it?
+      options:
+        - Page not found or another error
+        - The homepage opens
+        - A different page opens
+        - The right page opens at the wrong section
+        - The file or feed does not load
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to find? (optional)

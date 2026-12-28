@@ -1,0 +1,43 @@
+name: Accessibility barrier
+description: Tell us what makes the website difficult to read, navigate or use.
+title: 'accessibility: '
+labels: ['bug']
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only what you are comfortable making public.
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: Write "whole website" if the problem appears everywhere.
+    validations:
+      required: true
+  - type: dropdown
+    id: barrier
+    attributes:
+      label: What is the barrier related to?
+      multiple: true
+      options:
+        - Keyboard navigation or focus
+        - Screen reader
+        - Colour or contrast
+        - Text size or zoom
+        - Motion or animation
+        - Missing text alternative or captions
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What were you trying to do, and what got in the way?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device and assistive technology (optional)
+      placeholder: 'Firefox on Windows with NVDA'

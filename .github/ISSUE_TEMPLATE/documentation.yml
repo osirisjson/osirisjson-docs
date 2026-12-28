@@ -1,0 +1,42 @@
+name: Correct or improve a page
+description: Point out a mistake, outdated information, unclear wording or missing content.
+title: 'docs: '
+labels: ['documentation']
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a typo or other small fix, you can also open a pull request directly.
+        See [how to contribute](https://github.com/osirisjson/osirisjson-docs/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: page
+    attributes:
+      label: Page address and section
+      description: For missing content, tell us where you expected to find it.
+      placeholder: 'https://docs.osirisjson.org/introduction/welcome/'
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What needs attention?
+      options:
+        - Incorrect or outdated information
+        - Unclear explanation
+        - Missing content
+        - Typo or grammar
+        - Image or diagram
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What should we know?
+      description: Quote the text if you can, and tell us what you were trying to learn or do.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording (optional)
