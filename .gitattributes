@@ -1,0 +1,2 @@
+# Published OSIRIS JSON schemas are a public contract. Never convert their line endings.
+public/schema/** -text

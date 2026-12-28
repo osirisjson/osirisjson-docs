@@ -52,7 +52,7 @@ jobs:
         run: npm run check
 
   build:
-    name: Build and internal links
+    name: Build, links and schema
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -76,6 +76,9 @@ jobs:
 
       - name: Check internal links
         run: npm run check:links
+
+      - name: Check published Core Schema
+        run: npm run check:schema
 
   secrets:
     name: Secret scan
