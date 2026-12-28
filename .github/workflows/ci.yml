@@ -77,7 +77,7 @@ jobs:
       - name: Check internal links
         run: npm run check:links
 
-      - name: Check published Core Schema
+      - name: Compare Core Schema with OSIRIS JSON repository osirisjson/osiris
         run: npm run check:schema
 
   secrets:

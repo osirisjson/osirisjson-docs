@@ -128,7 +128,8 @@ npm run verify
 ```
 
 This checks formatting and types, builds the website, looks for broken
-internal links and confirms that the published Core Schema is unchanged.
+internal links and compares the Core Schema with the [OSIRIS JSON repository](https://github.com/osirisjson/osiris/tree/main/schema),
+which is its source. You need an internet connection for that last step.
 If only the formatting check fails, run `npm run format` and try again.
 
 ## Open your pull request
