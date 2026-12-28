@@ -1,4 +1,4 @@
-/* OSIRIS JSON theme for Starlight. https://osirisjson.org/media-kit/
+/* OSIRIS JSON theme for Astro. https://osirisjson.org/media-kit/
    Ported from osirisjson.org/ - the daisyUI "osiris-light" theme there
    is the source of truth for these colors.*/
 
@@ -698,6 +698,7 @@ button > kbd,
 }
 
 .osirisjson-header .try-osirisjson-link {
+	flex-shrink: 0;
 	align-items: center;
 	box-sizing: border-box;
 	height: 35px;
@@ -705,6 +706,7 @@ button > kbd,
 	padding: 0 1.125rem;
 	font-size: var(--sl-text-sm);
 	font-weight: 600;
+	white-space: nowrap;
 	text-decoration: none;
 	background-color: var(--sl-color-bg-accent);
 	color: var(--sl-color-text-invert);
@@ -726,6 +728,35 @@ button > kbd,
 		width: 250px;
 		max-width: 250px;
 		height: 35px;
+	}
+}
+
+/* Up to 1440px wide: use the space beside the logo so the whole menu fits. */
+@media (min-width: 50rem) and (max-width: 89.99rem) {
+	.osirisjson-header {
+		grid-template-columns: auto 1fr auto;
+	}
+
+	.osirisjson-header .right-group {
+		gap: 1rem;
+	}
+}
+
+/* A smaller search box keeps the logo at full size. */
+@media (min-width: 50rem) and (max-width: 71.99rem) {
+	.osirisjson-header .search-wrapper button[data-open-modal] {
+		width: 8rem;
+	}
+
+	.osirisjson-header .search-wrapper button[data-open-modal] > kbd {
+		display: none;
+	}
+}
+
+/* No room for the button here. The documentation sidebar also links to the installation page. */
+@media (min-width: 50rem) and (max-width: 63.99rem) {
+	.osirisjson-header .try-osirisjson-link {
+		display: none;
 	}
 }
 
