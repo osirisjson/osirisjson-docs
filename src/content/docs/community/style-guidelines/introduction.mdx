@@ -1,7 +1,7 @@
 ---
 title: 'Contribution Style Guidelines'
 description: 'Style guidelines for contributing to OSIRIS JSON documentation website.'
-lastUpdated: 2026-07-11T09:00:00Z
+lastUpdated: 2026-12-28T17:00:00Z
 sidebar:
   label: 'Style Guidelines'
   order: 1
@@ -45,15 +45,13 @@ Every MDX file must begin with a YAML frontmatter block containing the following
 title: 'Descriptive Page Title'
 description: 'A brief, SEO-friendly summary of the article (1-2 sentences).'
 lastUpdated: 2026-07-11T10:00:00Z
-sidebar:
-  label: 'Sidebar Label'
-  order: 3
 ---
 ```
 * **title**: Keep it concise but descriptive.
 * **description**: Essential for search visibility. Summarize what the user will learn on this page.
 * **lastUpdated**: Use the ISO 8601 UTC format. Update this when making non-trivial modifications.
-* **sidebar**: Set a short, clean `label` and define the `order` weight to manage its position in the sidebar menu.
+
+The sidebar menu does not use the frontmatter. To add a page to the menu or change its label or position, edit `src/config/sidebar.ts`.
 
 ---
 

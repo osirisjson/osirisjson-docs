@@ -77,7 +77,7 @@ which are Markdown files that can also use components.
 | Path                              | What it contains                                                |
 | --------------------------------- | --------------------------------------------------------------- |
 | `src/content/docs/`               | OSIRIS JSON Documentation                                       |
-| `src/content/home/`               | The homepage and the 404 page                                   |
+| `src/content/home/`               | The OSIRIS JSON homepage and the 404 page                       |
 | `src/content/` (other folders)    | The other sections of the website, one folder each              |
 | `src/assets/`                     | Images used in pages                                            |
 | `src/components/`                 | Header, footer, sidebar and other interface parts               |
@@ -134,6 +134,14 @@ This checks formatting and types, builds the website, looks for broken
 internal links and compares the Core Schema with the [OSIRIS JSON repository](https://github.com/osirisjson/osiris/tree/main/schema),
 which is its source. You need an internet connection for that last step.
 If only the formatting check fails, run `npm run format` and try again.
+
+We also recommend a scan for passwords and keys before each push.
+Install [gitleaks](https://github.com/gitleaks/gitleaks#installing), then
+turn the scan on once in your copy of the repository:
+
+```bash
+git config core.hooksPath .githooks
+```
 
 ## Open your pull request
 
