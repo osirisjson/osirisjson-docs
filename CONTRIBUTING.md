@@ -143,6 +143,8 @@ turn the scan on once in your copy of the repository:
 git config core.hooksPath .githooks
 ```
 
+GitHub runs the same scan automatically on every pull request.
+
 ## Open your pull request
 
 1. Commit your change with a short message that says what it does, such
