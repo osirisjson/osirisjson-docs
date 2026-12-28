@@ -3,53 +3,8 @@
 // just swapping the bars/close <Icon> SVGs as OSIRIS JSON use Material Symbols Outlined.
 ---
 
-<starlight-menu-button class="print:hidden">
-	<button
-		aria-expanded="false"
-		aria-label={Astro.locals.t('menuButton.accessibleLabel')}
-		aria-controls="starlight__sidebar"
-		class="sl-flex md:sl-hidden"
-	>
-		<span class="material-symbols-outlined open-menu" aria-hidden="true">menu</span>
-		<span class="material-symbols-outlined close-menu" aria-hidden="true">close</span>
-	</button>
-</starlight-menu-button>
-
-<script>
-	class StarlightMenuButton extends HTMLElement {
-		btn = this.querySelector('button')!;
-
-		constructor() {
-			super();
-			this.btn.addEventListener('click', () => this.toggleExpanded());
-
-			const parentNav = this.closest('nav');
-			if (parentNav) {
-				parentNav.addEventListener('keyup', (e) => this.closeOnEscape(e));
-			}
-
-			matchMedia('(min-width: 50em)').addEventListener('change', () => this.setExpanded(false));
-		}
-
-		setExpanded(expanded: boolean) {
-			this.setAttribute('aria-expanded', String(expanded));
-			document.body.toggleAttribute('data-mobile-menu-expanded', expanded);
-			document.querySelectorAll<HTMLElement>('.main-frame, .sl-skip-link').forEach((el) => {
-				el.toggleAttribute('inert', expanded);
-			});
-		}
-
-		toggleExpanded() {
-			this.setExpanded(this.getAttribute('aria-expanded') !== 'true');
-		}
-
-		closeOnEscape(e: KeyboardEvent) {
-			if (e.code === 'Escape') {
-				this.setExpanded(false);
-				this.btn.focus();
-			}
-		}
-	}
-
-	customElements.define('starlight-menu-button', StarlightMenuButton);
-</script>
+<button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden">
+	<span class="material-symbols-outlined open-menu" aria-hidden="true">menu</span>
+	<span class="material-symbols-outlined close-menu" aria-hidden="true">close</span>
+	<span class="sr-only">{Astro.locals.t('menuButton.accessibleLabel')}</span>
+</button>

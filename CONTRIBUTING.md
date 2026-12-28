@@ -74,16 +74,16 @@ The website is built with [Astro](https://astro.build/) and
 [Starlight](https://starlight.astro.build/). Most pages are MDX files,
 which are Markdown files that can also use components.
 
-| Path                          | What it contains                                                |
-| ----------------------------- | --------------------------------------------------------------- |
-| `src/content/docs/`           | OSIRIS JSON Documentation                                       |
-| `src/assets/`                 | Images used in pages                                            |
-| `src/components/`             | Header, footer, sidebar and other interface parts               |
-| `src/config/sidebar.ts`       | The sidebar menu, and the order of previous and next page links |
-| `src/config/nav.ts`           | Links in the header menu                                        |
-| `src/styles/osiris-theme.css` | Colors, fonts and layout                                        |
-| `public/`                     | Files published unchanged, such as icons and JSON examples      |
-| `astro.config.mjs`            | Site settings                                                   |
+| Path                              | What it contains                                                |
+| --------------------------------- | --------------------------------------------------------------- |
+| `src/content/docs/`               | OSIRIS JSON Documentation                                       |
+| `src/assets/`                     | Images used in pages                                            |
+| `src/components/`                 | Header, footer, sidebar and other interface parts               |
+| `src/config/sidebar.ts`           | The sidebar menu, and the order of previous and next page links |
+| `src/config/nav.ts`               | Links in the header menu                                        |
+| `src/styles/osirisjson-theme.css` | Colors, fonts and layout                                        |
+| `public/`                         | Files published unchanged, such as icons and JSON examples      |
+| `astro.config.mjs`                | Site settings                                                   |
 
 A file's path gives you its address in lowercase. For example,
 `src/content/docs/introduction/welcome.mdx` becomes

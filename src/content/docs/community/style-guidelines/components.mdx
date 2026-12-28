@@ -66,12 +66,12 @@ Never share unredacted production JSON files. Always run the redaction script be
 #### 4. Danger
 Use only for critical warnings, breaking changes, or actions that could cause data loss.
 <Aside type="danger">
-Modifying the core schema version without updating the validation rules will break compatibility with all consumers.
+Modifying the core schema version without updating the validation rules will break compatibility with all OSIRIS JSON Consumers.
 </Aside>
 
 ```markdown
 <Aside type="danger">
-Modifying the core schema version without updating the validation rules will break compatibility with all consumers.
+Modifying the core schema version without updating the validation rules will break compatibility with all OSIRIS JSON Consumers.
 </Aside>
 ```
 
@@ -164,7 +164,7 @@ Cards are ideal for homepage navigation, landing pages, or visually highlighting
     	[Getting started](/osiris-producers/getting-started/)
     </Card>
     <Card title='<span class="material-symbols-outlined card-icon" aria-hidden="true">extension</span> Developer guideline'>
-    	build and extend OSIRIS JSON producers.
+    	build and extend OSIRIS JSON Producers.
 
     	[Read the developer guide](/developer-guidelines/welcome/)
     </Card>
@@ -182,7 +182,7 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     	[Getting started](/osiris-producers/getting-started/)
     </Card>
     <Card title='<span class="material-symbols-outlined card-icon" aria-hidden="true">extension</span> Developer guideline'>
-    	build and extend OSIRIS JSON producers.
+    	build and extend OSIRIS JSON Producers.
 
     	[Read the developer guide](/developer-guidelines/welcome/)
     </Card> snapshots to detect drift and build topology.
@@ -205,7 +205,7 @@ Badges are used to display short inline metadata, such as version tags, release 
 * <Badge text="Info" variant="note" /> This look as a new feature to try.
 * <Badge text="Success" variant="success" /> Release for AWS is now stable.
 * <Badge text="Tip" variant="tip" /> The validator command is currently under test.
-* <Badge text="Caution" variant="caution" /> The OT producer is currently in Beta.
+* <Badge text="Caution" variant="caution" /> OSIRIS JSON Producers for OT are currently in Beta.
 * <Badge text="Warning" variant="danger" /> The compliance exporter is Experimental.
 
 ### Code to Copy
@@ -216,7 +216,7 @@ import { Badge } from '@astrojs/starlight/components';
 * <Badge text="Info" variant="note" /> This look as a new feature to try.
 * <Badge text="Success" variant="success" /> Release for AWS is now stable.
 * <Badge text="Tip" variant="tip" /> The validator command is currently under test.
-* <Badge text="Caution" variant="caution" /> The OT producer is currently in Beta.
+* <Badge text="Caution" variant="caution" /> OSIRIS JSON Producers for OT are currently in Beta.
 * <Badge text="Warning" variant="danger" /> The compliance exporter is Experimental.
 ```
 
@@ -229,7 +229,7 @@ Link Cards provide a clear, stylized block link to direct readers to other secti
 ### Example
 
 <LinkCard
-  title="Go Producer SDK Reference"
+  title="OSIRIS JSON Producers SDK Reference"
   description="Explore the official Go SDK packages and validation rules."
   href="/developer-guidelines/producers/producer-sdk/"
 />
@@ -240,7 +240,7 @@ Link Cards provide a clear, stylized block link to direct readers to other secti
 import { LinkCard } from '@astrojs/starlight/components';
 
 <LinkCard
-  title="Go Producer SDK Reference"
+  title="OSIRIS JSON Producers SDK Reference"
   description="Explore the official Go SDK packages and validation rules."
   href="/developer-guidelines/producers/producer-sdk/"
 />

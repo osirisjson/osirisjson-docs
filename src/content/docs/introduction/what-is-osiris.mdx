@@ -1,6 +1,6 @@
 ---
 title: 'What is OSIRIS JSON'
-description: 'OSIRIS is a vendor-neutral JSON interchange schema for describing infrastructure resources and topology across IT and OT environments.'
+description: 'OSIRIS JSON is a vendor-neutral JSON interchange schema for describing infrastructure resources and topology across IT and OT environments.'
 lastUpdated: 2026-07-20T13:40:00Z
 sidebar:
   label: 'What is OSIRIS JSON'
@@ -10,18 +10,18 @@ sidebar:
 import { CardGrid, Card, Badge, Aside, LinkCard } from '@astrojs/starlight/components';
 
 <Card title="Overview">
-OSIRIS (Open Specification for Infrastructure Resource Interchange Schema) **defines a vendor-neutral JSON format** for describing infrastructure resources, their properties and their topological relationships across heterogeneous environments with an extension path for OT where applicable.
+OSIRIS JSON (Open Specification for Infrastructure Resource Interchange Schema) **defines a vendor-neutral JSON format** for describing infrastructure resources, their properties and their topological relationships across heterogeneous environments with an extension path for OT where applicable.
 
-As an **interchange schema**, OSIRIS JSON normalizes exports from diverse sources and enables portable consumption by tools dedicated to diagramming, documentation, inventory/CMDB workflows, audit evidence and integrations without requiring each consumer to implement and maintain vendor-specific parsers.
+As an **interchange schema**, OSIRIS JSON normalizes exports from diverse sources and enables portable consumption by tools dedicated to diagramming, documentation, inventory/CMDB workflows, audit evidence and integrations without requiring OSIRIS JSON Consumers to implement and maintain vendor-specific parsers.
 
 OSIRIS JSON defines a canonical JSON schema that **acts as a neutral middleware** between infrastructure data sources and consuming applications. Instead of embedding vendor-specific parsing logic into every tool, OSIRIS JSON adopts a translation-layer approach:
 
 - **[PRODUCERS](/osiris-producers/getting-started/)** translate platforms and vendor-specific data formats into vendor-neutral OSIRIS JSON documents.
 - **[CONSUMERS](/osiris-consumers/getting-started/)** read and process OSIRIS JSON documents to automatically generate comprehensive infrastructure reports and draw.io topologies. They can also run a diff between historical documents to instantly visualize configuration drift over time all without requiring AI, third-party licenses, or SaaS solutions.
 
-This decouples data sources from consuming applications, reducing integration complexity from S×C (S sources × C consumers) to P+C (P producers + C consumers).
+This decouples data sources from consuming applications, reducing integration complexity from S×C (S sources × C OSIRIS JSON Consumers) to P+C (P OSIRIS JSON Producers + C OSIRIS JSON Consumers).
 
-This decouples data sources from applications and reduces integration complexity. In an environment with **S** source systems and **C** consuming applications, integration effort shifts from **S×C** direct mappings to **S** producer mappings (**source > OSIRIS**) plus **C** consumer mappings (**OSIRIS > application**).
+This decouples data sources from applications and reduces integration complexity. In an environment with **S** source systems and **C** consuming applications, integration effort shifts from **S×C** direct mappings to **S** mappings in OSIRIS JSON Producers (**source > OSIRIS JSON**) plus **C** mappings in OSIRIS JSON Consumers (**OSIRIS JSON > application**).
 
 </Card>
 
@@ -40,10 +40,10 @@ Infrastructure data is exposed through vendor-specific formats and models, with 
 
 <Aside type="tip" title="OSIRIS JSON Open Specification approach">
 	- **Neutral JSON interchange schema** - A vendor-neutral format for exchanging infrastructure resources and topology between systems.
-	- **Producers translate source exports into OSIRIS JSON documents** - Parsers/translators/discovery agents map native representations into the OSIRIS schema.
-	- **Consumers implement one schema for many sources** - Tools can read a single, well-defined document format across different environments.
+	- **OSIRIS JSON Producers translate source exports into OSIRIS JSON documents** - Parsers/translators/discovery agents map native representations into the OSIRIS JSON schema.
+	- **OSIRIS JSON Consumers implement one schema for many sources** - Tools can read a single, well-defined document format across different environments.
 	- **Explicit, first-class topology relationships** - Connections, dependencies, containment, and grouping are represented directly so a snapshot can describe what exists and how it relates at a point in time.
-	- **Forward compatibility through safe ignoring of unknown fields** - Consumers can ignore unknown properties and extensions without breaking basic processing.
+	- **Forward compatibility through safe ignoring of unknown fields** - OSIRIS JSON Consumers can ignore unknown properties and extensions without breaking basic processing.
 	- **Extensions are natively supported** - A defined mechanism allows vendors and users to enrich documents without breaking interoperability.
 </Aside>
 
@@ -187,8 +187,8 @@ The OSIRIS JSON core schema defines:
 ## Validation and interoperability
 
 :::tip[Schema conformance]
-OSIRIS v1.0 documents must conform to the JSON Schema.
-Consumers should ignore unknown fields for forward compatibility and apply version compatibility rules before processing.
+OSIRIS JSON v1.0 documents must conform to the JSON Schema.
+OSIRIS JSON Consumers should ignore unknown fields for forward compatibility and apply version compatibility rules before processing.
 :::
 
 ## Next steps
@@ -204,7 +204,7 @@ Consumers should ignore unknown fields for forward compatibility and apply versi
 	href="/examples/it-infrastructure/"
 />
 <LinkCard
-	title="Getting started with producers"
-	description="Learn how to get a first snapshot of your infrastructure with OSIRIS"
+	title="Getting started with OSIRIS JSON Producers"
+	description="Learn how to get a first snapshot of your infrastructure with OSIRIS JSON"
 	href="/osiris-producers/getting-started"
 />

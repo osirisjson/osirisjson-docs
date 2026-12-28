@@ -1,6 +1,6 @@
 ---
 title: 'OSIRIS JSON Validation Levels'
-description: 'Understand the three tiers of validation performed by the OSIRIS core engine: Structural, Semantic, and Domain validation.'
+description: 'Understand the three tiers of validation performed by the OSIRIS JSON core engine: Structural, Semantic, and Domain validation.'
 lastUpdated: 2026-05-21T09:00:00Z
 sidebar:
   label: 'Validation Levels'
@@ -9,7 +9,7 @@ sidebar:
 
 import { CardGrid, Card, Aside } from '@astrojs/starlight/components';
 
-The canonical OSIRIS core validation engine (`@osirisjson/core`) validates OSIRIS JSON documents using a three-tiered approach. This structured model ensures that documents are structurally correct, internally consistent, and follow production-ready modeling practices.
+The canonical OSIRIS JSON core validation engine (`@osirisjson/core`) validates OSIRIS JSON documents using a three-tiered approach. This structured model ensures that documents are structurally correct, internally consistent, and follow production-ready modeling practices.
 
 ---
 
@@ -35,7 +35,7 @@ Level 1 validation is schema-based. It verifies that the document is well-formed
 *   **JSON Schema Compliance**: Validates against the draft-07 core specification.
 
 <Aside type="danger" title="Level 1 Failures">
-  Level 1 violations are critical. Tooling and consumers should immediately halt execution and reject the document if structural validation fails.
+  Level 1 violations are critical. Tooling and OSIRIS JSON Consumers should immediately halt execution and reject the document if structural validation fails.
 </Aside>
 
 ---

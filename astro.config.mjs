@@ -19,15 +19,17 @@ export default defineConfig({
 				alt: 'OSIRIS JSON',
 				replacesTitle: true,
 			},
-			customCss: ['./src/styles/osiris-theme.css'],
+			customCss: ['./src/styles/osirisjson-theme.css'],
+			// Use Starlight's Markdown features, such as notes and heading links, outside src/content/docs/.
+			markdown: { processedDirs: ['./src/content/specification/', './src/content/lexicon/'] },
 			editLink: {
 				baseUrl: 'https://github.com/osirisjson/osirisjson-docs/edit/dev/',
 			},
 			expressiveCode: {
 				styleOverrides: {
 					borderRadius: '0.5rem',
-					borderColor: 'var(--osiris-table-border)',
-					codeBackground: 'var(--osiris-code-bg)',
+					borderColor: 'var(--osirisjson-table-border)',
+					codeBackground: 'var(--osirisjson-code-bg)',
 				},
 			},
 			components: {
@@ -44,7 +46,10 @@ export default defineConfig({
 			},
 			sidebar: starlightSidebar,
 		}),
-		sitemap(),
+		sitemap({
+			// Sample pages for now, development is in progress
+			filter: (page) => !/\/(lexicon|specification)\//.test(page),
+		}),
 	],
 	vite: {
 		build: {

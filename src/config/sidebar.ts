@@ -1,6 +1,7 @@
-// The one place to edit the documentation sidebar. It drives both the menu that
-// visitors see (src/components/ui/sidebar/Sidebar.astro) and Starlight's own
-// sidebar, which provides the previous and next page links.
+// The one place to edit the sidebars. Each section of the website can have its
+// own sidebar. They drive both the menu that visitors see
+// (src/components/ui/sidebar/Sidebar.astro) and Starlight's own sidebar, which
+// provides the previous and next page links.
 import type { StarlightUserConfig } from '@astrojs/starlight/types';
 
 export interface SidebarLink {
@@ -36,7 +37,8 @@ const page = (label: string, slug: string, badge?: SidebarLink['badge']): Sideba
 	...(badge && { badge }),
 });
 
-export const osirisSidebarSections: SidebarSection[] = [
+/** The documentation sidebar. Pages without a sidebar of their own also use it. */
+export const osirisjsonSidebarSections: SidebarSection[] = [
 	{
 		heading: 'Overview',
 		nodes: [
@@ -110,12 +112,18 @@ export const osirisSidebarSections: SidebarSection[] = [
 					page('Architecture', 'developer-guidelines/architecture'),
 					{
 						type: 'group',
-						label: 'Producer SDK',
+						label: 'OSIRIS JSON Producers SDK',
 						collapsed: true,
 						nodes: [
-							page('Producer guidelines', 'developer-guidelines/producers/producer-guidelines'),
+							page(
+								'OSIRIS JSON Producers guidelines',
+								'developer-guidelines/producers/producer-guidelines',
+							),
 							page('SDK Reference', 'developer-guidelines/producers/producer-sdk'),
-							page('Writing a producer', 'developer-guidelines/producers/writing-a-producer'),
+							page(
+								'Writing OSIRIS JSON Producers',
+								'developer-guidelines/producers/writing-a-producer',
+							),
 						],
 					},
 				],
@@ -147,14 +155,35 @@ export const osirisSidebarSections: SidebarSection[] = [
 	},
 ];
 
-const toStarlight = (nodes: SidebarNode[]): StarlightSidebar =>
-	nodes.map((node) =>
-		node.type === 'link'
-			? { label: node.label, slug: node.slug }
-			: { label: node.label, items: toStarlight(node.nodes) },
-	);
+/** Sidebars for the other sections, by the start of the page address. */
+const sectionSidebars: Record<string, SidebarSection[]> = {
+	'/specification/': [
+		{ heading: 'Specification', nodes: [page('Overview', 'specification')] },
+		{ heading: 'Versions', nodes: [page('Version 1.0', 'specification/v1.0')] },
+	],
+	'/lexicon/': [{ heading: 'Lexicon', nodes: [page('Overview', 'lexicon')] }],
+};
 
-export const starlightSidebar: StarlightSidebar = osirisSidebarSections.map((section) => ({
-	label: section.heading,
-	items: toStarlight(section.nodes),
-}));
+const findSectionSidebar = (pathname: string) =>
+	Object.entries(sectionSidebars).find(([start]) => `${pathname}/`.startsWith(start))?.[1];
+
+/** The sidebar to show on a page. */
+export const sidebarSectionsFor = (pathname: string): SidebarSection[] =>
+	findSectionSidebar(pathname) ?? osirisjsonSidebarSections;
+
+const toStarlight = (sections: SidebarSection[], key: 'slug' | 'link'): StarlightSidebar => {
+	const convert = (nodes: SidebarNode[]): StarlightSidebar =>
+		nodes.map((node) => {
+			if (node.type === 'group') return { label: node.label, items: convert(node.nodes) };
+			return key === 'slug'
+				? { label: node.label, slug: node.slug }
+				: { label: node.label, link: node.href };
+		});
+	return sections.map(({ heading, nodes }) => ({ label: heading, items: convert(nodes) }));
+};
+
+export const starlightSidebar = toStarlight(osirisjsonSidebarSections, 'slug');
+
+/** Starlight only knows slugs inside src/content/docs/, so other sections use addresses. */
+export const starlightSidebarFor = (pathname: string): StarlightSidebar =>
+	toStarlight(sidebarSectionsFor(pathname), 'link');

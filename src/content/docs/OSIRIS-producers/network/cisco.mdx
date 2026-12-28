@@ -1,6 +1,6 @@
 ---
-title: 'OSIRIS JSON Producer for Cisco'
-description: 'OSIRIS JSON producer for Cisco infrastructure: ACI/APIC, NX-OS, and IOS-XE platforms.'
+title: 'OSIRIS JSON Producers for Cisco'
+description: 'OSIRIS JSON Producers for Cisco infrastructure: ACI/APIC, NX-OS, and IOS-XE platforms.'
 lastUpdated: 2026-04-05T00:00:00Z
 sidebar:
   label: 'Cisco'
@@ -9,11 +9,11 @@ sidebar:
 
 import { CardGrid, Card, Badge } from '@astrojs/starlight/components';
 
-The OSIRIS JSON Cisco producer connects to Cisco infrastructure platforms (APIC, NX-OS, IOS-XE) and generates OSIRIS JSON snapshots of your network topology, devices, interfaces, and connections.
+OSIRIS JSON Producers for Cisco connect to Cisco infrastructure platforms (APIC, NX-OS, IOS-XE) and generate OSIRIS JSON snapshots of your network topology, devices, interfaces, and connections.
 
 ## Prerequisites
 
-1. Install the OSIRIS Producer - see the [How to Install](/osiris-producers/installation/) page for more install options.
+1. Install OSIRIS JSON Producers - see the [How to Install](/osiris-producers/installation/) page for more install options.
 
 ## Supported platforms
 
@@ -38,7 +38,7 @@ The OSIRIS JSON Cisco producer connects to Cisco infrastructure platforms (APIC,
 
 ## CLI usage
 
-The Cisco producer uses a dispatcher-style CLI with sub-producers:
+OSIRIS JSON Producers for Cisco use a dispatcher-style CLI with one subcommand per platform:
 
 ```
 osirisjson-producer cisco <subcommand> [flags]
@@ -84,11 +84,11 @@ The CSV template uses these columns:
 | `room`     |          | Room identifier                                             |
 | `zone`     |          | Zone or pod identifier                                      |
 | `hostname` | yes      | Device label used as output filename                        |
-| `type`     | yes      | Producer type: `apic`, `nxos`, `iosxe`                      |
+| `type`     | yes      | OSIRIS JSON Producers type: `apic`, `nxos`, `iosxe`                      |
 | `ip`       | yes      | IP address or FQDN of the target device                     |
-| `port`     |          | Override port (default: producer-specific)                  |
+| `port`     |          | Override port (default: platform-specific)                  |
 | `owner`    |          | `self` (default), `isp`, or `colo` - operator metadata only |
-| `notes`    |          | Free-text notes (ignored by producer)                       |
+| `notes`    |          | Free-text notes (ignored by OSIRIS JSON Producers)                       |
 
 Credentials are provided via `-u`/`-p` flags and apply to all targets in the batch.
 
@@ -101,7 +101,7 @@ Credentials are provided via `-u`/`-p` flags and apply to all targets in the bat
 | `--host`              | `-h`  | Target host (IP or FQDN, optionally with `:port`)                 |
 | `--username`          | `-u`  | Username for authentication                                       |
 | `--password`          | `-p`  | Password (omit for interactive prompt)                            |
-| `--port`              | `-P`  | Override port (default: producer-specific)                        |
+| `--port`              | `-P`  | Override port (default: platform-specific)                        |
 | `--detail`            |       | Detail level: `minimal` (default) or `detailed`                   |
 | `--insecure`          |       | Skip TLS certificate verification                                 |
 | `--safe-failure-mode` |       | Secret handling: `fail-closed` (default), `log-and-redact`, `off` |
@@ -126,7 +126,7 @@ Credentials are provided via `-u`/`-p` flags and apply to all targets in the bat
 
 ### ACI / APIC
 
-The APIC producer queries the following MO classes via the REST API:
+OSIRIS JSON Producers for APIC query the following MO classes via the REST API:
 
 **Minimal mode:**
 
@@ -151,7 +151,7 @@ The APIC producer queries the following MO classes via the REST API:
 
 ### NX-OS
 
-The NX-OS producer sends NX-API CLI commands in batched requests:
+OSIRIS JSON Producers for NX-OS send NX-API CLI commands in batched requests:
 
 **Minimal mode:**
 
@@ -176,7 +176,7 @@ The NX-OS producer sends NX-API CLI commands in batched requests:
 
 ### IOS-XE
 
-The IOS-XE producer uses NETCONF/YANG RPCs over SSH (default port 830):
+OSIRIS JSON Producers for IOS-XE use NETCONF/YANG RPCs over SSH (default port 830):
 
 **Minimal mode:**
 
@@ -199,7 +199,7 @@ The IOS-XE producer uses NETCONF/YANG RPCs over SSH (default port 830):
 
 ## OSIRIS JSON output structure
 
-All three producers emit the same OSIRIS JSON envelope:
+All three OSIRIS JSON Producers emit the same OSIRIS JSON envelope:
 
 ```json
 {

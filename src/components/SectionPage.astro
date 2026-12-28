@@ -1,0 +1,30 @@
+---
+// Shared page for the sections outside src/content/docs/, such as /specification/.
+// Adds the section's own sidebar and keeps unpublished pages out of search.
+import type { MarkdownHeading } from 'astro';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { starlightSidebarFor } from '../config/sidebar';
+
+interface Props {
+	data: { title: string; description: string; status: 'sample' | 'draft' | 'published' };
+	headings: MarkdownHeading[];
+}
+
+const { data, headings } = Astro.props;
+const isPublished = data.status === 'published';
+---
+
+<StarlightPage
+	frontmatter={{
+		title: data.title,
+		description: data.description,
+		pagefind: isPublished,
+		head: isPublished
+			? []
+			: [{ tag: 'meta' as const, attrs: { name: 'robots', content: 'noindex' } }],
+	}}
+	headings={headings}
+	sidebar={starlightSidebarFor(Astro.url.pathname)}
+>
+	<slot />
+</StarlightPage>
