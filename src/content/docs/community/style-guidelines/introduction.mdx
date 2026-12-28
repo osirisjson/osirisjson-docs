@@ -66,7 +66,7 @@ To maintain visual and reading consistency across the site:
 
 ### 2. Code Blocks and Casing
 * **Language Tags**: Always specify the language for syntax highlighting in triple-backtick code blocks (e.g., `json`, `go`, `bash`).
-* **JSON Properties**: Use `camelCase` for JSON properties and keys, matching the official schema specifications.
+* **JSON Properties**: Use `snake_case` for JSON properties and keys, matching the Core Schema (e.g., `native_id`).
 * **Go and Code Reference**: Follow standard Go naming conventions (`CamelCase` for exported identifiers).
 
 ---
@@ -76,7 +76,7 @@ To maintain visual and reading consistency across the site:
 Writing an article is only the first step. To maintain high quality over time:
 
 1. **Verify Code Examples**: Whenever a schema version updates, audit all articles containing relevant code blocks to ensure JSON payloads conform to the updated schema.
-2. **Prevent Dead Links**: Use relative paths for internal documentation links (e.g., `[Getting Started](/docs/producers/getting-started/)`) and verify that they resolve correctly.
+2. **Prevent Dead Links**: Start internal links with `/` and use the full page address (e.g., `[Getting Started](/docs/producers/getting-started/)`) and verify that they resolve correctly.
 3. **Redact Sensitive Information**: When providing example configurations or terminal outputs, ensure all credentials, private IP addresses, system paths, and organization names are fictionalized or redacted.
 
 ### Refer to the standards below
