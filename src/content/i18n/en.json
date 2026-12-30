@@ -1,4 +1,5 @@
 {
 	"tableOfContents.onThisPage": "On this page",
-	"page.editLink": "Edit this page"
+	"page.editLink": "Edit this page",
+	"heading.anchorLabel": "Section titled \"{{title}}\""
 }
