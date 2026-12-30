@@ -46,6 +46,12 @@ export const collections = {
 		schema: sectionPage,
 	}),
 
+	// The other pages of the download section, such as producers.mdx for /download/producers/.
+	download: defineCollection({
+		loader: glob({ base: './src/content/download', pattern: ['*.mdx', '!index.mdx'] }),
+		schema: sectionPage,
+	}),
+
 	// One file per version, such as v1.0.mdx, published at /specification/v1.0/.
 	specification: defineCollection({
 		loader: glob({

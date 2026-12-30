@@ -25,6 +25,8 @@ const uiPage = {
 
 export default defineConfig({
 	site: 'https://osirisjson.org',
+	// Pages keep the plain quotes and hyphens of their source.
+	markdown: { smartypants: false },
 	integrations: [
 		mermaid({
 			theme: 'base',
@@ -72,6 +74,7 @@ export default defineConfig({
 					'./src/content/home/',
 					'./src/content/specification/',
 					'./src/content/lexicon/',
+					'./src/content/integrations/',
 					'./src/content/artwork/',
 					'./src/content/download/',
 					'./src/ui-page/',
@@ -94,8 +97,6 @@ export default defineConfig({
 				PageFrame: './src/components/PageFrame.astro',
 				Header: './src/components/Header.astro',
 				ThemeProvider: './src/components/ThemeProvider.astro',
-				MobileMenuFooter: './src/components/MobileMenuFooter.astro',
-				MobileMenuToggle: './src/components/MobileMenuToggle.astro',
 				Footer: './src/components/Footer.astro',
 				PageTitle: './src/components/PageTitle.astro',
 				Head: './src/components/Head.astro',
@@ -107,7 +108,7 @@ export default defineConfig({
 		uiPage,
 		sitemap({
 			// Sample pages for now, development is in progress
-			filter: (page) => !/\/(artwork|download|lexicon|specification)\//.test(page),
+			filter: (page) => !/\/(artwork|download|integrations|lexicon|specification)\//.test(page),
 		}),
 	],
 	vite: {

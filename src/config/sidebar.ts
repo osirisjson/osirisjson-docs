@@ -37,6 +37,12 @@ const page = (label: string, slug: string, badge?: SidebarLink['badge']): Sideba
 	...(badge && { badge }),
 });
 
+/** A link to one heading of a page. `npm run check:links` fails if the heading does not exist. */
+const heading = (label: string, slug: string, id: string): SidebarLink => ({
+	...page(label, slug),
+	href: `/${slug}/#${id}`,
+});
+
 /** The documentation sidebar. Pages without a sidebar of their own also use it. */
 export const osirisjsonSidebarSections: SidebarSection[] = [
 	{
@@ -155,6 +161,32 @@ export const osirisjsonSidebarSections: SidebarSection[] = [
 	},
 ];
 
+const sortByLabel = (nodes: SidebarNode[]): SidebarNode[] =>
+	nodes
+		.map((node) => (node.type === 'group' ? { ...node, nodes: sortByLabel(node.nodes) } : node))
+		.sort((a, b) => a.label.localeCompare(b.label, 'en'));
+
+const vendor = (label: string, nodes: SidebarNode[]): SidebarGroup => ({
+	type: 'group',
+	label,
+	collapsed: true,
+	nodes,
+});
+
+/** The vendors in the integrations sidebar, sorted from A to Z. List only released integrations. */
+const vendors = sortByLabel([
+	page('Amazon AWS', 'docs/producers/hyperscalers/amazon-aws'),
+	vendor('Cisco', [
+		heading('APIC', 'docs/producers/network/cisco', 'aci--apic'),
+		heading('IOS-XE', 'docs/producers/network/cisco', 'ios-xe'),
+		heading('NX-OS', 'docs/producers/network/cisco', 'nx-os'),
+	]),
+	vendor('HPE', [
+		page('Aruba Networking Central', 'docs/producers/network/hpe-aruba-networking-central'),
+	]),
+	page('Microsoft Azure', 'docs/producers/hyperscalers/microsoft-azure'),
+]);
+
 /** Sidebars for the other sections, by the start of the page address. */
 const sectionSidebars: Record<string, SidebarSection[]> = {
 	'/specification/': [
@@ -162,8 +194,25 @@ const sectionSidebars: Record<string, SidebarSection[]> = {
 		{ heading: 'Versions', nodes: [page('Version 1.0', 'specification/v1.0')] },
 	],
 	'/lexicon/': [{ heading: 'Lexicon', nodes: [page('Overview', 'lexicon')] }],
+	'/integrations/': [
+		{ heading: 'Integrations', nodes: [page('Overview', 'integrations')] },
+		{ heading: 'Vendors', nodes: vendors },
+	],
 	'/artwork/': [{ heading: 'Artwork', nodes: [page('Overview', 'artwork')] }],
-	'/download/': [{ heading: 'Download', nodes: [page('Overview', 'download')] }],
+	'/download/': [
+		{
+			heading: 'Software',
+			nodes: [page('Changelogs', 'download/changelogs'), page('Download', 'download')],
+		},
+		{
+			heading: 'CLI & Binaries',
+			nodes: [
+				page('OSIRIS JSON Producers', 'download/producers'),
+				page('OSIRIS JSON Consumers', 'download/consumers'),
+			],
+		},
+		{ heading: 'Developer tools', nodes: [page('OSIRIS JSON SDK', 'download/sdk')] },
+	],
 };
 
 const findSectionSidebar = (pathname: string) =>
