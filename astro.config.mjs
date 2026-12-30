@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, svgoOptimizer } from 'astro/config';
 // Keep this above the Starlight import. See the comments in the file.
 import { diagramIcons, lucideIcons, lucideUrl } from './src/config/lucide.ts';
 import starlight from '@astrojs/starlight';
@@ -7,6 +7,7 @@ import mermaid from 'astro-mermaid';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { codeActions } from './src/config/code-actions.ts';
+import { notifyMock } from './src/config/notify-mock.ts';
 import { palette } from './src/config/palette.ts';
 import { starlightSidebar } from './src/config/sidebar.ts';
 
@@ -24,6 +25,22 @@ const uiPage = {
 };
 
 export default defineConfig({
+	experimental: {
+		// For SVG files that are part of the page, such as logos in cards. They take the text color
+		// and CSS sets their size. Two files can use the same internal names, which mixes up their
+		// shapes, so each file gets its own.
+		svgOptimizer: svgoOptimizer({
+			plugins: [
+				'convertStyleToAttrs',
+				{
+					name: 'preset-default',
+					params: { overrides: { convertColors: { currentColor: true } } },
+				},
+				'prefixIds',
+				'removeDimensions',
+			],
+		}),
+	},
 	site: 'https://osirisjson.org',
 	// Pages keep the plain quotes and hyphens of their source.
 	markdown: { smartypants: false },
@@ -56,7 +73,7 @@ export default defineConfig({
 			},
 		}),
 		starlight({
-			title: 'OSIRIS JSON Docs',
+			title: 'OSIRIS JSON',
 			logo: {
 				src: './src/assets/logo/osirisjson-logo-color-negative.svg',
 				alt: 'OSIRIS JSON',
@@ -67,6 +84,7 @@ export default defineConfig({
 				'./src/styles/tokens.css',
 				'./src/styles/ui.css',
 				'./src/styles/icons.css',
+				'./src/styles/home.css',
 			],
 			// Use Starlight's Markdown features, such as notes and heading links, outside src/content/docs/.
 			markdown: {
@@ -95,6 +113,7 @@ export default defineConfig({
 			},
 			components: {
 				PageFrame: './src/components/PageFrame.astro',
+				Hero: './src/components/Hero.astro',
 				Header: './src/components/Header.astro',
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				Footer: './src/components/Footer.astro',
@@ -106,9 +125,11 @@ export default defineConfig({
 			sidebar: starlightSidebar,
 		}),
 		uiPage,
+		notifyMock,
 		sitemap({
 			// Sample pages for now, development is in progress
-			filter: (page) => !/\/(artwork|download|integrations|lexicon|specification)\//.test(page),
+			filter: (page) =>
+				!/\/(artwork|download|integrations|lexicon|specification|tutorials)\//.test(page),
 		}),
 	],
 	vite: {

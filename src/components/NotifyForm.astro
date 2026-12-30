@@ -1,0 +1,74 @@
+---
+// The form to hear about the release of OSIRIS JSON Consumers. It sends the details to /api/notify.
+// While you run `npm run dev`, src/config/notify-mock.ts answers instead, and nothing is stored.
+import { Button, Choice, Field } from './ui';
+---
+
+<form class="notify-form not-content" method="post" action="/api/notify" data-notify-form>
+	<Field label="Name" name="firstName" autocomplete="given-name" maxlength="100" required />
+	<Field label="Surname" name="lastName" autocomplete="family-name" maxlength="100" required />
+	<Field
+		label="Email address"
+		name="email"
+		type="email"
+		autocomplete="email"
+		maxlength="254"
+		required
+	/>
+	<div class="notify-privacy">
+		<Choice label="I accept the privacy policy" name="privacyAccepted" required />
+		<a href="https://osirisjson.org/legal/privacy-policy/">Read the privacy policy</a>
+	</div>
+	<Button type="submit">Notify me</Button>
+	<p class="notify-status" role="status" data-notify-status></p>
+	<noscript>
+		<p>
+			This form needs JavaScript. You can also write to{' '}
+			<a href="mailto:community@osirisjson.org">community@osirisjson.org</a>.
+		</p>
+	</noscript>
+</form>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('[data-notify-form]');
+	const status = form?.querySelector<HTMLElement>('[data-notify-status]');
+	const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+	if (form && status && button) {
+		const show = (message: string, state: 'sending' | 'error' | 'success') => {
+			status.textContent = message;
+			status.dataset.state = state;
+		};
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			// The button keeps the keyboard focus, so it is not disabled while sending.
+			if (status.dataset.state === 'sending') return;
+			show('Sending...', 'sending');
+			const data = new FormData(form);
+			try {
+				const response = await fetch(form.action, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						firstName: data.get('firstName'),
+						lastName: data.get('lastName'),
+						email: data.get('email'),
+						privacyAccepted: data.get('privacyAccepted') === 'on',
+					}),
+				});
+				const result: { success?: boolean; error?: string } = await response
+					.json()
+					.catch(() => ({}));
+				if (!response.ok || !result.success) {
+					show(result.error ?? 'Something went wrong. Please try again later.', 'error');
+					return;
+				}
+				form.reset();
+				show('Thank you. We will email you when OSIRIS JSON Consumers are ready.', 'success');
+			} catch {
+				show('We could not reach the server. Please try again.', 'error');
+			}
+		});
+	}
+</script>

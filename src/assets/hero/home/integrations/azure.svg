@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="137.48944"
+   height="129.55156"
+   viewBox="0 0 87.993242 82.912998"
+   version="1.1"
+   id="svg12"
+   sodipodi:docname="azure.svg"
+   inkscape:version="1.4.4 (1:1.4.4+202605061435+dcaf3e7d9e)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview12"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="3.1083333"
+     inkscape:cx="-27.66756"
+     inkscape:cy="168.09651"
+     inkscape:window-width="3840"
+     inkscape:window-height="2123"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg12" />
+  <defs
+     id="defs9">
+    <linearGradient
+       id="e399c19f-b68f-429d-b176-18c2117ff73c"
+       x1="-1032.172"
+       x2="-1059.213"
+       y1="145.312"
+       y2="65.426003"
+       gradientTransform="matrix(1,0,0,-1,1070.9965,151.457)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#114a8b"
+         id="stop1" />
+      <stop
+         offset="1"
+         stop-color="#0669bc"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       id="ac2a6fc2-ca48-4327-9a3c-d4dcc3256e15"
+       x1="-1023.725"
+       x2="-1029.98"
+       y1="108.083"
+       y2="105.968"
+       gradientTransform="matrix(1,0,0,-1,1070.9965,151.457)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-opacity=".3"
+         id="stop3" />
+      <stop
+         offset=".071"
+         stop-opacity=".2"
+         id="stop4" />
+      <stop
+         offset=".321"
+         stop-opacity=".1"
+         id="stop5" />
+      <stop
+         offset=".623"
+         stop-opacity=".05"
+         id="stop6" />
+      <stop
+         offset="1"
+         stop-opacity="0"
+         id="stop7" />
+    </linearGradient>
+    <linearGradient
+       id="a7fee970-a784-4bb1-af8d-63d18e5f7db9"
+       x1="-1027.165"
+       x2="-997.48199"
+       y1="147.642"
+       y2="68.560997"
+       gradientTransform="matrix(1,0,0,-1,1070.9965,151.457)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#3ccbf4"
+         id="stop8" />
+      <stop
+         offset="1"
+         stop-color="#2892df"
+         id="stop9" />
+    </linearGradient>
+  </defs>
+  <path
+     fill="url(#e399c19f-b68f-429d-b176-18c2117ff73c)"
+     d="m 29.334482,0.001 h 26.038 l -27.03,80.087 a 4.152,4.152 0 0 1 -3.933,2.824 H 4.1454817 A 4.145,4.145 0 0 1 0.21748171,77.442 L 25.400482,2.825 A 4.152,4.152 0 0 1 29.334482,0 Z"
+     id="path9"
+     style="fill:url(#e399c19f-b68f-429d-b176-18c2117ff73c)" />
+  <path
+     fill="#0078d4"
+     d="m 67.171482,53.718 h -41.29 a 1.911,1.911 0 0 0 -1.305,3.309 l 26.532,24.764 a 4.171,4.171 0 0 0 2.846,1.121 h 23.38 z"
+     id="path10" />
+  <path
+     fill="url(#ac2a6fc2-ca48-4327-9a3c-d4dcc3256e15)"
+     d="m 29.334482,0.001 a 4.118,4.118 0 0 0 -3.943,2.879 L 0.24848171,77.374 A 4.14,4.14 0 0 0 4.1564817,82.912 H 24.943482 a 4.443,4.443 0 0 0 3.41,-2.9 l 5.014,-14.777 17.91,16.705 a 4.237,4.237 0 0 0 2.666,0.972 h 23.293 l -10.216,-29.194 -29.781,0.007 18.227,-53.724 z"
+     id="path11"
+     style="fill:url(#ac2a6fc2-ca48-4327-9a3c-d4dcc3256e15)" />
+  <path
+     fill="url(#a7fee970-a784-4bb1-af8d-63d18e5f7db9)"
+     d="m 62.591482,2.821 a 4.145,4.145 0 0 0 -3.928,-2.82 h -29.019 a 4.146,4.146 0 0 1 3.928,2.82 l 25.184,74.62 a 4.146,4.146 0 0 1 -3.928,5.472 h 29.02 a 4.146,4.146 0 0 0 3.927,-5.472 z"
+     id="path12"
+     style="fill:url(#a7fee970-a784-4bb1-af8d-63d18e5f7db9)" />
+</svg>

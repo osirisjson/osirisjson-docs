@@ -1,0 +1,20 @@
+---
+// A recording of an OSIRIS JSON Producer at work. Visitors who turned animations off see a still
+// picture.
+import animation from '../assets/hero/home/osiris-json-demo-cisco-apic.gif';
+import still from '../assets/hero/home/osiris-json-demo-cisco-apic-still.webp';
+import { Media } from './ui';
+---
+
+<Media>
+	<picture>
+		<source media="(prefers-reduced-motion: reduce)" srcset={still.src} />
+		<img
+			src={animation.src}
+			width={animation.width}
+			height={animation.height}
+			loading="lazy"
+			alt="A terminal runs the OSIRIS JSON Producer for Cisco APIC on the Cisco DevNet sandbox. It signs in, reads the network and saves an OSIRIS JSON document."
+		/>
+	</picture>
+</Media>
