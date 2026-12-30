@@ -1,18 +1,26 @@
 ---
 // Starlight's page frame, with the breadcrumbs, the back to top button and the website footer.
+// Pages without a sidebar, such as the homepage, also get the mobile menu.
 import Default from '@astrojs/starlight/components/PageFrame.astro';
 import { breadcrumbsFor } from '../config/breadcrumbs';
 import BackToTop from './BackToTop.astro';
 import SiteFooter from './SiteFooter.astro';
 import Breadcrumbs from './ui/Breadcrumbs.astro';
+import MobileNav from './MobileNav.astro';
 
-const { title } = Astro.locals.starlightRoute.entry.data;
+const route = Astro.locals.starlightRoute;
+const { title } = route.entry.data;
 const breadcrumbs = breadcrumbsFor(Astro.url.pathname, title);
+
+// Starlight adds the mobile menu and its button only to pages with a sidebar. By now it has
+// already chosen the layout of the page, so this only adds the menu. On wide screens it is hidden.
+const { hasSidebar } = route;
+route.hasSidebar = true;
 ---
 
 <Default>
 	<slot name="header" slot="header" />
-	<slot name="sidebar" slot="sidebar" />
+	<Fragment slot="sidebar">{hasSidebar ? <slot name="sidebar" /> : <MobileNav />}</Fragment>
 	{
 		breadcrumbs.length > 0 && (
 			<div class="page-breadcrumbs print:hidden">

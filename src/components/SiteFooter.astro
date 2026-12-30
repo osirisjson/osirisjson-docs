@@ -1,8 +1,9 @@
 ---
-// The website footer: logo and link columns, then a row with the licenses and legal links.
+// The website footer: logo, description and link columns, then a row with the licenses and legal links.
 // All links except the licenses come from src/config/nav.ts.
 import { footerColumns, footerLegalLinks } from '../config/nav';
-import logo from '../assets/logo/osirisjson-logo-color-negative.svg';
+import logoForDark from '../assets/logo/osirisjson-logo-color-negative.svg';
+import logoForLight from '../assets/logo/osirisjson-logo-color-positive.svg';
 
 const startYear = 2025;
 const currentYear = new Date().getFullYear();
@@ -13,8 +14,25 @@ const copyrightYears = currentYear > startYear ? `${startYear}-${currentYear}` :
 <footer class="site-footer main-frame">
 	<div class="site-footer-inner">
 		<a href="/" class="site-footer-logo">
-			<img src={logo.src} width={logo.width} height={logo.height} alt="OSIRIS JSON home" />
+			{
+				[logoForDark, logoForLight].map((logo, i) => (
+					<img
+						src={logo.src}
+						width={logo.width}
+						height={logo.height}
+						alt="OSIRIS JSON home"
+						class={i === 0 ? 'only-dark' : 'only-light'}
+					/>
+				))
+			}
 		</a>
+		<div class="site-footer-about">
+			<p>Open Specification for Infrastructure Resource Interchange Schema</p>
+			<p>
+				A vendor-neutral JSON format for describing infrastructure resources, their properties, and
+				their topological relationships.
+			</p>
+		</div>
 		<nav class="site-footer-columns" aria-label="Footer">
 			{
 				footerColumns.map(({ title, items }) => (
@@ -39,28 +57,18 @@ const copyrightYears = currentYear > startYear ? `${startYear}-${currentYear}` :
 		</nav>
 	</div>
 	<div class="site-footer-bottom">
-		<div class="site-footer-text">
-			<p>
-				Content licensed under <a
-					href="https://creativecommons.org/licenses/by/4.0/"
-					target="_blank"
-					rel="noopener noreferrer">CC BY 4.0</a
-				>, code under <a
-					href="https://www.apache.org/licenses/LICENSE-2.0"
-					target="_blank"
-					rel="noopener noreferrer">Apache 2.0</a
-				>. <a
-					href="https://github.com/osirisjson/osirisjson-docs#license-and-legal-notices"
-					target="_blank"
-					rel="noopener noreferrer">License information</a
-				>
-			</p>
-			<p>
-				&copy; {copyrightYears} OSIRIS JSON Open Specification for Infrastructure Resource Interchange
-				Schema
-			</p>
-		</div>
-		<nav aria-label="Legal and contact">
+		<p class="site-footer-text">
+			(c) {copyrightYears} OSIRIS JSON - Content licensed under <a
+				href="https://creativecommons.org/licenses/by/4.0/"
+				target="_blank"
+				rel="noopener noreferrer">CC BY 4.0</a
+			> - Code under <a
+				href="https://www.apache.org/licenses/LICENSE-2.0"
+				target="_blank"
+				rel="noopener noreferrer">Apache 2.0</a
+			>
+		</p>
+		<nav aria-label="Legal">
 			<ul>
 				{
 					footerLegalLinks.map((item) => (

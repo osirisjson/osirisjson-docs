@@ -44,10 +44,9 @@
 }
 
 /* Dark theme, the default when the visitor's device does not ask for light. Blues for surfaces, creams for text, yellow for accents.
-   The footer and banner keep it in the light theme too. */
+   The banner keeps it in the light theme too. */
 :root,
 ::backdrop,
-.site-footer,
 .sl-banner {
 	--sl-color-white: var(--osirisjson-parchment);
 	--sl-color-gray-1: var(--osirisjson-alabaster);

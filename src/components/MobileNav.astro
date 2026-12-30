@@ -1,0 +1,42 @@
+---
+// The website menu on small screens, at the top of the mobile menu.
+// The entries come from src/config/nav.ts, like those of the header.
+import { isCurrentSection, navEntries, topLinks, type NavEntry } from '../config/nav';
+import NavLink from './NavLink.astro';
+import Icon from './ui/Icon.astro';
+
+const isCurrent = (entry: NavEntry) => isCurrentSection(entry, Astro.url.pathname);
+---
+
+<div class="mobile-nav">
+	<ul>
+		{
+			[...navEntries, ...topLinks].map((entry) => (
+				<li>
+					{entry.type === 'link' ? (
+						<NavLink {...entry} current={isCurrent(entry)} class="mobile-nav-entry" />
+					) : (
+						<details>
+							<summary class:list={['mobile-nav-entry', isCurrent(entry) && 'is-current']}>
+								{entry.label}
+								<Icon name="chevron-down" class="chevron" />
+							</summary>
+							{entry.groups.map((group) => (
+								<div class="mobile-nav-group">
+									{group.title && <p>{group.title}</p>}
+									<ul aria-label={group.title}>
+										{group.items.map((item) => (
+											<li>
+												<NavLink {...item} />
+											</li>
+										))}
+									</ul>
+								</div>
+							))}
+						</details>
+					)}
+				</li>
+			))
+		}
+	</ul>
+</div>

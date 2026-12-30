@@ -1,0 +1,19 @@
+---
+// A link of the header and the mobile menu.
+import type { NavItem } from '../config/nav';
+
+interface Props extends NavItem {
+	class?: string;
+	current?: boolean;
+}
+
+const { label, href, target, class: className, current } = Astro.props;
+---
+
+<a
+	href={href}
+	target={target}
+	rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+	class={className}
+	aria-current={current ? 'true' : undefined}>{label}</a
+>

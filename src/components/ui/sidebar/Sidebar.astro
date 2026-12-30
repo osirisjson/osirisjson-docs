@@ -1,11 +1,17 @@
 ---
-import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import MobileNav from '../../MobileNav.astro';
 import SidebarGroup from './SidebarGroup.astro';
 import SidebarLink from './SidebarLink.astro';
 import { sidebarSectionsFor } from '../../../config/sidebar';
 
 const currentPath = Astro.url.pathname;
 ---
+
+<div class="md:sl-hidden">
+	<MobileNav />
+</div>
+
+<h6 class="sidebar-title">Contents</h6>
 
 {
 	sidebarSectionsFor(currentPath).map((section) => (
@@ -32,7 +38,3 @@ const currentPath = Astro.url.pathname;
 		</div>
 	))
 }
-
-<div class="md:sl-hidden">
-	<MobileMenuFooter />
-</div>
