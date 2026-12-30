@@ -852,14 +852,6 @@ h1 {
 	grid-template-columns: minmax(0, 1fr);
 }
 
-/* Animated workflow (src/components/Workflow.astro) */
-.workflow img {
-	display: block;
-	width: 100%;
-	height: auto;
-	border: 1px solid var(--sl-color-hairline);
-}
-
 /* Starlight uses the visitor's own monospace font here. */
 .sl-badge {
 	font-family: var(--sl-font);
@@ -1484,6 +1476,12 @@ h1.page-title {
 
 .page-feedback .ui-icon {
 	font-size: 1rem;
+}
+
+.page-feedback a .ui-icon {
+	display: inline-block;
+	margin-inline-start: 0.375rem;
+	vertical-align: -0.2em;
 }
 
 .page-feedback a {
