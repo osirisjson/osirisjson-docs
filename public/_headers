@@ -1,0 +1,5 @@
+# The Markdown source of the pages: shown in the browser instead of downloaded, and only the
+# pages themselves appear in search engines.
+/*.md
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex

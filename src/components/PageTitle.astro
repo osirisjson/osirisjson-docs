@@ -3,6 +3,7 @@ import { sectionName } from '../config/breadcrumbs';
 import { readingTime } from '../config/reading-time';
 import Button from './ui/Button.astro';
 import Icon from './ui/Icon.astro';
+import MarkdownIcon from '../assets/icons/brand/markdown.svg';
 const PAGE_TITLE_ID = '_top';
 
 const { body, data } = Astro.locals.starlightRoute.entry;
@@ -19,6 +20,8 @@ const encodedTitle = encodeURIComponent(title);
 
 const linkedinShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
 const facebookShare = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+// Made by src/pages/[...page].md.ts
+const markdownUrl = `${Astro.url.pathname.replace(/\/$/, '')}.md`;
 const xShare = `https://x.com/intent/post?url=${encodedUrl}&text=${encodedTitle}`;
 ---
 
@@ -104,13 +107,19 @@ const xShare = `https://x.com/intent/post?url=${encodedUrl}&text=${encodedTitle}
 			</svg>
 		</Button>
 		<div class="divider" aria-hidden="true"></div>
-		<Button variant="secondary" size="sm" data-copy-md aria-label="Copy as Markdown">
-			<Icon name="copy" />
-			<span data-copy-md-label>Copy MD</span>
+		<Button variant="secondary" size="sm" square data-copy-md aria-label="Copy as Markdown">
+			<Icon name="copy" class="icon-copy" />
+			<Icon name="check" class="icon-copied" />
 		</Button>
-		<Button variant="secondary" size="sm" data-download-md aria-label="Download as Markdown">
-			<Icon name="download" />
-			Download MD
+		<Button
+			variant="secondary"
+			size="sm"
+			href={markdownUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<MarkdownIcon class="icon-markdown" aria-hidden="true" />
+			View Markdown
 		</Button>
 	</div>
 </div>
@@ -243,40 +252,16 @@ const xShare = `https://x.com/intent/post?url=${encodedUrl}&text=${encodedTitle}
 	};
 
 	const initShareButtons = () => {
-		const copyUrlBtn = document.querySelector<HTMLButtonElement>('[data-copy-url]');
-		copyUrlBtn?.addEventListener('click', async () => {
-			await copyText(window.location.href);
-			copyUrlBtn.classList.add('is-copied');
-			setTimeout(() => copyUrlBtn.classList.remove('is-copied'), 2000);
-		});
-
-		const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-md]');
-		const copyLabel = document.querySelector<HTMLSpanElement>('[data-copy-md-label]');
-		copyBtn?.addEventListener('click', async () => {
-			await copyText(getArticleMarkdown());
-			if (copyLabel) {
-				const orig = copyLabel.textContent;
-				copyLabel.textContent = 'Copied!';
-				setTimeout(() => {
-					copyLabel.textContent = orig;
-				}, 2000);
-			}
-		});
-
-		const downloadBtn = document.querySelector<HTMLButtonElement>('[data-download-md]');
-		downloadBtn?.addEventListener('click', () => {
-			const md = getArticleMarkdown();
-			const slug = window.location.pathname.split('/').filter(Boolean).pop() || 'document';
-			const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
-			const url = URL.createObjectURL(blob);
-			const a = document.createElement('a');
-			a.href = url;
-			a.download = `${slug}.md`;
-			document.body.appendChild(a);
-			a.click();
-			a.remove();
-			URL.revokeObjectURL(url);
-		});
+		const addCopy = (selector: string, text: () => string) => {
+			const button = document.querySelector<HTMLButtonElement>(selector);
+			button?.addEventListener('click', async () => {
+				await copyText(text());
+				button.classList.add('is-copied');
+				setTimeout(() => button.classList.remove('is-copied'), 2000);
+			});
+		};
+		addCopy('[data-copy-url]', () => window.location.href);
+		addCopy('[data-copy-md]', getArticleMarkdown);
 	};
 
 	if (document.readyState === 'loading') {
