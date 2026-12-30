@@ -1,0 +1,42 @@
+---
+import Icon from './ui/Icon.astro';
+
+interface Props {
+	class?: string;
+}
+---
+
+<button
+	type="button"
+	class:list={['theme-toggle', Astro.props.class]}
+	data-theme-toggle
+	aria-label="Light theme"
+	aria-pressed="false"
+	title="Switch between dark and light"
+>
+	<Icon name="sun-moon" />
+</button>
+
+<script>
+	const root = document.documentElement;
+	const buttons = document.querySelectorAll('[data-theme-toggle]');
+
+	const showState = () => {
+		const isLight = root.dataset.theme === 'light';
+		buttons.forEach((button) => button.setAttribute('aria-pressed', String(isLight)));
+	};
+
+	buttons.forEach((button) =>
+		button.addEventListener('click', () => {
+			root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+			try {
+				localStorage.setItem('starlight-theme', root.dataset.theme);
+			} catch {
+				// The choice then lasts until the next page.
+			}
+		}),
+	);
+	showState();
+	// The theme also changes with the visitor's device.
+	new MutationObserver(showState).observe(root, { attributeFilter: ['data-theme'] });
+</script>

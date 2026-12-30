@@ -1,0 +1,28 @@
+---
+// Starlight's page frame, with the breadcrumbs, the back to top button and the website footer.
+import Default from '@astrojs/starlight/components/PageFrame.astro';
+import { breadcrumbsFor } from '../config/breadcrumbs';
+import BackToTop from './BackToTop.astro';
+import SiteFooter from './SiteFooter.astro';
+import Breadcrumbs from './ui/Breadcrumbs.astro';
+
+const { title } = Astro.locals.starlightRoute.entry.data;
+const breadcrumbs = breadcrumbsFor(Astro.url.pathname, title);
+---
+
+<Default>
+	<slot name="header" slot="header" />
+	<slot name="sidebar" slot="sidebar" />
+	{
+		breadcrumbs.length > 0 && (
+			<div class="page-breadcrumbs print:hidden">
+				<div class="sl-container">
+					<Breadcrumbs items={breadcrumbs} />
+				</div>
+			</div>
+		)
+	}
+	<slot />
+	<BackToTop />
+</Default>
+<SiteFooter />

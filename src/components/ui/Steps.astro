@@ -1,0 +1,23 @@
+---
+// Shows progress through a few short steps. For written instructions, use Starlight's Steps.
+interface Props {
+	steps: string[];
+	/** The current step, counted from 1. */
+	current: number;
+}
+
+const { steps, current } = Astro.props;
+---
+
+<ol class="d-steps not-content">
+	{
+		steps.map((step, i) => (
+			<li
+				class:list={['d-step', i < current && 'd-step-accent']}
+				aria-current={i + 1 === current ? 'step' : undefined}
+			>
+				{step}
+			</li>
+		))
+	}
+</ol>

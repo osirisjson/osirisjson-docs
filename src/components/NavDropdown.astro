@@ -1,5 +1,6 @@
 ---
 import type { NavGroup } from '../config/nav';
+import Icon from './ui/Icon.astro';
 
 interface Props {
 	label: string;
@@ -16,9 +17,14 @@ const { label, groups, align = 'start', class: className } = Astro.props;
 	class:list={[className, align === 'end' && 'align-end']}
 	data-nav-dropdown
 >
-	<button class="nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">
-		<span class="nav-underline">{label}</span>
-		<span class="material-symbols-outlined chevron" aria-hidden="true">keyboard_arrow_down</span>
+	<button
+		class="nav-dropdown-trigger nav-underline"
+		type="button"
+		aria-haspopup="true"
+		aria-expanded="false"
+	>
+		<span>{label}</span>
+		<Icon name="chevron-down" class="chevron" />
 	</button>
 	<div class="nav-dropdown-panel">
 		<div class="nav-dropdown-panel-inner">
@@ -85,6 +91,11 @@ const { label, groups, align = 'start', class: className } = Astro.props;
 				open(dropdown);
 			});
 			dropdown.addEventListener('mouseleave', () => closeWithDelay(dropdown));
+			// The keyboard moved on to another link.
+			dropdown.addEventListener('focusout', (event) => {
+				const next = event.relatedTarget;
+				if (next instanceof Node && !dropdown.contains(next)) closeImmediately(dropdown);
+			});
 
 			trigger?.addEventListener('click', () => {
 				const isOpen = dropdown.classList.contains('is-open');
@@ -101,7 +112,11 @@ const { label, groups, align = 'start', class: className } = Astro.props;
 		});
 
 		document.addEventListener('keydown', (event) => {
-			if (event.key === 'Escape') dropdowns.forEach(closeImmediately);
+			if (event.key !== 'Escape') return;
+			dropdowns.forEach((dropdown) => {
+				if (dropdown.contains(document.activeElement)) dropdown.querySelector('button')?.focus();
+				closeImmediately(dropdown);
+			});
 		});
 	};
 

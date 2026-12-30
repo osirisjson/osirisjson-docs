@@ -1,26 +1,8 @@
 ---
 import Default from '@astrojs/starlight/components/TableOfContents.astro';
-import githubIconRaw from '../assets/icons/brand/github.svg?raw';
-
-const { editUrl } = Astro.locals.starlightRoute;
-const issueUrl = 'https://github.com/osirisjson/osirisjson-docs/issues/new/choose';
+import PageActions from './PageActions.astro';
 ---
 
 <Default />
 
-<nav class="toc-actions" aria-label="Page actions">
-	{
-		editUrl && (
-			<a href={editUrl} class="sl-flex">
-				<span class="material-symbols-outlined" aria-hidden="true">
-					edit
-				</span>
-				{Astro.locals.t('page.editLink')}
-			</a>
-		)
-	}
-	<a href={issueUrl} target="_blank" rel="noreferrer" class="sl-flex">
-		<span class="brand-icon" aria-hidden="true" set:html={githubIconRaw} />
-		Report issue
-	</a>
-</nav>
+<PageActions class="toc-actions" />

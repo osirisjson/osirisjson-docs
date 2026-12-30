@@ -1,0 +1,286 @@
+---
+import Badge from '../components/ui/Badge.astro';
+// The daisyUI components that have no shared component yet.
+// Not shown: calendar, which needs another package, and the components this website does not use.
+// The `exclude` list in src/styles/ui.css leaves those out.
+import logo from '../assets/hero/home/osiris-json-workflow-still.webp';
+
+const colors = [
+	'd-progress-primary',
+	'd-progress-accent',
+	'd-progress-info',
+	'd-progress-success',
+	'd-progress-error',
+];
+---
+
+<div class="ui-demos not-content">
+	<section>
+		<h3>Accordion</h3>
+		<div class="d-join d-join-vertical">
+			<div class="d-collapse d-collapse-plus d-join-item">
+				<input type="radio" name="ui-accordion" aria-label="First" checked />
+				<div class="d-collapse-title">First</div>
+				<div class="d-collapse-content">The text.</div>
+			</div>
+			<div class="d-collapse d-collapse-plus d-join-item">
+				<input type="radio" name="ui-accordion" aria-label="Second" />
+				<div class="d-collapse-title">Second</div>
+				<div class="d-collapse-content">The text.</div>
+			</div>
+		</div>
+	</section>
+	<section>
+		<h3>Avatar, indicator and mask</h3>
+		<div class="ui-row">
+			<div class="d-avatar"><div class="ui-box"><img src={logo.src} alt="" /></div></div>
+			<div class="d-avatar d-avatar-placeholder"><div class="ui-box"><span>OJ</span></div></div>
+			<div class="d-indicator">
+				<span class="d-indicator-item d-badge d-badge-accent d-badge-sm">3</span>
+				<div class="ui-box">Item</div>
+			</div>
+			<div class="d-mask d-mask-hexagon ui-box">Mask</div>
+		</div>
+	</section>
+	<section>
+		<h3>Divider</h3>
+		<div class="d-divider">or</div>
+	</section>
+	<section>
+		<h3>Drawer</h3>
+		<div class="d-drawer ui-drawer">
+			<input id="ui-drawer" type="checkbox" class="d-drawer-toggle" aria-label="Open the drawer" />
+			<div class="d-drawer-content">
+				<label for="ui-drawer" class="d-btn">Open the drawer</label>
+			</div>
+			<div class="d-drawer-side">
+				<label for="ui-drawer" aria-label="Close the drawer" class="d-drawer-overlay"></label>
+				<ul class="d-menu ui-panel"><li><a href="#daisyui">Link</a></li></ul>
+			</div>
+		</div>
+	</section>
+	<section>
+		<h3>Dropdown and tooltip</h3>
+		<div class="ui-row">
+			<details class="d-dropdown">
+				<summary class="d-btn">Dropdown</summary>
+				<ul class="d-menu d-dropdown-content ui-panel">
+					<li><a href="#daisyui">First link</a></li>
+					<li><a href="#daisyui">Second link</a></li>
+				</ul>
+			</details>
+			<div class="d-tooltip" data-tip="The tooltip">
+				<button type="button" class="d-btn">Tooltip</button>
+			</div>
+			<div class="d-tooltip d-tooltip-open d-tooltip-bottom" data-tip="Always open">
+				<button type="button" class="d-btn">Open tooltip</button>
+			</div>
+		</div>
+	</section>
+	<section>
+		<h3>Fieldset, label and validator</h3>
+		<fieldset class="d-fieldset">
+			<legend class="d-fieldset-legend">Fieldset</legend>
+			<label class="d-input"
+				><span class="d-label">https://</span><input type="text" aria-label="Address" /></label
+			>
+			<label class="d-floating-label"
+				><span>Floating label</span><input
+					type="text"
+					placeholder="Floating label"
+					class="d-input"
+				/></label
+			>
+			<input
+				type="email"
+				required
+				placeholder="Required email"
+				aria-label="Required email"
+				class="d-input d-validator"
+			/>
+			<p class="d-validator-hint">Enter an email address</p>
+			<input type="file" class="d-file-input" aria-label="File" />
+		</fieldset>
+	</section>
+	<section>
+		<h3>Filter</h3>
+		<form class="d-filter">
+			<input class="d-btn d-btn-square" type="reset" value="×" aria-label="Clear" />
+			<input class="d-btn" type="radio" name="ui-filter" aria-label="Network" />
+			<input class="d-btn" type="radio" name="ui-filter" aria-label="Compute" />
+			<input class="d-btn" type="radio" name="ui-filter" aria-label="Storage" />
+		</form>
+	</section>
+	<section>
+		<h3>Floating button</h3>
+		<div class="d-fab ui-in-page">
+			<div
+				tabindex="0"
+				role="button"
+				class="d-btn d-btn-circle d-btn-primary"
+				aria-label="Open actions"
+			>
+				+
+			</div>
+			<button type="button" class="d-btn d-btn-circle">A</button>
+			<button type="button" class="d-btn d-btn-circle">B</button>
+		</div>
+	</section>
+	<section>
+		<h3>Hero</h3>
+		<div class="d-hero ui-panel">
+			<div class="d-hero-content">
+				<div>
+					<h4>Hero title</h4><p>One line of text.</p><button
+						type="button"
+						class="d-btn d-btn-primary">Start</button
+					>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section>
+		<h3>Hover gallery</h3>
+		<div class="ui-row">
+			<figure class="d-hover-gallery ui-box-large">
+				<img src={logo.src} alt="First" /><img src={logo.src} alt="Second" />
+			</figure>
+		</div>
+	</section>
+	<section>
+		<h3>Join (grouped buttons, pagination)</h3>
+		<div class="d-join">
+			<button type="button" class="d-btn d-join-item">1</button>
+			<button type="button" class="d-btn d-join-item" aria-current="page">2</button>
+			<button type="button" class="d-btn d-join-item">3</button>
+		</div>
+	</section>
+	<section>
+		<h3>Kbd, link and status</h3>
+		<div class="ui-row">
+			<kbd class="d-kbd">Ctrl</kbd>
+			<kbd class="d-kbd">K</kbd>
+			<a href="#daisyui" class="d-link">Link</a>
+			<a href="#daisyui" class="d-link d-link-accent">Accent link</a>
+			<span class="d-status d-status-success"></span> Online
+			<span class="d-status d-status-error"></span> Offline
+		</div>
+	</section>
+	<section>
+		<h3>List</h3>
+		<ul class="d-list ui-panel">
+			<li class="d-list-row">
+				<div>1</div><div class="d-list-col-grow">First row</div><div>active</div>
+			</li>
+			<li class="d-list-row">
+				<div>2</div><div class="d-list-col-grow">Second row</div><div>active</div>
+			</li>
+		</ul>
+	</section>
+	<section>
+		<h3>Loading and skeleton</h3>
+		<div class="ui-row">
+			<span class="d-loading d-loading-spinner" role="status" aria-label="Loading"></span>
+			<span class="d-loading d-loading-dots"></span>
+			<span class="d-loading d-loading-ring"></span>
+			<span class="d-loading d-loading-bars"></span>
+			<div class="d-skeleton ui-box-large"></div>
+		</div>
+	</section>
+	<section>
+		<h3>Menu</h3>
+		<ul class="d-menu ui-panel">
+			<li class="d-menu-title">Title</li>
+			<li><a href="#daisyui" class="d-menu-active" aria-current="page">Current page</a></li>
+			<li><a href="#daisyui">Page</a></li>
+			<li>
+				<details open>
+					<summary>Group</summary><ul><li><a href="#daisyui">Nested page</a></li></ul>
+				</details>
+			</li>
+		</ul>
+	</section>
+	<section>
+		<h3>Megamenu</h3>
+		<div class="d-megamenu">
+			<button type="button" popovertarget="ui-mega">Products</button>
+			<div id="ui-mega" popover class="ui-panel">Content of the large menu.</div>
+			<a href="#daisyui">Link</a>
+		</div>
+	</section>
+	<section>
+		<h3>Mockup</h3>
+		<div class="d-mockup-code ui-panel">
+			<div class="ui-code-label"><Badge size="sm">SH</Badge></div>
+			<pre data-prefix="$"><code>osirisjson validate example.json</code></pre>
+		</div>
+		<div class="d-mockup-browser ui-panel">
+			<div class="d-mockup-browser-toolbar">
+				<div class="d-input">https://osirisjson.org</div>
+			</div><div class="ui-pad">Page</div>
+		</div>
+		<div class="d-mockup-window ui-panel"><div class="ui-pad">Window</div></div>
+	</section>
+	<section>
+		<h3>Navbar and footer</h3>
+		<div class="d-navbar ui-panel">
+			<div class="d-navbar-start">Logo</div><div class="d-navbar-end">
+				<button type="button" class="d-btn d-btn-sm">Action</button>
+			</div>
+		</div>
+		<div class="d-footer ui-panel ui-pad">
+			<nav>
+				<h4 class="d-footer-title">Title</h4><a href="#daisyui" class="d-link d-link-hover">Link</a>
+			</nav><nav>
+				<h4 class="d-footer-title">Title</h4><a href="#daisyui" class="d-link d-link-hover">Link</a>
+			</nav>
+		</div>
+	</section>
+	<section>
+		<h3>Progress and range</h3>
+		{
+			colors.map((color) => (
+				<progress class:list={['d-progress', color]} value="60" max="100" aria-label="Progress" />
+			))
+		}
+		<div
+			class="d-radial-progress ui-value"
+			role="progressbar"
+			aria-valuenow="70"
+			aria-label="Progress"
+		>
+			70%
+		</div>
+		<input
+			type="range"
+			class="d-range d-range-accent"
+			min="0"
+			max="100"
+			value="40"
+			aria-label="Range"
+		/>
+	</section>
+	<section>
+		<h3>Timeline</h3>
+		<ul class="d-timeline">
+			<li>
+				<div class="d-timeline-start">2025</div><div class="d-timeline-middle">●</div><div
+					class="d-timeline-end d-timeline-box"
+				>
+					First step
+				</div><hr />
+			</li>
+			<li>
+				<hr /><div class="d-timeline-start">2026</div><div class="d-timeline-middle">●</div><div
+					class="d-timeline-end d-timeline-box"
+				>
+					Second step
+				</div>
+			</li>
+		</ul>
+	</section>
+	<section>
+		<h3>Toast</h3>
+		<div class="d-toast ui-in-page"><div class="d-alert d-alert-success">Saved.</div></div>
+	</section>
+</div>

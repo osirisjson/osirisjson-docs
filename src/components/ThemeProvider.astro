@@ -1,4 +1,28 @@
 ---
-// Starlight serves every page with data-theme="dark". There is no theme switch, so this
-// replaces Starlight's own script, which would follow the visitor's system setting.
+// The theme a page starts with: the one the visitor chose with the button in ThemeToggle.astro,
+// otherwise the one of their device. Dark is the default when the device does not say.
+// This runs before the page is drawn, so it never flashes.
 ---
+
+<script is:inline>
+	(() => {
+		const root = document.documentElement;
+		const device = window.matchMedia?.('(prefers-color-scheme: light)');
+		const chosen = () => {
+			try {
+				const theme = localStorage.getItem('starlight-theme');
+				return theme === 'light' || theme === 'dark' ? theme : undefined;
+			} catch {
+				return undefined;
+			}
+		};
+		const apply = () => {
+			root.dataset.theme = chosen() ?? (device?.matches ? 'light' : 'dark');
+		};
+		apply();
+		// Some devices change their theme in the evening.
+		device?.addEventListener?.('change', () => {
+			if (!chosen()) apply();
+		});
+	})();
+</script>

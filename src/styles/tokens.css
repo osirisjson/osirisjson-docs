@@ -1,0 +1,286 @@
+/* Fonts and colors of the OSIRIS JSON website. This is the only file with color codes.
+   astro.config.mjs reads the palette from here for the diagrams. */
+
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght-italic.css';
+
+:root {
+	--sl-font: 'JetBrains Mono Variable', ui-monospace, 'Consolas', 'Menlo', monospace;
+	--sl-font-mono: var(--sl-font);
+	--font-mono: var(--sl-font-mono);
+}
+
+/* The OSIRIS JSON color palette. */
+:root {
+	--osirisjson-baritone-blue: #011826;
+	--osirisjson-navy: #142c49;
+	--osirisjson-indigo: #23355f;
+	--osirisjson-parchment: #faf9f5;
+	--osirisjson-alabaster: #edeae1;
+	--osirisjson-ivory: #fcfbf0;
+	--osirisjson-linen: #f2efe6;
+	--osirisjson-green: #68b55e;
+	--osirisjson-yellow: #ffbe19;
+	--osirisjson-red: #ef4444;
+
+	/* Tints between and beside the palette colors. */
+	--osirisjson-midnight: #0a2237;
+	--osirisjson-slate: #2f4569;
+	--osirisjson-steel: #8a9aab;
+	--osirisjson-mist: #a9b1b6;
+	--osirisjson-fog: #d3d4d0;
+	--osirisjson-sky: #5b9bd0;
+	--osirisjson-violet: #b58ad6;
+	--osirisjson-coral: #f87171; /* red that stays readable as text */
+
+	/* Darker tints for the light theme. */
+	--osirisjson-sand: #d6d4c9;
+	--osirisjson-pewter: #4f6175;
+	--osirisjson-ocean: #1c6596;
+	--osirisjson-moss: #35702c;
+	--osirisjson-plum: #7a3b9c;
+	--osirisjson-ochre: #8f5200;
+	--osirisjson-crimson: #b80101;
+}
+
+/* Dark theme, the default when the visitor's device does not ask for light. Blues for surfaces, creams for text, yellow for accents.
+   The footer and banner keep it in the light theme too. */
+:root,
+::backdrop,
+.site-footer,
+.sl-banner {
+	--sl-color-white: var(--osirisjson-parchment);
+	--sl-color-gray-1: var(--osirisjson-alabaster);
+	--sl-color-gray-2: var(--osirisjson-fog);
+	--sl-color-gray-3: var(--osirisjson-mist);
+	--sl-color-gray-4: var(--osirisjson-steel);
+	--sl-color-gray-5: var(--osirisjson-slate);
+	--sl-color-gray-6: var(--osirisjson-navy);
+	--sl-color-black: var(--osirisjson-baritone-blue);
+
+	--sl-color-accent-low: var(--osirisjson-indigo);
+	--sl-color-accent: var(--osirisjson-yellow);
+	--sl-color-accent-high: var(--osirisjson-yellow);
+
+	--sl-color-bg: var(--osirisjson-baritone-blue);
+	--sl-color-bg-nav: var(--osirisjson-midnight);
+	--sl-color-bg-sidebar: var(--osirisjson-midnight);
+	--sl-color-bg-inline-code: var(--osirisjson-slate);
+	--sl-color-bg-accent: var(--osirisjson-ivory); /* buttons and links */
+
+	--sl-color-text: var(--osirisjson-alabaster);
+	--sl-color-text-accent: var(--osirisjson-yellow);
+	--sl-color-text-invert: var(--osirisjson-baritone-blue);
+
+	--sl-color-hairline: var(--osirisjson-slate);
+	--sl-color-hairline-light: var(--osirisjson-slate);
+	--sl-color-hairline-shade: var(--osirisjson-slate);
+
+	--sl-color-backdrop-overlay: color-mix(in srgb, var(--osirisjson-baritone-blue) 75%, transparent);
+
+	--osirisjson-surface: var(--osirisjson-midnight); /* menus, fields and table stripes */
+	--osirisjson-code-bg: var(--osirisjson-surface);
+	/* cards, code, diagrams, hero and accordions */
+	--osirisjson-box-bg: linear-gradient(135deg, var(--osirisjson-navy), var(--osirisjson-indigo));
+	--osirisjson-diagram-box: var(--osirisjson-baritone-blue);
+	--osirisjson-diagram-border: var(--osirisjson-steel);
+	--osirisjson-diagram-text: var(--osirisjson-parchment);
+	--osirisjson-diagram-line: var(--osirisjson-mist);
+	--osirisjson-diagram-label: var(--osirisjson-navy); /* behind the text on a line */
+	--osirisjson-diagram-group: var(--osirisjson-midnight);
+	--osirisjson-diagram-group-border: var(--osirisjson-yellow);
+	--osirisjson-table-bg: var(--osirisjson-baritone-blue);
+	--osirisjson-table-header-bg: var(--osirisjson-navy);
+	--osirisjson-table-stripe-bg: var(--osirisjson-surface);
+	--osirisjson-table-border: var(--osirisjson-slate);
+	--osirisjson-control-border: var(--sl-color-gray-4); /* fields and outlined buttons */
+	--osirisjson-focus: var(--osirisjson-yellow);
+	--osirisjson-scroll-progress: var(--osirisjson-yellow);
+	--osirisjson-success: var(--osirisjson-green);
+}
+
+:root {
+	--sl-badge-note-border: var(--osirisjson-sky);
+	--sl-badge-note-bg: color-mix(in srgb, var(--osirisjson-sky) 15%, transparent);
+	--sl-badge-note-text: var(--osirisjson-parchment);
+
+	--sl-badge-success-border: var(--osirisjson-green);
+	--sl-badge-success-bg: color-mix(in srgb, var(--osirisjson-green) 15%, transparent);
+	--sl-badge-success-text: var(--osirisjson-parchment);
+
+	--sl-badge-tip-border: var(--osirisjson-violet);
+	--sl-badge-tip-bg: color-mix(in srgb, var(--osirisjson-violet) 15%, transparent);
+	--sl-badge-tip-text: var(--osirisjson-parchment);
+
+	--sl-badge-caution-border: var(--osirisjson-yellow);
+	--sl-badge-caution-bg: color-mix(in srgb, var(--osirisjson-yellow) 15%, transparent);
+	--sl-badge-caution-text: var(--osirisjson-parchment);
+
+	--sl-badge-danger-border: var(--osirisjson-red);
+	--sl-badge-danger-bg: color-mix(in srgb, var(--osirisjson-red) 15%, transparent);
+	--sl-badge-danger-text: var(--osirisjson-parchment);
+
+	--sl-badge-default-border: var(--sl-color-gray-4);
+	--sl-badge-default-bg: var(--osirisjson-slate);
+	--sl-badge-default-text: var(--osirisjson-parchment);
+
+	--osirisjson-aside-note-border: var(--osirisjson-sky);
+	--osirisjson-aside-note-bg: color-mix(in srgb, var(--osirisjson-sky) 10%, transparent);
+	--osirisjson-aside-note-text-accent: var(--osirisjson-parchment);
+
+	--osirisjson-aside-tip-border: var(--osirisjson-violet);
+	--osirisjson-aside-tip-bg: color-mix(in srgb, var(--osirisjson-violet) 10%, transparent);
+	--osirisjson-aside-tip-text-accent: var(--osirisjson-parchment);
+
+	--osirisjson-aside-caution-border: var(--osirisjson-yellow);
+	--osirisjson-aside-caution-bg: color-mix(in srgb, var(--osirisjson-yellow) 10%, transparent);
+	--osirisjson-aside-caution-text-accent: var(--osirisjson-parchment);
+
+	--osirisjson-aside-danger-border: var(--osirisjson-red);
+	--osirisjson-aside-danger-bg: color-mix(in srgb, var(--osirisjson-red) 10%, transparent);
+	--osirisjson-aside-danger-text-accent: var(--osirisjson-parchment);
+}
+
+/* The same palette for daisyUI, used by src/components/ui/. */
+:root {
+	--color-base-100: var(--osirisjson-surface);
+	--color-base-200: var(--osirisjson-navy);
+	--color-base-300: var(--osirisjson-slate);
+	--color-base-content: var(--osirisjson-alabaster);
+	--color-primary: var(--osirisjson-ivory);
+	--color-primary-content: var(--osirisjson-baritone-blue);
+	--color-secondary: var(--osirisjson-indigo);
+	--color-secondary-content: var(--osirisjson-parchment);
+	--color-accent: var(--osirisjson-yellow);
+	--color-accent-content: var(--osirisjson-baritone-blue);
+	--color-neutral: var(--osirisjson-slate);
+	--color-neutral-content: var(--osirisjson-parchment);
+	--color-info: var(--osirisjson-sky);
+	--color-info-content: var(--osirisjson-baritone-blue);
+	--color-success: var(--osirisjson-green);
+	--color-success-content: var(--osirisjson-baritone-blue);
+	--color-warning: var(--osirisjson-yellow);
+	--color-warning-content: var(--osirisjson-baritone-blue);
+	--color-error: var(--osirisjson-coral);
+	--color-error-content: var(--osirisjson-baritone-blue);
+
+	--radius-selector: 0;
+	--radius-field: 0;
+	--radius-box: 0;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 0;
+	--noise: 0;
+}
+
+/* Light theme, for visitors who choose it or whose device uses it. Creams for surfaces, blues for text and accents. */
+:root[data-theme='light'] {
+	--sl-color-white: var(--osirisjson-baritone-blue);
+	--sl-color-gray-1: var(--osirisjson-navy);
+	--sl-color-gray-2: var(--osirisjson-indigo);
+	--sl-color-gray-3: var(--osirisjson-pewter);
+	--sl-color-gray-4: var(--osirisjson-pewter);
+	--sl-color-gray-5: var(--osirisjson-sand);
+	--sl-color-gray-6: var(--osirisjson-linen);
+	--sl-color-gray-7: var(--osirisjson-ivory);
+	--sl-color-black: var(--osirisjson-parchment);
+
+	--sl-color-accent-low: var(--osirisjson-linen);
+	--sl-color-accent: var(--osirisjson-indigo);
+	--sl-color-accent-high: var(--osirisjson-indigo);
+
+	--sl-color-bg: var(--osirisjson-alabaster);
+	--sl-color-bg-nav: var(--osirisjson-parchment);
+	--sl-color-bg-sidebar: var(--osirisjson-linen);
+	--sl-color-bg-inline-code: var(--osirisjson-linen);
+	--sl-color-bg-accent: var(--osirisjson-baritone-blue);
+
+	--sl-color-text: var(--osirisjson-baritone-blue);
+	--sl-color-text-accent: var(--osirisjson-ocean);
+	--sl-color-text-invert: var(--osirisjson-parchment);
+
+	--sl-color-hairline: var(--osirisjson-sand);
+	--sl-color-hairline-light: var(--osirisjson-sand);
+	--sl-color-hairline-shade: var(--osirisjson-sand);
+
+	--osirisjson-surface: var(--osirisjson-parchment);
+	--osirisjson-box-bg: linear-gradient(135deg, var(--osirisjson-linen), var(--osirisjson-ivory));
+	--osirisjson-diagram-box: var(--osirisjson-parchment);
+	--osirisjson-diagram-border: var(--osirisjson-pewter);
+	--osirisjson-diagram-text: var(--osirisjson-baritone-blue);
+	--osirisjson-diagram-line: var(--osirisjson-pewter);
+	--osirisjson-diagram-label: var(--osirisjson-linen);
+	--osirisjson-diagram-group: var(--osirisjson-alabaster);
+	--osirisjson-diagram-group-border: var(--osirisjson-yellow);
+	--osirisjson-code-bg: var(--osirisjson-surface);
+	--osirisjson-table-bg: var(--osirisjson-parchment);
+	--osirisjson-table-header-bg: var(--osirisjson-linen);
+	--osirisjson-table-stripe-bg: var(--osirisjson-ivory);
+	--osirisjson-table-border: var(--osirisjson-sand);
+	--osirisjson-control-border: var(--osirisjson-pewter);
+	--osirisjson-focus: var(--osirisjson-ocean);
+	--osirisjson-scroll-progress: var(--osirisjson-navy);
+	--osirisjson-success: var(--osirisjson-moss);
+
+	--sl-badge-note-border: var(--osirisjson-ocean);
+	--sl-badge-note-bg: color-mix(in srgb, var(--osirisjson-ocean) 10%, transparent);
+	--sl-badge-note-text: var(--osirisjson-baritone-blue);
+
+	--sl-badge-success-border: var(--osirisjson-moss);
+	--sl-badge-success-bg: color-mix(in srgb, var(--osirisjson-moss) 10%, transparent);
+	--sl-badge-success-text: var(--osirisjson-baritone-blue);
+
+	--sl-badge-tip-border: var(--osirisjson-plum);
+	--sl-badge-tip-bg: color-mix(in srgb, var(--osirisjson-plum) 10%, transparent);
+	--sl-badge-tip-text: var(--osirisjson-baritone-blue);
+
+	--sl-badge-caution-border: var(--osirisjson-ochre);
+	--sl-badge-caution-bg: color-mix(in srgb, var(--osirisjson-ochre) 10%, transparent);
+	--sl-badge-caution-text: var(--osirisjson-baritone-blue);
+
+	--sl-badge-danger-border: var(--osirisjson-crimson);
+	--sl-badge-danger-bg: color-mix(in srgb, var(--osirisjson-crimson) 10%, transparent);
+	--sl-badge-danger-text: var(--osirisjson-baritone-blue);
+
+	--sl-badge-default-border: var(--osirisjson-pewter);
+	--sl-badge-default-bg: var(--osirisjson-sand);
+	--sl-badge-default-text: var(--osirisjson-baritone-blue);
+
+	--osirisjson-aside-note-border: var(--osirisjson-ocean);
+	--osirisjson-aside-note-bg: color-mix(in srgb, var(--osirisjson-ocean) 8%, transparent);
+	--osirisjson-aside-note-text-accent: var(--osirisjson-baritone-blue);
+
+	--osirisjson-aside-tip-border: var(--osirisjson-plum);
+	--osirisjson-aside-tip-bg: color-mix(in srgb, var(--osirisjson-plum) 8%, transparent);
+	--osirisjson-aside-tip-text-accent: var(--osirisjson-baritone-blue);
+
+	--osirisjson-aside-caution-border: var(--osirisjson-ochre);
+	--osirisjson-aside-caution-bg: color-mix(in srgb, var(--osirisjson-ochre) 8%, transparent);
+	--osirisjson-aside-caution-text-accent: var(--osirisjson-baritone-blue);
+
+	--osirisjson-aside-danger-border: var(--osirisjson-crimson);
+	--osirisjson-aside-danger-bg: color-mix(in srgb, var(--osirisjson-crimson) 8%, transparent);
+	--osirisjson-aside-danger-text-accent: var(--osirisjson-baritone-blue);
+
+	--color-base-200: var(--osirisjson-linen);
+	--color-base-300: var(--osirisjson-sand);
+	--color-base-content: var(--osirisjson-baritone-blue);
+	--color-primary: var(--osirisjson-baritone-blue);
+	--color-primary-content: var(--osirisjson-parchment);
+	--color-neutral: var(--osirisjson-sand);
+	--color-neutral-content: var(--osirisjson-baritone-blue);
+	--color-info: var(--osirisjson-ocean);
+	--color-info-content: var(--osirisjson-parchment);
+	--color-success: var(--osirisjson-moss);
+	--color-success-content: var(--osirisjson-parchment);
+	--color-warning: var(--osirisjson-ochre);
+	--color-warning-content: var(--osirisjson-parchment);
+	--color-error: var(--osirisjson-crimson);
+	--color-error-content: var(--osirisjson-parchment);
+}
+
+/* Inline code stays visible on boxes that have its color. */
+:root[data-theme='light'] :is(.card, .d-card, .d-collapse, .hero) {
+	--sl-color-bg-inline-code: var(--osirisjson-alabaster);
+}

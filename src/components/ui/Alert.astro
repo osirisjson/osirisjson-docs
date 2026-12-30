@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+	variant?: 'info' | 'success' | 'warning' | 'error';
+	title?: string;
+	/** Announce the message to screen readers. Use it for messages that appear after an action. */
+	live?: boolean;
+}
+
+const variants = {
+	info: { class: 'd-alert-info', icon: 'info' },
+	success: { class: 'd-alert-success', icon: 'circle-check' },
+	warning: { class: 'd-alert-warning', icon: 'triangle-alert' },
+	error: { class: 'd-alert-error', icon: 'circle-alert' },
+} as const;
+
+const { variant = 'info', title, live = false } = Astro.props;
+---
+
+<div
+	class:list={['d-alert not-content', variants[variant].class]}
+	role={live ? 'alert' : undefined}
+>
+	<Icon name={variants[variant].icon} />
+	<div>
+		{title && <strong class="ui-alert-title">{title}</strong>}
+		<div><slot /></div>
+	</div>
+</div>

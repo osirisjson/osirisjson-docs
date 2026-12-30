@@ -1,0 +1,35 @@
+---
+// A checkbox, radio button or on/off switch with its label.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props extends Omit<HTMLAttributes<'input'>, 'type'> {
+	label: string;
+	name: string;
+	kind?: 'checkbox' | 'radio' | 'switch';
+}
+
+const { label, kind = 'checkbox', ...rest } = Astro.props;
+---
+
+<label class="ui-choice not-content">
+	{kind === 'radio' && <input type="radio" class="d-radio" {...rest} />}
+	{
+		kind === 'checkbox' && (
+			<span class="ui-control ui-control-check">
+				<input type="checkbox" class="d-checkbox" {...rest} />
+				<Icon name="check" />
+			</span>
+		)
+	}
+	{
+		kind === 'switch' && (
+			<span class="d-toggle">
+				<input type="checkbox" role="switch" {...rest} />
+				<Icon name="x" />
+				<Icon name="check" />
+			</span>
+		)
+	}
+	{label}
+</label>

@@ -15,6 +15,6 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 ---
 
-<SectionPage data={entry.data} headings={headings}>
+<SectionPage entry={entry} headings={headings}>
 	<Content />
 </SectionPage>

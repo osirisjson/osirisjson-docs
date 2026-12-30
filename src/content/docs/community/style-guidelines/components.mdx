@@ -1,6 +1,7 @@
 ---
 title: 'Enhance your formatting with components'
 description: 'Learn how to use Astro Starlight components to format and enhance your OSIRIS JSON documentation pages.'
+author: 'Tia Zanella'
 lastUpdated: 2026-07-11T10:00:00Z
 sidebar:
   label: 'Using Components'
@@ -17,7 +18,7 @@ This guide provides simple, copy-pasteable examples for the most common componen
 
 ## Icons
 
-For the OSIRIS JSON documentation, we primarily use [Google's Material Icons](https://fonts.google.com/icons).
+For the OSIRIS JSON documentation, we use [Lucide icons](https://lucide.dev/icons/).
 
 ---
 
@@ -163,7 +164,7 @@ Cards are ideal for homepage navigation, landing pages, or visually highlighting
 
     	[Getting started](/docs/producers/getting-started/)
     </Card>
-    <Card title='<span class="material-symbols-outlined card-icon" aria-hidden="true">extension</span> Developer guideline'>
+    <Card icon='puzzle' title='Developer guideline'>
     	build and extend OSIRIS JSON Producers.
 
     	[Read the developer guide](/docs/developer-guidelines/welcome/)
@@ -181,7 +182,7 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
     	[Getting started](/docs/producers/getting-started/)
     </Card>
-    <Card title='<span class="material-symbols-outlined card-icon" aria-hidden="true">extension</span> Developer guideline'>
+    <Card icon='puzzle' title='Developer guideline'>
     	build and extend OSIRIS JSON Producers.
 
     	[Read the developer guide](/docs/developer-guidelines/welcome/)
@@ -191,7 +192,7 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 ```
 
 <Aside type="note">
-You can use the [Google's Material Icons](https://fonts.google.com/icons) by referring the `icon_names` in the `<span>` field
+You can use the [Lucide icons](https://lucide.dev/icons/) by referring the icon name in the `icon` field
 </Aside>
 
 ---

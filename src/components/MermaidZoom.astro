@@ -1,41 +1,182 @@
+---
+// Adds what every Mermaid diagram needs: a bar with the report and zoom buttons, Lucide arrows,
+// and the colors of the dark or light theme.
+import Button from './ui/Button.astro';
+import Icon from './ui/Icon.astro';
+
+const page = new URL(Astro.url.pathname, Astro.site).href;
+---
+
 <dialog data-mermaid-zoom-dialog class="mermaid-zoom-dialog">
-	<button type="button" data-mermaid-zoom-close class="mermaid-zoom-close" aria-label="Close">
-		<span class="material-symbols-outlined">close</span>
-	</button>
+	<Button
+		variant="secondary"
+		size="sm"
+		square
+		data-mermaid-zoom-close
+		class="mermaid-zoom-close"
+		aria-label="Close"
+	>
+		<Icon name="x" />
+	</Button>
 	<div data-mermaid-zoom-content class="mermaid-zoom-content"></div>
 </dialog>
 
+<template data-mermaid-actions-template data-page={page}>
+	<div class="mermaid-actions not-content">
+		<Button
+			variant="ghost"
+			size="sm"
+			square
+			href="#"
+			target="_blank"
+			rel="noopener noreferrer"
+			title="Report an issue with this diagram"
+			aria-label="Report an issue with this diagram"
+			data-mermaid-report
+		>
+			<Icon name="bug" />
+		</Button>
+		<Button
+			variant="ghost"
+			size="sm"
+			square
+			title="Zoom diagram"
+			aria-label="Zoom diagram"
+			data-mermaid-zoom-btn
+		>
+			<Icon name="zoom-in" />
+		</Button>
+	</div>
+</template>
+
+<template data-mermaid-arrows>
+	<Icon name="arrow-right" data-end="point" />
+	<Icon name="arrow-left" data-start="point" />
+	<Icon name="circle" data-end="circle" data-start="circle" />
+	<Icon name="x" data-end="cross" data-start="cross" />
+</template>
+
 <script>
+	import { issueUrl, quoteCode } from '../config/issue-url';
+
+	// Where the line ends inside each 24 by 24 icon. Arrows reach a little past it, up to the box.
+	const lineEnds: Record<string, number> = {
+		'point-end': 14,
+		'point-start': 10,
+		'circle-end': 23,
+		'circle-start': 1,
+		'cross-end': 20,
+		'cross-start': 4,
+	};
+
+	/** Replaces the arrowheads of a flowchart with Lucide icons. */
+	const useLucideArrows = (diagram: HTMLElement, icons: DocumentFragment) => {
+		diagram.querySelectorAll<SVGMarkerElement>('marker[id*="flowchart"]').forEach((marker) => {
+			const [, shape, side, margin] =
+				marker.id.match(/_flowchart-v2-(point|circle|cross)(End|Start)(-margin)?/) ?? [];
+			if (!shape || !side) return;
+			const end = side.toLowerCase();
+			const drawing = icons.querySelector(`[data-${end}="${shape}"] > g`)?.cloneNode(true);
+			if (!(drawing instanceof SVGGElement)) return;
+			drawing.removeAttribute('stroke'); // the color of the line
+			marker.replaceChildren(drawing);
+			// Lines with a margin already stop where the tip of the arrow is.
+			const tip = end === 'end' ? 19 : 5;
+			const refX = margin && shape === 'point' ? tip : lineEnds[`${shape}-${end}`]!;
+			const size = shape === 'point' ? 20 : 16;
+			const attributes = {
+				viewBox: '0 0 24 24',
+				refX,
+				refY: 12,
+				markerWidth: size,
+				markerHeight: size,
+			};
+			for (const [name, value] of Object.entries(attributes)) {
+				marker.setAttribute(name, String(value));
+			}
+		});
+	};
+
+	// Mermaid draws with the color codes in astro.config.mjs. Each one becomes a color of the theme.
+	const themeColors = {
+		'baritone-blue': 'box',
+		steel: 'border',
+		parchment: 'text',
+		mist: 'line',
+		navy: 'label',
+		midnight: 'group',
+		indigo: 'group',
+		yellow: 'group-border',
+	};
+
+	/** Lets a diagram follow the dark and light theme, also when the visitor changes it. */
+	const useThemeColors = (diagram: HTMLElement) => {
+		const palette = getComputedStyle(document.documentElement);
+		const colors = Object.entries(themeColors).flatMap(([name, use]) => {
+			const code = palette.getPropertyValue(`--osirisjson-${name}`).trim().toLowerCase();
+			if (!/^#[0-9a-f]{6}$/.test(code)) return [];
+			const channels = [1, 3, 5].map((i) => parseInt(code.slice(i, i + 2), 16)).join(', ');
+			const color = `var(--osirisjson-diagram-${use})`;
+			return [
+				[code, color],
+				[new RegExp(`\\w+\\(${channels}, 0\\.5\\)`, 'g'), color], // behind the text on a line
+			] as const;
+		});
+		const replaceColors = (text: string) =>
+			colors.reduce((result, [code, color]) => result.replaceAll(code, color), text);
+
+		diagram.querySelectorAll('svg, svg *').forEach((element) => {
+			if (element instanceof SVGStyleElement) {
+				element.textContent = replaceColors(element.textContent ?? '');
+				return;
+			}
+			for (const { name, value } of [...element.attributes]) {
+				const replaced = replaceColors(value);
+				if (replaced !== value) element.setAttribute(name, replaced);
+			}
+		});
+	};
+
 	const initMermaidZoom = () => {
 		const dialog = document.querySelector<HTMLDialogElement>('[data-mermaid-zoom-dialog]');
 		const content = document.querySelector<HTMLDivElement>('[data-mermaid-zoom-content]');
-		if (!dialog || !content) return;
+		const template = document.querySelector<HTMLTemplateElement>('[data-mermaid-actions-template]');
+		const arrows = document.querySelector<HTMLTemplateElement>('[data-mermaid-arrows]');
+		if (!dialog || !content || !template || !arrows) return;
 
-		const addButton = (diagram: HTMLElement) => {
-			if (diagram.querySelector('[data-mermaid-zoom-btn]')) return;
-			const btn = document.createElement('button');
-			btn.type = 'button';
-			btn.className = 'mermaid-zoom-btn';
-			btn.setAttribute('data-mermaid-zoom-btn', '');
-			btn.setAttribute('aria-label', 'Zoom diagram');
-			btn.innerHTML = '<span class="material-symbols-outlined">zoom_in</span>';
-			btn.addEventListener('click', () => {
-				const svg = diagram.querySelector('svg');
+		const finish = (diagram: HTMLElement) => {
+			if (diagram.querySelector('.mermaid-actions')) return;
+			useThemeColors(diagram);
+			useLucideArrows(diagram, arrows.content);
+			const actions = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+			actions.querySelector('[data-mermaid-report]')!.setAttribute(
+				'href',
+				issueUrl({
+					title: 'diagram',
+					page: template.dataset.page,
+					problem: quoteCode(diagram.dataset.diagram ?? '', 'mermaid'),
+				}),
+			);
+			const zoom = actions.querySelector('[data-mermaid-zoom-btn]')!;
+			// A diagram with an error has no drawing to zoom.
+			if (!diagram.querySelector('svg')) zoom.remove();
+			zoom.addEventListener('click', () => {
+				const svg = diagram.querySelector('svg:not(.ui-icon)');
 				if (!svg) return;
 				content.replaceChildren(svg.cloneNode(true));
 				dialog.showModal();
 			});
-			diagram.appendChild(btn);
+			diagram.appendChild(actions);
 		};
 
 		document.querySelectorAll<HTMLElement>('pre.mermaid').forEach((diagram) => {
 			if (diagram.getAttribute('data-processed') === 'true') {
-				addButton(diagram);
+				finish(diagram);
 				return;
 			}
 			const observer = new MutationObserver(() => {
 				if (diagram.getAttribute('data-processed') === 'true') {
-					addButton(diagram);
+					finish(diagram);
 					observer.disconnect();
 				}
 			});

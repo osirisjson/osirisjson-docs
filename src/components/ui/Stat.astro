@@ -1,0 +1,17 @@
+---
+interface Props {
+	title: string;
+	value: string | number;
+	description?: string;
+}
+
+const { title, value, description } = Astro.props;
+---
+
+<div class="d-stats not-content">
+	<div class="d-stat">
+		<div class="d-stat-title">{title}</div>
+		<div class="d-stat-value">{value}</div>
+		{description && <div class="d-stat-desc">{description}</div>}
+	</div>
+</div>

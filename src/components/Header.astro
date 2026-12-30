@@ -1,55 +1,71 @@
 ---
-// Custom header replacing Starlight's default: logo (left), then a single
-// right-hand cluster with Commitments/Resources dropdowns, Learn/Newsroom,
-// GitHub, Search, and Install OSIRIS JSON (Search sits between GitHub and Install OSIRIS JSON).
+// The header. On desktop it has two rows:
+//   1. logo, search, then Blog, GitHub, Download and the theme button
+//   2. the sections of the OSIRIS JSON website, from src/config/nav.ts
+// On small screens only the logo and search are here. The rest is in MobileMenuFooter.astro.
 import Search from 'virtual:starlight/components/Search';
 
 import NavDropdown from './NavDropdown.astro';
-import { navEntries } from '../config/nav';
-import logo from '../assets/logo/osirisjson-logo-color-negative.svg';
-import githubIconRaw from '../assets/icons/brand/github.svg?raw';
+import ThemeToggle from './ThemeToggle.astro';
+import { isCurrentSection, navEntries, topLinks, type NavLinkEntry } from '../config/nav';
+import logoForDark from '../assets/logo/osirisjson-logo-color-negative.svg';
+import logoForLight from '../assets/logo/osirisjson-logo-color-positive.svg';
 
-const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+const { siteTitleHref } = Astro.locals.starlightRoute;
+const current = (entry: NavLinkEntry) =>
+	isCurrentSection(entry, Astro.url.pathname) ? 'true' : undefined;
 ---
 
 <div class="osirisjson-header">
-	<div class="title-wrapper sl-flex">
+	<div class="header-top">
 		<a href={siteTitleHref} class="site-title sl-flex">
-			<img src={logo.src} width={logo.width} height={logo.height} alt="OSIRIS JSON" />
-			<span class="sr-only">{siteTitle}</span>
+			{
+				[logoForDark, logoForLight].map((logo, i) => (
+					<img
+						src={logo.src}
+						width={logo.width}
+						height={logo.height}
+						alt="OSIRIS JSON"
+						class={i === 0 ? 'only-dark' : 'only-light'}
+					/>
+				))
+			}
 		</a>
+		<div class="search-wrapper print:hidden">
+			<Search />
+		</div>
+		<div class="header-actions sl-hidden md:sl-flex print:hidden">
+			{
+				topLinks.map((entry) => (
+					<a
+						href={entry.href}
+						target={entry.target}
+						rel={entry.target === '_blank' ? 'noopener noreferrer' : undefined}
+						class="nav-link nav-underline"
+						aria-current={current(entry)}
+					>
+						{entry.label}
+					</a>
+				))
+			}
+			<ThemeToggle />
+		</div>
 	</div>
-
-	<div class="header-spacer" aria-hidden="true"></div>
-
-	<div class="sl-flex print:hidden right-group">
+	<nav class="header-nav sl-hidden md:sl-flex print:hidden" aria-label="Main">
 		{
 			navEntries.map((entry) =>
 				entry.type === 'dropdown' ? (
-					<NavDropdown
-						label={entry.label}
-						groups={entry.groups}
-						align={entry.align}
-						class="sl-hidden md:sl-flex"
-					/>
+					<NavDropdown label={entry.label} groups={entry.groups} align={entry.align} />
 				) : (
-					<a href={entry.href} class="nav-link nav-underline sl-hidden md:sl-flex">
+					<a
+						href={entry.href}
+						class="nav-link nav-underline"
+						aria-current={current(entry)}
+					>
 						{entry.label}
 					</a>
 				),
 			)
 		}
-		<a
-			href="https://github.com/osirisjson"
-			target="_blank"
-			rel="noreferrer"
-			aria-label="GitHub"
-			class="github-link sl-hidden md:sl-flex"
-			set:html={githubIconRaw}
-		/>
-		<div class="search-wrapper">
-			<Search />
-		</div>
-		<a href="/download/" class="try-osirisjson-link sl-hidden md:sl-flex">Install OSIRIS JSON</a>
-	</div>
+	</nav>
 </div>

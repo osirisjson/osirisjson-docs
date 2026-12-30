@@ -1,0 +1,31 @@
+---
+// "Edit this page" and "Report an issue". On wide screens they are below "On this page",
+// on phones and tablets at the end of the page.
+import { issueUrl } from '../config/issue-url';
+import Icon from './ui/Icon.astro';
+
+interface Props {
+	class: string;
+}
+
+const { editUrl, entry } = Astro.locals.starlightRoute;
+const reportUrl = issueUrl({
+	title: entry.data.title,
+	page: new URL(Astro.url.pathname, Astro.site).href,
+});
+---
+
+<nav class:list={['page-actions', Astro.props.class]} aria-label="Page actions">
+	{
+		editUrl && (
+			<a href={editUrl} target="_blank" rel="noopener noreferrer" class="sl-flex">
+				<Icon name="pencil" />
+				{Astro.locals.t('page.editLink')}
+			</a>
+		)
+	}
+	<a href={reportUrl} target="_blank" rel="noopener noreferrer" class="sl-flex">
+		<Icon name="bug" />
+		Report an issue
+	</a>
+</nav>

@@ -1,19 +1,23 @@
-import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
 import { i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { defineCollection } from 'astro:content';
+
+// Shown below the title of the page.
+const author = z.string().optional();
 
 // Only published pages appear in search engines and the site search.
 const sectionPage = z.object({
 	title: z.string(),
 	description: z.string(),
+	author,
 	status: z.enum(['sample', 'draft', 'published']),
 });
 
 export const collections = {
 	docs: defineCollection({
-		// Starlight's own loader publishes src/content/docs/ at the root of the website.
+		// Starlight's own loader publishes src/content/docs/ at the root of the OSIRIS JSON website.
 		// Reading from src/content/ instead makes the folder path the page address:
 		//   docs/producers/installation.mdx -> /docs/producers/installation/
 		// Files in home/ are the exception. They hold the homepage (/) and the 404 page.
@@ -27,7 +31,7 @@ export const collections = {
 					.replace(/\/index$/, '')
 					.toLowerCase(),
 		}),
-		schema: docsSchema(),
+		schema: docsSchema({ extend: z.object({ author }) }),
 	}),
 	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
 

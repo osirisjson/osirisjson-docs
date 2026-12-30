@@ -1,0 +1,26 @@
+---
+interface Props {
+	variant?: 'neutral' | 'info' | 'success' | 'warning' | 'error';
+	size?: 'sm' | 'md';
+}
+
+const variants = {
+	neutral: 'd-badge-neutral',
+	info: 'd-badge-info',
+	success: 'd-badge-success',
+	warning: 'd-badge-warning',
+	error: 'd-badge-error',
+};
+const sizes = { sm: 'd-badge-sm', md: 'd-badge-md' };
+
+const { variant = 'neutral', size = 'md' } = Astro.props;
+---
+
+<span
+	class:list={[
+		'd-badge',
+		variant !== 'neutral' && 'd-badge-outline',
+		variants[variant],
+		sizes[size],
+	]}><slot /></span
+>
