@@ -1,0 +1,50 @@
+---
+// The start of the homepage: the text on the left and the animated workflow on the right.
+// Other pages with a `hero` use the one from Starlight, with the shared frame around its image.
+import Default from '@astrojs/starlight/components/Hero.astro';
+import { LinkButton } from '@astrojs/starlight/components';
+import Workflow from './Workflow.astro';
+
+const { id, entry } = Astro.locals.starlightRoute;
+const { hero, title } = entry.data;
+const isHome = id === '';
+
+if (!isHome && hero?.image && 'file' in hero.image) {
+	const { alt, file } = hero.image;
+	const safeAlt = alt.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+	// Starlight puts HTML in a box of its own, which can have the frame. An image alone cannot.
+	hero.image = {
+		alt,
+		html: `<img src="${file.src}" width="${file.width}" height="${file.height}" alt="${safeAlt}" />`,
+	};
+}
+---
+
+{
+	isHome && hero ? (
+		<div class="home-hero">
+			<div>
+				<h1 id="_top" data-page-title>
+					{hero.title ?? title}
+				</h1>
+				<h2>{hero.tagline}</h2>
+				<p class="home-hero-text">
+					Discover your resources and how they connect. Reuse the same vendor-neutral snapshot to
+					build inventories, generate documentation and editable draw.io diagrams or provide
+					structured context to AI applications.
+				</p>
+				<p class="home-hero-license">Open-source software - Apache 2.0</p>
+				<div class="home-actions">
+					{hero.actions.map(({ text, link, variant }) => (
+						<LinkButton href={link} variant={variant}>
+							{text}
+						</LinkButton>
+					))}
+				</div>
+			</div>
+			<Workflow />
+		</div>
+	) : (
+		<Default />
+	)
+}

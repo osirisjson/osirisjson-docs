@@ -1,0 +1,196 @@
+/* The homepage (src/content/home/index.mdx) and the form of src/components/NotifyForm.astro. */
+
+/* The start of the page (src/components/Hero.astro) */
+.home-hero {
+	display: grid;
+	gap: 2rem;
+	align-items: center;
+	margin-top: clamp(1rem, 4vw, 4rem);
+}
+
+.home-hero h1 {
+	font-size: clamp(2.5rem, 6vw, 4rem);
+	line-height: 1.1;
+}
+
+/* A full sentence, so it is not in capital letters. */
+.home-hero h2 {
+	margin-top: 1.25rem;
+	font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+	line-height: 1.4;
+	text-transform: none;
+}
+
+.home-hero-text {
+	margin-top: 1rem;
+	color: var(--sl-color-gray-2);
+}
+
+.home-hero-license {
+	margin-top: 1.5rem;
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-sm);
+}
+
+.home-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-top: 2rem;
+}
+
+.home-hero-license + .home-actions {
+	margin-top: 1rem;
+}
+
+@media (min-width: 64rem) {
+	.home-hero {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		gap: 3rem;
+	}
+}
+
+.home-section {
+	margin-top: clamp(5rem, 10vw, 8rem);
+}
+
+/* A wide box with the title on the left and the text on the right. */
+.home-banner {
+	display: grid;
+	gap: 1.5rem;
+	align-items: center;
+	padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.home-banner > * {
+	margin-top: 0;
+}
+
+@media (min-width: 64rem) {
+	.home-banner {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3rem;
+	}
+}
+
+.home-centered > :is(.sl-heading-wrapper, p) {
+	text-align: center;
+	text-wrap: balance;
+}
+
+.home-demo {
+	display: grid;
+	gap: 2rem;
+	align-items: center;
+	margin-top: 2rem;
+}
+
+/* Two rows that belong together. */
+.home-demo + .home-demo {
+	margin-top: 4rem;
+}
+
+.home-demo > * {
+	min-width: 0;
+	margin-top: 0;
+}
+
+/* The gap sets the space between the buttons. */
+.home-actions > * {
+	margin: 0;
+}
+
+.home-centered > .home-cards {
+	margin-top: 2rem;
+}
+
+.home-centered > .home-actions {
+	justify-content: center;
+}
+
+.home-card-note {
+	color: var(--sl-color-gray-3);
+}
+
+.home-cards {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.home-cards > .d-card {
+	margin-top: 0;
+}
+
+@media (min-width: 40rem) {
+	.home-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 64rem) {
+	.home-demo {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3rem;
+	}
+
+	/* The recording is on the left. On small screens it follows the text that explains it. */
+	.home-demo > .ui-media {
+		order: -1;
+	}
+
+	.home-cards-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.home-cards-4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.notify-form {
+	display: grid;
+	gap: 1.25rem;
+	justify-items: start;
+	padding: 1.5rem;
+	border: 1px solid var(--sl-color-hairline);
+	background: var(--osirisjson-box-bg);
+}
+
+.notify-form > .ui-field {
+	width: 100%;
+}
+
+.notify-form a {
+	color: var(--sl-color-text-accent);
+}
+
+.notify-privacy {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	font-size: var(--sl-text-sm);
+}
+
+.notify-status {
+	margin: 0;
+	font-size: var(--sl-text-sm);
+}
+
+.notify-status:empty {
+	display: none;
+}
+
+.notify-status[data-state='error'] {
+	color: var(--color-error);
+}
+
+.notify-status[data-state='success'] {
+	color: var(--color-success);
+}
+
+/* The form needs JavaScript. A message says so. */
+@media (scripting: none) {
+	.notify-form > :not(noscript) {
+		display: none;
+	}
+}

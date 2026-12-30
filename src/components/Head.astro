@@ -1,14 +1,34 @@
 ---
 // Overrides Starlight's default Head.astro
 import ogDefault from '../assets/social/og-default.png';
+import ogHome from '../assets/social/og-home.png';
 
-const { head } = Astro.locals.starlightRoute;
-const ogImageUrl = new URL(ogDefault.src, Astro.site).href;
+const { head, id } = Astro.locals.starlightRoute;
+const image = id === '' ? ogHome : ogDefault;
+const imageUrl = new URL(image.src, Astro.site).href;
+
+// The site name after the title of a page. The documentation keeps a name of its own.
+const siteName = ' | OSIRIS JSON';
+const isDocumentation = id === 'docs' || id.startsWith('docs/');
+const tags = head.map((entry) =>
+	isDocumentation && entry.tag === 'title' && entry.content?.endsWith(siteName)
+		? { ...entry, content: `${entry.content} Docs` }
+		: entry,
+);
+
+const openGraph = (property: string) => {
+	const content = head.find(({ attrs }) => attrs?.property === property)?.attrs?.content;
+	return typeof content === 'string' ? content : undefined;
+};
+const title = openGraph('og:title');
+const description = openGraph('og:description');
 ---
 
-{head.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
-<meta property="og:image" content={ogImageUrl} />
-<meta property="og:image:width" content={String(ogDefault.width)} />
-<meta property="og:image:height" content={String(ogDefault.height)} />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content={ogImageUrl} />
+{tags.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content={String(image.width)} />
+<meta property="og:image:height" content={String(image.height)} />
+{/* Starlight adds twitter:card. */}
+{title && <meta name="twitter:title" content={title} />}
+{description && <meta name="twitter:description" content={description} />}
+<meta name="twitter:image" content={imageUrl} />

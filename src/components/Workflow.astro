@@ -1,15 +1,20 @@
 ---
-// The animated workflow on the homepage. Visitors who turned animations off see a still picture.
+// The animated workflow at the start of the homepage. Visitors who turned animations off see a
+// still picture.
 import animation from '../assets/hero/home/osiris-json-workflow.gif';
 import still from '../assets/hero/home/osiris-json-workflow-still.webp';
+import { Media } from './ui';
 ---
 
-<picture class="workflow not-content">
-	<source media="(prefers-reduced-motion: reduce)" srcset={still.src} />
-	<img
-		src={animation.src}
-		width={animation.width}
-		height={animation.height}
-		alt="An OSIRIS JSON Producer connects to vendor infrastructure and writes an OSIRIS JSON document. An OSIRIS JSON Consumer reads the document and creates draw.io, PDF, Excel and Markdown files."
-	/>
-</picture>
+<Media>
+	<picture>
+		<source media="(prefers-reduced-motion: reduce)" srcset={still.src} />
+		<img
+			src={animation.src}
+			width={animation.width}
+			height={animation.height}
+			fetchpriority="high"
+			alt="An OSIRIS JSON Producer connects to vendor infrastructure and writes an OSIRIS JSON document. An OSIRIS JSON Consumer reads the document and creates draw.io, PDF, Excel and Markdown files."
+		/>
+	</picture>
+</Media>

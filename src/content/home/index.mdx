@@ -1,25 +1,224 @@
 ---
 title: OSIRIS JSON
-description: OSIRIS JSON defines a vendor-neutral JSON format for describing infrastructure resources, their properties and their topological relationships.
+description: OSIRIS JSON is an open, vendor-neutral format for describing infrastructure resources, their properties and how they connect, regardless of where they are deployed or who provides them.
 template: splash
 editUrl: false
 lastUpdated: false
+head:
+  - tag: title
+    content: OSIRIS JSON - Open Format for Infrastructure Inventory and Topology
+  # Shown when someone shares the homepage, for example on LinkedIn.
+  - tag: meta
+    attrs:
+      property: og:type
+      content: website
+  - tag: meta
+    attrs:
+      property: og:title
+      content: OSIRIS JSON - Capture your infrastructure once. Reuse it across tools.
+  - tag: meta
+    attrs:
+      property: og:description
+      content: Capture infrastructure resources, properties and connections across hyperscalers and on-premises environments in an open, portable JSON format that you can reuse across tools.
 hero:
   title: OSIRIS JSON
-  tagline: A vendor-neutral JSON format for describing infrastructure resources, their properties and their topological relationships.
+  tagline: Capture your infrastructure in an open, portable JSON file.
   actions:
-    - text: Read the documentation
-      link: /docs/
-      icon: right-arrow
-    - text: View on GitHub
-      link: https://github.com/osirisjson/
-      icon: external
-      variant: minimal
+    - text: Try without installing
+      link: /docs/tutorials/your-first-snapshot/
+    - text: Download OSIRIS JSON
+      link: /download/
+      variant: secondary
 ---
 
-import { LinkCard } from '@astrojs/starlight/components';
-import Workflow from '../../components/Workflow.astro';
+import { LinkButton } from '@astrojs/starlight/components';
+import awsLogo from '../../assets/hero/home/integrations/aws.svg';
+import azureLogo from '../../assets/hero/home/integrations/azure.svg';
+import ciscoLogo from '../../assets/hero/home/integrations/cisco.svg';
+import hpeLogo from '../../assets/hero/home/integrations/hpe.svg';
+import ProducerDemo from '../../components/ProducerDemo.astro';
+import { Card, Carousel } from '../../components/ui';
 
-<Workflow />
+<section class="home-section home-centered">
 
-<LinkCard title="Integrations" description="Find the guide for your infrastructure platform" href="/integrations/" />
+## One snapshot. Multiple outputs.
+
+<div class="home-demo">
+
+<div>
+
+### Discover a Cisco ACI fabric
+
+The OSIRIS JSON Producer connects to Cisco APIC, discovers the fabric and records its resources, relationships and network topology in a portable JSON document.
+This demonstration uses the Cisco ACI Simulator available through Cisco DevNet.
+</div>
+
+<ProducerDemo />
+
+</div>
+
+<div class="home-demo">
+
+<div>
+
+### Turn your snapshot into documentation
+The OSIRIS JSON Consumer reads the snapshot and generates infrastructure reports and editable topology diagrams. Once you have the file, you can work offline without reconnecting to the original platform.
+</div>
+
+<Carousel
+	label="Files that the OSIRIS JSON Consumer will generate"
+	slides={[
+		{
+			title: 'draw.io',
+			description: 'A topology diagram of your resources and connections that you can edit.',
+		},
+		{
+			title: 'PDF',
+			description: 'A report of your resources, connections and groups, ready to share.',
+		},
+		{
+			title: 'Excel',
+			description: 'Explore large inventory tables in a companion Excel workbook.',
+		},
+		{
+			title: 'Markdown',
+			description: 'The same report as text, for AI structured context, for your wiki or a repository.',
+		},
+	]}
+/>
+
+</div>
+
+</section>
+
+<section class="home-section home-banner d-card">
+
+## Capture your infrastructure once. Reuse it across tools.
+
+<div>
+
+Every infrastructure platform describes its resources differently.
+
+OSIRIS JSON is an open, vendor-neutral format for describing infrastructure resources, their properties and how they connect, regardless of where they are deployed or who provides them.
+
+Share a snapshot with another team without giving them access to your live infrastructure.
+
+<div class="home-actions">
+	<LinkButton href="/specification/" icon="right-arrow">
+		Explore the specification
+	</LinkButton>
+</div>
+
+</div>
+
+</section>
+
+<section class="home-section home-centered">
+
+## Why use OSIRIS JSON?
+
+<div class="home-cards home-cards-3">
+	<Card title="Vendor-neutral" icon="network">
+		Work with a common document structure across hyperscalers and network vendors while preserving the original provider information.
+	</Card>
+	<Card title="Portable" icon="file-json">
+		Save infrastructure snapshots as JSON files that you can inspect, archive, transfer and process with your own tools.
+	</Card>
+	<Card title="Under your control" icon="shield-check">
+		Run discovery locally and decide where your infrastructure data is stored, who can access it and how it is used.
+	</Card>
+	<Card title="Point-in-time snapshots" icon="history">
+		Preserve a record of your infrastructure before a migration, after a deployment or during a technical investigation.
+	</Card>
+	<Card title="Offline validation" icon="circle-check">
+		Check document structure and resource references locally before sharing a snapshot or processing it with another application.
+	</Card>
+	<Card title="Open and extensible" icon="braces">
+		Build your own integrations, automation and applications using the published specification and open-source development tools.
+	</Card>
+</div>
+
+</section>
+
+<section class="home-section home-centered">
+
+## Supported platforms
+
+Generate OSIRIS JSON snapshots from supported hyperscalers and on-premises environments. Explore each integration to see what it discovers, which permissions it requires and how to get started.
+
+<div class="home-cards home-cards-4">
+	<Card title="Amazon Web Services" logo={awsLogo} href="/docs/producers/hyperscalers/amazon-aws/">
+		Discover VPCs, subnets, EC2 instances, routing tables and other resources across your AWS environment.
+	</Card>
+	<Card title="Microsoft Azure" logo={azureLogo} href="/docs/producers/hyperscalers/microsoft-azure/">
+		Capture virtual networks, subnets, virtual machines, peering relationships and other resources in your Azure subscriptions.
+	</Card>
+	<Card title="Cisco" logo={ciscoLogo} href="/docs/producers/network/cisco/">
+		Discover Cisco ACI fabrics through APIC and collect network topology and device information from NX-OS and IOS XE.
+	</Card>
+	<Card title="HPE Aruba Networking" logo={hpeLogo} href="/docs/producers/network/hpe-aruba-networking-central/">
+		Capture sites, switches, access points and network connections managed through HPE Aruba Networking Central.
+	</Card>
+</div>
+
+<div class="home-actions">
+	<LinkButton href="/integrations/" icon="right-arrow">
+		Explore all integrations
+	</LinkButton>
+	<LinkButton
+		href="https://osirisjson.org/commitments/roadmap/"
+		variant="secondary"
+		icon="right-arrow"
+	>
+		View the roadmap
+	</LinkButton>
+</div>
+
+</section>
+
+<section class="home-section home-centered">
+
+## Learn by doing
+
+Start with a sample document or follow a hands-on tutorial to discover, inspect and validate your first infrastructure snapshot.
+
+<div class="home-cards home-cards-3">
+	<Card title="Explore a sample snapshot" href="/docs/examples/it-infrastructure/" action="Explore the example">
+		<p>See how a switch, a router and their connection are represented in an OSIRIS JSON document.</p>
+		<p class="home-card-note">No installation required.</p>
+	</Card>
+	<Card title="Discover a Cisco ACI fabric" href="/docs/tutorials/your-first-snapshot/" action="Follow the tutorial">
+		<p>Generate an infrastructure snapshot using the OSIRIS JSON Producer and the Cisco DevNet ACI Simulator.</p>
+		<p class="home-card-note">No production infrastructure required.</p>
+	</Card>
+	<Card title="Validate a snapshot" href="/docs/tutorials/validate-a-snapshot/" action="Try the validator">
+		<p>Check a sample document, introduce a broken connection and learn how the OSIRIS JSON validator identifies the problem.</p>
+		<p class="home-card-note">Runs locally.</p>
+	</Card>
+</div>
+
+<div class="home-actions">
+	<LinkButton href="/docs/tutorials/" variant="secondary" icon="right-arrow">
+		Browse all tutorials and examples
+	</LinkButton>
+</div>
+
+</section>
+
+<section class="home-section home-centered">
+
+## Ready to use OSIRIS JSON?
+
+<div class="home-cards home-cards-3">
+	<Card title="Capture your infrastructure" href="/docs/producers/getting-started/" action="Get started with Producers">
+		Install an OSIRIS JSON Producer and generate a snapshot from your own infrastructure.
+	</Card>
+	<Card title="Integrate with your tools" href="/download/sdk/" action="Explore the SDK">
+		Use the OSIRIS JSON SDK to validate documents and incorporate infrastructure data into your automation workflows.
+	</Card>
+	<Card title="Build an integration" href="/docs/developer-guidelines/welcome/" action="Read the developer guide">
+		Develop a Producer or Consumer for your platform, application or internal tooling using the open specification.
+	</Card>
+</div>
+
+</section>
