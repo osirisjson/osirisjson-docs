@@ -17,4 +17,3 @@ export { default as Steps } from './Steps.astro';
 export { default as Tab } from './Tab.astro';
 export { default as Table } from './Table.astro';
 export { default as Tabs } from './Tabs.astro';
-

@@ -21,11 +21,7 @@ import { navEntries, topLinks } from '../config/nav';
 									<a
 										href={item.href}
 										target={item.target}
-										rel={
-											item.target === '_blank'
-												? 'noopener noreferrer'
-												: undefined
-										}
+										rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
 									>
 										{item.label}
 									</a>
