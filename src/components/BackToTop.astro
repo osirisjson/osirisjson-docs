@@ -1,0 +1,53 @@
+---
+// A round button at the bottom right. Its ring fills while the visitor scrolls down the page.
+import Icon from './ui/Icon.astro';
+---
+
+<a href="#_top" class="back-to-top print:hidden" aria-label="Back to top" title="Back to top">
+	<svg viewBox="0 0 48 48" aria-hidden="true">
+		<circle class="track" cx="24" cy="24" r="22"></circle>
+		<circle
+			class="progress"
+			cx="24"
+			cy="24"
+			r="22"
+			pathLength="100"
+			stroke-dasharray="100 100"
+			stroke-dashoffset="100"></circle>
+	</svg>
+	<Icon name="arrow-up" />
+</a>
+
+<script>
+	const button = document.querySelector<HTMLAnchorElement>('.back-to-top');
+	const ring = button?.querySelector('.progress');
+	const footer = document.querySelector('.site-footer');
+	const shownAfter = 200; // pixels
+
+	if (button && ring && footer) {
+		let waiting = false;
+		const update = () => {
+			waiting = false;
+			// The ring is full at the end of the page's text, when the website footer appears.
+			const left = Math.max(0, footer.getBoundingClientRect().top - window.innerHeight);
+			const done = window.scrollY > 0 ? window.scrollY / (window.scrollY + left) : 0;
+			ring.setAttribute('stroke-dashoffset', String(100 - done * 100));
+			button.classList.toggle('is-visible', window.scrollY > shownAfter);
+		};
+		const schedule = () => {
+			if (waiting) return;
+			waiting = true;
+			requestAnimationFrame(update);
+		};
+		window.addEventListener('scroll', schedule, { passive: true });
+		// Images, diagrams and opened boxes change the height of the page.
+		new ResizeObserver(schedule).observe(document.body);
+		window.addEventListener('resize', schedule);
+
+		button.addEventListener('click', (event) => {
+			event.preventDefault();
+			const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+			window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+		});
+	}
+</script>

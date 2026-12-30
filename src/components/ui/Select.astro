@@ -1,0 +1,31 @@
+---
+// A list of options to choose from, with its label.
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props extends HTMLAttributes<'select'> {
+	label: string;
+	name: string;
+	options: { value: string; label: string }[];
+	/** The value selected at first. */
+	value?: string;
+}
+
+const { label, name, id = name, options, value, ...rest } = Astro.props;
+---
+
+<div class="ui-field not-content">
+	<label for={id}>{label}</label>
+	<span class="ui-control">
+		<select id={id} name={name} class="d-select" {...rest}>
+			{
+				options.map((option) => (
+					<option value={option.value} selected={option.value === value}>
+						{option.label}
+					</option>
+				))
+			}
+		</select>
+		<Icon name="chevron-down" />
+	</span>
+</div>

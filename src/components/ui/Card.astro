@@ -1,0 +1,26 @@
+---
+interface Props {
+	title: string;
+	/** Makes the whole card a link. */
+	href?: string;
+	/** Heading level, to fit the page around the card. */
+	level?: 2 | 3 | 4;
+}
+
+const { title, href, level = 3 } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3' | 'h4';
+---
+
+<article class="d-card not-content">
+	<div class="d-card-body">
+		<Heading class="d-card-title">{href ? <a href={href}>{title}</a> : title}</Heading>
+		<slot />
+		{
+			Astro.slots.has('actions') && (
+				<div class="d-card-actions">
+					<slot name="actions" />
+				</div>
+			)
+		}
+	</div>
+</article>

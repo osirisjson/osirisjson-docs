@@ -1,63 +1,50 @@
 ---
-// Site-wide footer appended below Starlight's own page footer
-import Pagination from 'virtual:starlight/components/Pagination';
+// The end of each page: where to ask, the page actions on small screens, then the previous and next page.
+// The website footer is in SiteFooter.astro.
 import MermaidZoom from './MermaidZoom.astro';
+import PageActions from './PageActions.astro';
+import Icon from './ui/Icon.astro';
 
-const startYear = 2025;
-const currentYear = new Date().getFullYear();
-const copyrightYears = currentYear > startYear ? `${startYear}-${currentYear}` : `${startYear}`;
-
-const pageTitle = Astro.locals.starlightRoute.entry.data.title;
-const issueUrl = `https://github.com/osirisjson/osirisjson-docs/issues/new?labels=documentation&title=${encodeURIComponent(`[Improvement:${pageTitle}]`)}`;
+const { pagination, toc } = Astro.locals.starlightRoute;
+const { prev, next } = pagination;
 ---
-
-<footer>
-	<Pagination />
-</footer>
 
 <MermaidZoom />
 
-<div class="site-footer">
-	<div class="site-footer-prompts">
-		<p class="prompt">
-			<span class="material-symbols-outlined" aria-hidden="true">help</span>
-			<span>
-				Feedback or questions regarding OSIRIS JSON? <a
-					href="https://github.com/orgs/osirisjson/discussions"
-					target="_blank"
-					rel="noopener noreferrer">Ask on GitHub</a
-				>
-			</span>
-		</p>
-		<p class="prompt">
-			<span class="material-symbols-outlined" aria-hidden="true">bug_report</span>
-			<span>
-				See a bug in this page? <a href={issueUrl} target="_blank" rel="noopener noreferrer"
-					>Open an issue on GitHub</a
-				>
-			</span>
-		</p>
-		<p class="prompt">
-			<span class="material-symbols-outlined" aria-hidden="true">favorite</span>
-			<span>
-				Support OSIRIS JSON: <a href="/docs/community/support/">Support the project</a>
-			</span>
-		</p>
-		<p class="copyright">
-			Copyright &copy; {copyrightYears} - OSIRIS JSON Open Specification for Infrastructure Resources
-			Interchange Schema<br />
-			This website content is licensed under <a
-				href="https://creativecommons.org/licenses/by/4.0/"
-				target="_blank"
-				rel="noopener noreferrer">CC BY 4.0</a
-			>
-		</p>
-	</div>
+<p class="page-feedback">
+	<Icon name="circle-question-mark" />
+	<span>
+		Feedback or questions regarding OSIRIS JSON? <a
+			href="https://github.com/orgs/osirisjson/discussions"
+			target="_blank"
+			rel="noopener noreferrer">Ask on GitHub</a
+		>
+	</span>
+</p>
 
-	<nav class="site-footer-normative">
-		<a href="https://osirisjson.org/legal/terms-of-use/">Terms of use</a>
-		<a href="https://osirisjson.org/legal/privacy-policy/">Privacy policy</a>
-		<a href="https://osirisjson.org/legal/cookie-policy/">Cookie policy</a>
-		<a href="mailto:community@osirisjson.org">Contacts</a>
-	</nav>
-</div>
+{toc && <PageActions class="page-end-actions" />}
+
+{
+	(prev || next) && (
+		<nav class="page-links print:hidden" aria-label="Previous and next page">
+			{prev && (
+				<a href={prev.href} rel="prev">
+					<Icon name="chevron-left" />
+					<span>
+						{Astro.locals.t('page.previousLink')}
+						<strong>{prev.label}</strong>
+					</span>
+				</a>
+			)}
+			{next && (
+				<a href={next.href} rel="next">
+					<span>
+						{Astro.locals.t('page.nextLink')}
+						<strong>{next.label}</strong>
+					</span>
+					<Icon name="chevron-right" />
+				</a>
+			)}
+		</nav>
+	)
+}

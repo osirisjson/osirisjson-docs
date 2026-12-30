@@ -1,0 +1,491 @@
+/* Styles for the shared components in src/components/ui/, built with daisyUI.
+   See them all at /ui/ while you run `npm run dev`.
+
+   Every daisyUI class starts with d-, because Starlight has classes with the same names.
+   Its own variables do too, such as --d-btn-color.
+   Only the classes used in src/components/ui/ are added to the website. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source '../components/ui';
+
+@plugin 'daisyui' {
+	prefix: 'd-';
+	themes: false;
+	logs: false;
+	exclude:
+		reset, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, otp, swap, themecontroller, aura,
+		carousel, chat, countdown, diff, dock, hover3d, rating, stack, textrotate;
+}
+
+/* daisyUI expects elements without a border until it adds one. */
+@layer base {
+	:where([class^='d-'], [class*=' d-']) {
+		border: 0 solid;
+	}
+
+	:where([class^='d-'], [class*=' d-']) > :where(button) {
+		border: 0;
+		background: none;
+		color: inherit;
+	}
+
+	:where([class^='d-'], [class*=' d-']):where(ul, ol) {
+		padding: 0;
+		list-style: none;
+	}
+
+	:where([class^='d-'], [class*=' d-']):where(a),
+	:where([class^='d-'], [class*=' d-']) :where(a) {
+		color: inherit;
+	}
+
+	:where(.d-menu, .d-megamenu) :where(a) {
+		text-decoration: none;
+	}
+
+	::file-selector-button {
+		font: inherit;
+	}
+}
+
+/* Buttons: filled for the main action, outlined for the others. */
+.d-btn {
+	text-decoration: none;
+}
+
+.d-btn-primary:is(:hover, :focus-visible) {
+	--d-btn-color: var(--sl-color-text-accent);
+}
+
+.d-btn-outline {
+	--ui-cut-border: var(--osirisjson-control-border);
+	background-color: transparent;
+	color: var(--sl-color-bg-accent);
+}
+
+.d-btn-ghost {
+	background-color: transparent;
+	color: var(--sl-color-bg-accent);
+}
+
+.d-btn-outline:is(:hover, :focus-visible) {
+	--ui-cut-border: var(--sl-color-text-accent);
+	color: var(--sl-color-text-accent);
+}
+
+.d-btn-ghost:is(:hover, :focus-visible) {
+	color: var(--sl-color-text-accent);
+}
+
+/* Fields: the box around them has the border, with the same cut corners as cards.
+   Its color is stronger than on cards, because a field must be easy to see. */
+.ui-control {
+	display: grid;
+	width: clamp(3rem, 20rem, 100%);
+}
+
+.ui-control > :is(.d-input, .d-select, .d-textarea) {
+	position: static; /* keeps the focus ring above the field */
+	width: 100%;
+	border: 0;
+	box-shadow: none;
+	outline: none;
+}
+
+.ui-control > :is(.d-input, .d-select) {
+	height: 2.375rem;
+}
+
+.ui-control > .d-textarea {
+	resize: vertical;
+}
+
+.ui-control > .d-select {
+	padding-inline-end: 2.5rem;
+	background-image: none;
+}
+
+.ui-control > .ui-icon {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0.75rem;
+	margin-block: auto;
+	font-size: 1.125rem;
+	pointer-events: none;
+}
+
+.ui-control:has(> .d-select:open) > .ui-icon {
+	rotate: 180deg;
+}
+
+.ui-control:has(> [aria-invalid='true']) {
+	--ui-cut-border: var(--color-error);
+}
+
+/* The switch and the checkbox have a smaller cut and Lucide icons. */
+.ui-control-check {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+.ui-control-check > .d-checkbox {
+	position: static;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background-color: var(--color-base-100);
+	box-shadow: none;
+	outline: none;
+}
+
+.ui-control-check > .d-checkbox::before {
+	display: none;
+}
+
+.ui-control-check > .ui-icon {
+	inset: 0;
+	margin: auto;
+	color: transparent;
+}
+
+.ui-control-check:has(> :checked) {
+	--ui-cut-border: var(--color-primary);
+}
+
+.ui-control-check > .d-checkbox:checked {
+	background-color: var(--color-primary);
+}
+
+.ui-control-check > .d-checkbox:checked + .ui-icon {
+	color: var(--color-primary-content);
+}
+
+.d-toggle {
+	--d-input-color: var(--osirisjson-control-border);
+	background-color: var(--color-base-100);
+	outline: none;
+}
+
+.d-toggle > input {
+	outline: none;
+}
+
+.d-toggle:has(> :checked) {
+	--d-input-color: var(--color-primary);
+	--ui-cut-border: var(--color-primary);
+}
+
+.d-toggle > .ui-icon {
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	stroke-width: 3;
+}
+
+.d-radio:not(:checked) {
+	border-color: var(--osirisjson-control-border);
+}
+
+.d-radio:checked {
+	color: var(--color-primary);
+}
+
+/* The daisyUI fields without a component. */
+:is(.d-input, .d-file-input):not([aria-invalid='true']) {
+	--d-input-color: var(--osirisjson-control-border);
+}
+
+:is(.d-btn, .d-input, .d-file-input, .d-radio, .d-tab):is(:focus-visible, :has(:focus-visible)) {
+	outline: 2px solid var(--osirisjson-focus);
+	outline-offset: 2px;
+}
+
+/* The focus ring follows the cut corners. */
+:is(.ui-control, .d-toggle, label.d-input):has(:focus-visible) {
+	--ui-cut-border: var(--osirisjson-focus);
+	--ui-cut-width: 2.828px;
+	outline: 2px solid var(--osirisjson-focus);
+	outline-offset: -2px;
+}
+
+.ui-field {
+	display: grid;
+	gap: 0.375rem;
+	align-content: start;
+	justify-items: start;
+}
+
+.ui-field > label {
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+}
+
+.ui-field-hint {
+	margin: 0;
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-xs);
+}
+
+.ui-field-error {
+	margin: 0;
+	color: var(--color-error);
+	font-size: var(--sl-text-xs);
+}
+
+.ui-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: var(--sl-text-sm);
+	cursor: pointer;
+}
+
+:is(.d-input, .d-textarea, .d-input input)::placeholder,
+.d-tab:not(:checked, .d-tab-active) {
+	color: var(--sl-color-gray-3);
+}
+
+.d-breadcrumbs {
+	font-size: var(--sl-text-xs);
+	overflow: visible;
+}
+
+/* A long path continues on the next line. */
+.d-breadcrumbs > ul {
+	flex-wrap: wrap;
+	row-gap: 0.25rem;
+	white-space: normal;
+}
+
+.d-breadcrumbs .ui-icon {
+	font-size: 1rem;
+}
+
+/* The arrow between two names is in icons.css. */
+.d-breadcrumbs > ul > li + li::before {
+	width: 0.875rem;
+	height: 0.875rem;
+	margin-inline: 0.5rem;
+	border: 0;
+	background-color: currentColor;
+	opacity: 0.6;
+	rotate: none;
+}
+
+.d-breadcrumbs li > span {
+	cursor: default;
+	text-decoration: none;
+}
+
+.d-breadcrumbs a {
+	color: var(--sl-color-gray-3);
+}
+
+.d-breadcrumbs a:is(:hover, :focus-visible) {
+	color: var(--sl-color-text-accent);
+}
+
+/* Cards, notices and other boxes */
+.d-card-title,
+.d-modal-box h2 {
+	margin: 0;
+	font-size: var(--sl-text-lg);
+}
+
+.d-card-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The whole card opens its link. */
+.d-card-title a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+.d-card-actions {
+	position: relative;
+}
+
+/*
+ * Cards, notices, buttons and fields, also those in Markdown pages: the top left and bottom right corners
+ * are cut off diagonally. The ::after draws the 1px border along the cuts.
+ */
+:where(.d-alert, .d-card, .starlight-aside, .card, .sl-link-card) {
+	--ui-cut-border: var(--sl-color-hairline);
+}
+
+:where(.d-btn) {
+	--ui-cut-border: var(--d-btn-border);
+}
+
+:where(.sl-link-button) {
+	--ui-cut-border: transparent;
+}
+
+:where(.ui-control, .d-toggle, label.d-input) {
+	--ui-cut-border: var(--osirisjson-control-border);
+}
+
+:is(.d-alert, .d-card, .starlight-aside, .card, .sl-link-card, .sl-link-button),
+:is(.ui-control, .d-toggle, label.d-input),
+.d-btn:not(.d-btn-circle, .d-join-item) {
+	--ui-cut: 0.5rem;
+	border: 1px solid var(--ui-cut-border);
+	box-shadow: none;
+	/* Reaches 1px outside the box, so that it never shaves the straight borders. */
+	clip-path: polygon(
+		calc(var(--ui-cut) + 1px) -1px,
+		calc(100% + 1px) -1px,
+		calc(100% + 1px) calc(100% - var(--ui-cut) - 1px),
+		calc(100% - var(--ui-cut) - 1px) calc(100% + 1px),
+		-1px calc(100% + 1px),
+		-1px calc(var(--ui-cut) + 1px)
+	);
+}
+
+:is(.ui-control-check, .d-toggle) {
+	--ui-cut: 0.25rem;
+}
+
+:where(.d-alert, .d-card, .starlight-aside, .card, .sl-link-card, .sl-link-button, .d-btn),
+:where(.ui-control) {
+	position: relative;
+}
+
+/* Two triangles, cut by the shape above. This way the line is 1px wide at every size. */
+:is(.d-alert, .d-card, .starlight-aside, .card, .sl-link-card, .sl-link-button)::after,
+:is(.ui-control, .d-toggle, label.d-input)::after,
+.d-btn:not(.d-btn-circle, .d-join-item, input)::after {
+	--ui-cut-line: calc(var(--ui-cut) + var(--ui-cut-width, 1.414px));
+	content: '';
+	position: absolute;
+	inset: -1px;
+	background-color: var(--ui-cut-border);
+	clip-path: polygon(
+		0 0,
+		var(--ui-cut-line) 0,
+		0 var(--ui-cut-line),
+		0 0,
+		100% 100%,
+		calc(100% - var(--ui-cut-line)) 100%,
+		100% calc(100% - var(--ui-cut-line)),
+		100% 100%
+	);
+	pointer-events: none;
+}
+
+/* The cut would hide an outline around the button, so the focus ring is inside. */
+.sl-link-button:focus-visible,
+.d-btn:not(.d-btn-circle, .d-join-item):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -5px;
+}
+
+:is(.d-card:has(.d-card-title a:is(:hover, :focus-visible)), .sl-link-card:hover) {
+	--ui-cut-border: var(--sl-color-text-accent);
+}
+
+.d-alert {
+	font-size: var(--sl-text-sm);
+}
+
+.d-alert > .ui-icon {
+	color: var(--ui-cut-border);
+}
+
+.ui-alert-title {
+	text-transform: uppercase;
+}
+
+.d-alert-info {
+	--ui-cut-border: var(--osirisjson-aside-note-border);
+	background-color: var(--osirisjson-aside-note-bg);
+	color: var(--sl-color-text);
+}
+
+.d-alert-success {
+	--ui-cut-border: var(--osirisjson-success);
+	background-color: color-mix(in srgb, var(--osirisjson-success) 10%, transparent);
+	color: var(--sl-color-text);
+}
+
+.d-alert-warning {
+	--ui-cut-border: var(--osirisjson-aside-caution-border);
+	background-color: var(--osirisjson-aside-caution-bg);
+	color: var(--sl-color-text);
+}
+
+.d-alert-error {
+	--ui-cut-border: var(--osirisjson-aside-danger-border);
+	background-color: var(--osirisjson-aside-danger-bg);
+	color: var(--sl-color-text);
+}
+
+.d-collapse,
+.ui-table {
+	border: 1px solid var(--osirisjson-table-border);
+}
+
+/* A wide table scrolls inside its own box. */
+.ui-table {
+	width: fit-content;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+/* The same look as tables in Markdown pages. */
+.d-table {
+	background-color: var(--osirisjson-table-bg);
+	font-size: inherit;
+}
+
+.d-table thead {
+	background-color: var(--osirisjson-table-header-bg);
+	color: var(--sl-color-white);
+	font-size: inherit;
+}
+
+.d-table tbody tr:nth-child(2n) {
+	background-color: var(--osirisjson-table-stripe-bg);
+}
+
+.d-table :is(th, td) {
+	padding: 0.5rem 1rem;
+	border-bottom: 1px solid var(--osirisjson-table-border);
+	line-height: var(--sl-line-height);
+	vertical-align: baseline;
+}
+
+.d-table th {
+	font-weight: 600;
+}
+
+.d-table code {
+	padding: 0.125rem 0.375rem;
+	background-color: var(--sl-color-bg-inline-code);
+	font-size: var(--sl-text-code-sm);
+}
+
+.ui-table caption {
+	padding: 0.75rem 1rem;
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-xs);
+	text-align: start;
+}
+
+.d-stat-title,
+.d-stat-desc {
+	color: var(--sl-color-gray-3);
+}
+
+.d-modal-box {
+	border: 1px solid var(--sl-color-hairline);
+}
+
+.d-modal-box > .ui-modal-close {
+	position: absolute;
+	inset-block-start: 0.75rem;
+	inset-inline-end: 0.75rem;
+}

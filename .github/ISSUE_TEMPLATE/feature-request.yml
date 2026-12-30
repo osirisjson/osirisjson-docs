@@ -7,7 +7,7 @@ body:
   - type: dropdown
     id: area
     attributes:
-      label: Which part of the website?
+      label: Which part of the OSIRIS JSON website?
       options:
         - Homepage
         - Navigation or search

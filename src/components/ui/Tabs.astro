@@ -1,0 +1,10 @@
+---
+// Holds <Tab> components. It works without JavaScript.
+interface Props {
+	label: string;
+}
+---
+
+<div class="d-tabs d-tabs-border not-content" role="group" aria-label={Astro.props.label}>
+	<slot />
+</div>

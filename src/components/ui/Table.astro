@@ -1,0 +1,16 @@
+---
+// Put the rows (<thead> and <tbody>) inside. Markdown tables have the same look without this component.
+interface Props {
+	/** Says what the table shows. */
+	caption: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<div class="ui-table not-content" role="region" aria-label={caption} tabindex="0">
+	<table class="d-table">
+		<caption>{caption}</caption>
+		<slot />
+	</table>
+</div>

@@ -2,15 +2,18 @@
 // Shared page for the sections outside src/content/docs/, such as /specification/.
 // Adds the section's own sidebar and keeps unpublished pages out of search.
 import type { MarkdownHeading } from 'astro';
+import type { CollectionEntry } from 'astro:content';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { starlightSidebarFor } from '../config/sidebar';
 
 interface Props {
-	data: { title: string; description: string; status: 'sample' | 'draft' | 'published' };
+	entry: CollectionEntry<'sections' | 'specification'>;
 	headings: MarkdownHeading[];
 }
 
-const { data, headings } = Astro.props;
+const { entry, headings } = Astro.props;
+const { data } = entry;
+Astro.locals.pageBody = entry.body;
 const isPublished = data.status === 'published';
 ---
 
@@ -18,6 +21,8 @@ const isPublished = data.status === 'published';
 	frontmatter={{
 		title: data.title,
 		description: data.description,
+		author: data.author,
+		editUrl: `https://github.com/osirisjson/osirisjson-docs/edit/dev/${entry.filePath}`,
 		pagefind: isPublished,
 		head: isPublished
 			? []

@@ -1,0 +1,51 @@
+/* Icons that Starlight draws with CSS, replaced with the ones from https://lucide.dev.
+   All other icons are replaced in src/config/lucide.ts. */
+#starlight__search .pagefind-ui__form::before {
+	-webkit-mask-image: url('../../node_modules/lucide-static/icons/search.svg');
+	mask-image: url('../../node_modules/lucide-static/icons/search.svg');
+}
+
+#starlight__search .pagefind-ui__search-clear::before {
+	-webkit-mask-image: url('../../node_modules/lucide-static/icons/x.svg');
+	mask-image: url('../../node_modules/lucide-static/icons/x.svg');
+}
+
+#starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title::before {
+	-webkit-mask-image: url('../../node_modules/lucide-static/icons/file-text.svg');
+	mask-image: url('../../node_modules/lucide-static/icons/file-text.svg');
+}
+
+mobile-starlight-toc a[aria-current='true']::after {
+	-webkit-mask-image: url('../../node_modules/lucide-static/icons/check.svg');
+	mask-image: url('../../node_modules/lucide-static/icons/check.svg');
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.sl-markdown-content summary:not(:where(.not-content *))::before {
+	-webkit-mask-image: url('../../node_modules/lucide-static/icons/chevron-right.svg');
+	mask-image: url('../../node_modules/lucide-static/icons/chevron-right.svg');
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.expressive-code .frame .copy > a.report::after {
+	-webkit-mask: url('../../node_modules/lucide-static/icons/bug.svg') center / contain no-repeat;
+	mask: url('../../node_modules/lucide-static/icons/bug.svg') center / contain no-repeat;
+}
+
+/* The selected option in an open list. */
+.d-select option::checkmark {
+	content: '';
+	width: 1rem;
+	height: 1rem;
+	background-color: currentColor;
+	-webkit-mask: url('../../node_modules/lucide-static/icons/check.svg') center / contain no-repeat;
+	mask: url('../../node_modules/lucide-static/icons/check.svg') center / contain no-repeat;
+}
+
+.d-breadcrumbs > ul > li + li::before {
+	-webkit-mask: url('../../node_modules/lucide-static/icons/chevron-right.svg') center / contain
+		no-repeat;
+	mask: url('../../node_modules/lucide-static/icons/chevron-right.svg') center / contain no-repeat;
+}

@@ -1,0 +1,48 @@
+---
+// A link when it has an `href`, otherwise a button.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
+	/** Use one primary button for the main action of a page. */
+	variant?: 'primary' | 'secondary' | 'ghost';
+	size?: 'sm' | 'md' | 'lg';
+	/** A square button with only an icon. It needs an `aria-label`. */
+	square?: boolean;
+	type?: 'button' | 'submit' | 'reset';
+	disabled?: boolean;
+}
+
+const variants = { primary: 'd-btn-primary', secondary: 'd-btn-outline', ghost: 'd-btn-ghost' };
+const sizes = { sm: 'd-btn-sm', md: 'd-btn-md', lg: 'd-btn-lg' };
+
+const {
+	variant = 'primary',
+	size = 'md',
+	square = false,
+	type = 'button',
+	disabled,
+	href,
+	class: className,
+	...rest
+} = Astro.props;
+const classes = [
+	'd-btn not-content',
+	variants[variant],
+	sizes[size],
+	square && 'd-btn-square',
+	className,
+];
+const buttonProps = rest as HTMLAttributes<'button'>;
+---
+
+{
+	href ? (
+		<a href={href} class:list={classes} {...rest}>
+			<slot />
+		</a>
+	) : (
+		<button type={type} disabled={disabled} class:list={classes} {...buttonProps}>
+			<slot />
+		</button>
+	)
+}

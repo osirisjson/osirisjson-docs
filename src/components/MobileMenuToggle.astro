@@ -1,10 +1,11 @@
 ---
 // Same markup/behavior as @astrojs/starlight/components/MobileMenuToggle.astro,
-// just swapping the bars/close <Icon> SVGs as OSIRIS JSON use Material Symbols Outlined.
+// just swapping the bars/close <Icon> SVGs as OSIRIS JSON uses the shared Lucide icons.
+import Icon from './ui/Icon.astro';
 ---
 
 <button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden">
-	<span class="material-symbols-outlined open-menu" aria-hidden="true">menu</span>
-	<span class="material-symbols-outlined close-menu" aria-hidden="true">close</span>
+	<Icon name="menu" class="open-menu" />
+	<Icon name="x" class="close-menu" />
 	<span class="sr-only">{Astro.locals.t('menuButton.accessibleLabel')}</span>
 </button>

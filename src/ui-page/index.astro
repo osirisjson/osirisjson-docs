@@ -1,0 +1,230 @@
+---
+// Every component of the OSIRIS JSON website on one page, to review the design and to copy from.
+// It opens at /ui/ while you run `npm run dev` and is never published (see astro.config.mjs).
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import {
+	Alert,
+	Badge,
+	Breadcrumbs,
+	Button,
+	Card,
+	Choice,
+	Collapse,
+	Field,
+	Icon,
+	Modal,
+	Select,
+	Stat,
+	Steps,
+	Tab,
+	Table,
+	Tabs,
+} from '../components/ui';
+import { readPalette } from '../config/palette';
+import Daisy from './daisyui.astro';
+import * as markdown from './markdown.mdx';
+import '../styles/ui-page.css';
+
+const sections = [
+	['colors', 'Colors'],
+	['type', 'Fonts and headings'],
+	['package', 'Shared components'],
+	['markdown', 'Markdown pages'],
+	['daisyui', 'Other daisyUI components'],
+];
+const headings = sections.map(([slug, text]) => ({ depth: 2, slug: slug!, text: text! }));
+const sizes = ['sm', 'md', 'lg'] as const;
+const icons = ['network', 'server', 'cloud', 'database', 'shield-check', 'file-braces', 'search'];
+const states = ['info', 'success', 'warning', 'error'] as const;
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Components',
+		description: 'Every component of the OSIRIS JSON website on one page.',
+		pagefind: false,
+		head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }],
+	}}
+	headings={headings}
+>
+	<h2 id="colors">Colors</h2>
+	<ul class="ui-swatches not-content">
+		{
+			Object.entries(readPalette()).map(([name, code]) => (
+				<li>
+					<span class="ui-swatch" data-color={name} />
+					<strong>{name}</strong>
+					<code>{code}</code>
+				</li>
+			))
+		}
+	</ul>
+
+	<h2 id="type">Fonts and headings</h2>
+	<div class="ui-type not-content">
+		<h1>Heading 1</h1>
+		<h2>Heading 2</h2>
+		<h3>Heading 3</h3>
+		<h4>Heading 4</h4>
+		<h5>Heading 5</h5>
+		<h6>Heading 6</h6>
+		<p>
+			Body text. OSIRIS JSON describes infrastructure resources and how they connect.
+			0123456789
+		</p>
+		<p><strong>Bold text.</strong> <em>Italic text.</em> <small>Small text.</small></p>
+		<p><code>Code: 0O 1lI {'{ "type": "network.switch" }'}</code></p>
+	</div>
+
+	<h2 id="package">Shared components</h2>
+	<p>Import these from <code>src/components/ui</code>.</p>
+	<div class="ui-demos not-content">
+		<section>
+			<h3>Button</h3>
+			{
+				sizes.map((size) => (
+					<div class="ui-row">
+						<Button size={size}>Primary</Button>
+						<Button size={size} variant="secondary">
+							Secondary
+						</Button>
+						<Button size={size} variant="ghost">
+							Ghost
+						</Button>
+						<Button size={size} href="/docs/" variant="secondary">
+							Link
+						</Button>
+						<Button size={size} disabled>
+							Disabled
+						</Button>
+					</div>
+				))
+			}
+		</section>
+		<section>
+			<h3>Icon</h3>
+			<p>
+				Any name from <a href="https://lucide.dev/icons/" class="d-link">lucide.dev/icons</a
+				>.
+			</p>
+			<div class="ui-row">
+				{icons.map((name) => <Icon name={name} label={name} />)}
+				<Button variant="secondary"><Icon name="download" /> With an icon</Button>
+			</div>
+		</section>
+		<section>
+			<h3>Badge</h3>
+			<div class="ui-row">
+				<Badge>neutral</Badge>
+				{states.map((state) => <Badge variant={state}>{state}</Badge>)}
+				<Badge size="sm" variant="warning">small</Badge>
+			</div>
+		</section>
+		<section>
+			<h3>Alert</h3>
+			{
+				states.map((state) => (
+					<Alert variant={state} title={`Title, ${state}`}>
+						The message.
+					</Alert>
+				))
+			}
+		</section>
+		<section>
+			<h3>Card</h3>
+			<div class="ui-grid">
+				<Card title="Card with an action" level={4}>
+					<p>Text inside the card.</p>
+					<Button slot="actions" size="sm" href="/docs/">Read more</Button>
+				</Card>
+				<Card title="Card as a link" level={4} href="/docs/"
+					><p>The whole card is a link.</p></Card
+				>
+			</div>
+		</section>
+		<section>
+			<h3>Field, Select and Choice</h3>
+			<div class="ui-grid">
+				<Field
+					label="Name"
+					name="name"
+					placeholder="Your name"
+					hint="As it should appear."
+				/>
+				<Field
+					label="Email"
+					name="email"
+					type="email"
+					value="user@"
+					error="Enter a full address."
+				/>
+				<Field label="Message" name="message" multiline />
+				<Select
+					label="Version"
+					name="version"
+					value="1.0"
+					options={[
+						{ value: '1.0', label: 'Version 1.0' },
+						{ value: '1.1', label: 'Version 1.1' },
+					]}
+				/>
+			</div>
+			<div class="ui-row">
+				<Choice name="check" label="Checkbox" checked />
+				<Choice name="check-off" label="Checkbox" />
+				<Choice name="radio" kind="radio" value="a" label="Radio" checked />
+				<Choice name="radio" kind="radio" value="b" label="Radio" />
+				<Choice name="switch" kind="switch" label="Switch" checked />
+				<Choice name="switch-off" kind="switch" label="Switch" />
+			</div>
+		</section>
+		<section>
+			<h3>Tabs</h3>
+			<Tabs label="Example tabs">
+				<Tab group="ui-tabs" label="First" selected>Content of the first tab.</Tab>
+				<Tab group="ui-tabs" label="Second">Content of the second tab.</Tab>
+			</Tabs>
+		</section>
+		<section>
+			<h3>Collapse</h3>
+			<Collapse title="Open at first" name="ui-collapse" open>The text.</Collapse>
+			<Collapse title="Closed at first" name="ui-collapse">The text.</Collapse>
+		</section>
+		<section>
+			<h3>Table</h3>
+			<Table caption="Example resources">
+				<thead><tr><th>Type</th><th>Provider</th><th>Status</th></tr></thead>
+				<tbody>
+					<tr><td><code>network.switch</code></td><td>Cisco</td><td>active</td></tr>
+					<tr><td><code>compute.vm</code></td><td>Microsoft Azure</td><td>active</td></tr>
+				</tbody>
+			</Table>
+		</section>
+		<section>
+			<h3>Breadcrumbs, Steps and Stat</h3>
+			<Breadcrumbs
+				items={[
+					{ label: 'Documentation', href: '/docs/' },
+					{ label: 'Introduction' },
+					{ label: 'Page' },
+				]}
+			/>
+			<Steps steps={['Collect', 'Validate', 'Use']} current={2} />
+			<Stat title="Resource types" value={48} description="Example number" />
+		</section>
+		<section>
+			<h3>Modal</h3>
+			<Button variant="secondary" data-open-modal-id="ui-modal">Open the window</Button>
+			<Modal id="ui-modal" title="Window title"><p>Press Escape to close.</p></Modal>
+		</section>
+	</div>
+
+	<h2 id="markdown">Markdown pages</h2>
+	<markdown.Content />
+
+	<h2 id="daisyui">Other daisyUI components</h2>
+	<p>
+		These are not in <code>src/components/ui</code> yet. Add a component there before you use one.
+	</p>
+	<Daisy />
+</StarlightPage>

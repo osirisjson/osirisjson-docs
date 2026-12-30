@@ -1,0 +1,14 @@
+---
+interface Props {
+	label: string;
+	/** The same for every tab in one <Tabs>, and different from other groups on the page. */
+	group: string;
+	/** Set this on one tab, the one to show first. */
+	selected?: boolean;
+}
+
+const { label, group, selected = false } = Astro.props;
+---
+
+<input type="radio" name={group} class="d-tab" aria-label={label} checked={selected} />
+<div class="d-tab-content"><slot /></div>

@@ -1,7 +1,7 @@
 {
 	"name": "osirisjson-docs",
 	"type": "module",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"scripts": {
 		"dev": "astro dev",
 		"start": "astro dev",
@@ -11,9 +11,10 @@
 		"check": "astro check",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
+		"check:styles": "node scripts/check-styles.mjs",
 		"check:links": "node scripts/check-links.mjs",
 		"check:addresses": "node scripts/check-addresses.mjs",
-		"verify": "npm run format:check && npm run check && npm run build && npm run check:links && npm run check:addresses && npm run check:schema",
+		"verify": "npm run format:check && npm run check:styles && npm run check && npm run build && npm run check:links && npm run check:addresses && npm run check:schema",
 		"check:schema": "node scripts/check-schema.mjs"
 	},
 	"dependencies": {
@@ -26,9 +27,14 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
+		"@fontsource-variable/jetbrains-mono": "^6.0.1",
+		"@tailwindcss/vite": "^4.3.5",
+		"daisyui": "^5.8.3",
 		"esbuild": "^0.28.2",
+		"lucide-static": "^1.96.0",
 		"prettier": "^3.9.4",
 		"prettier-plugin-astro": "^0.14.1",
+		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3"
 	},
 	"engines": {

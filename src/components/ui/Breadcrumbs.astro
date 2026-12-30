@@ -1,0 +1,30 @@
+---
+import type { Crumb } from '../../config/breadcrumbs';
+import Icon from './Icon.astro';
+
+interface Props {
+	/** From the section to the current page. The homepage is added before them. */
+	items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="d-breadcrumbs not-content" aria-label="Breadcrumbs">
+	<ul>
+		<li>
+			<a href="/" aria-label="Home" title="Home"><Icon name="house" /></a>
+		</li>
+		{
+			items.map(({ label, href }, i) => (
+				<li>
+					{href ? (
+						<a href={href}>{label}</a>
+					) : (
+						<span aria-current={i === items.length - 1 ? 'page' : undefined}>{label}</span>
+					)}
+				</li>
+			))
+		}
+	</ul>
+</nav>

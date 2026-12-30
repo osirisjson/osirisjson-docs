@@ -22,11 +22,18 @@ and agents. This file adds what an agent needs to know.
   page.
 - Every section has an `index.mdx` and its own rules in
   `src/content.config.ts`.
-- All sidebars are in `src/config/sidebar.ts`, and the header links are
-  in `src/config/nav.ts`.
-- Colors come from the variables in `src/styles/osirisjson-theme.css`.
-  Do not write color codes in components.
-- Use Starlight's components and styles before you add your own.
+- All sidebars are in `src/config/sidebar.ts`, and the header and
+  footer links are in `src/config/nav.ts`.
+- Colors and fonts are in `src/styles/tokens.css`. Do not write color
+  codes anywhere else.
+- All styles are in `src/styles/`. Do not use `<style>` or `style=` in
+  components or pages.
+- Icons come from [Lucide](https://lucide.dev/icons/), and the font is
+  JetBrains Mono, with capital letters for headings. Do not load fonts
+  or icons from another website.
+- Use the shared components in `src/components/ui/`. They are built with
+  daisyUI, and its class names start with `d-`. Run `npm run dev` and open
+  `/ui/` to see them all. That page is never published.
 
 ## Naming convention
 
@@ -51,6 +58,6 @@ and agents. This file adds what an agent needs to know.
 
 ## Check your work
 
-Run `npm run verify`. It checks formatting, types, the build, internal
-links and the Core Schema. Look at changed pages at desktop and mobile
+Run `npm run verify`. It checks formatting, styles, color contrast, types,
+the build, internal links and the Core Schema. Look at changed pages at desktop and mobile
 widths. Report which checks you ran and any that failed.

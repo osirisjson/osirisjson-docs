@@ -2,15 +2,15 @@
 // Mobile counterpart to Header.astro's right-hand nav - rendered inside
 // Starlight's stock mobile sidebar drawer (opened via MobileMenuToggle,
 // untouched). Dropdown groups are flattened into stacked, sub-labeled
-// links since there's no room for hover panels here. No ThemeSelect (site
-// is light-only) and no LanguageSelect (no locales configured).
-import { navEntries } from '../config/nav';
-import githubIconRaw from '../assets/icons/brand/github.svg?raw';
+// links since there's no room for hover panels here. No LanguageSelect
+// (no locales configured).
+import ThemeToggle from './ThemeToggle.astro';
+import { navEntries, topLinks } from '../config/nav';
 ---
 
 <div class="mobile-nav">
 	{
-		navEntries.map((entry) =>
+		[...navEntries, ...topLinks].map((entry) =>
 			entry.type === 'dropdown' ? (
 				<div class="mobile-nav-group">
 					<p class="mobile-nav-label">{entry.label}</p>
@@ -21,7 +21,11 @@ import githubIconRaw from '../assets/icons/brand/github.svg?raw';
 									<a
 										href={item.href}
 										target={item.target}
-										rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
+										rel={
+											item.target === '_blank'
+												? 'noopener noreferrer'
+												: undefined
+										}
 									>
 										{item.label}
 									</a>
@@ -31,19 +35,16 @@ import githubIconRaw from '../assets/icons/brand/github.svg?raw';
 					))}
 				</div>
 			) : (
-				<a class="mobile-nav-link" href={entry.href}>
+				<a
+					class="mobile-nav-link"
+					href={entry.href}
+					target={entry.target}
+					rel={entry.target === '_blank' ? 'noopener noreferrer' : undefined}
+				>
 					{entry.label}
 				</a>
 			),
 		)
 	}
-	<a
-		class="mobile-nav-link github-link"
-		href="https://github.com/osirisjson"
-		target="_blank"
-		rel="noreferrer"
-		aria-label="GitHub"
-		set:html={githubIconRaw}
-	/>
-	<a class="try-osirisjson-link" href="/download/">Install OSIRIS JSON</a>
+	<ThemeToggle />
 </div>

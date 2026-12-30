@@ -1,0 +1,15 @@
+---
+// Text that opens and closes. Give several the same `name` to keep only one open.
+interface Props {
+	title: string;
+	name?: string;
+	open?: boolean;
+}
+
+const { title, name, open = false } = Astro.props;
+---
+
+<details class="d-collapse d-collapse-arrow not-content" name={name} open={open}>
+	<summary class="d-collapse-title">{title}</summary>
+	<div class="d-collapse-content"><slot /></div>
+</details>

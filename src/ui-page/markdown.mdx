@@ -1,0 +1,81 @@
+import { Aside, Badge, Card, CardGrid, FileTree, LinkButton, LinkCard, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+A paragraph with a [link](/docs/), **bold text**, *italic text* and `inline code`.
+
+- First item
+- Second item
+  - Nested item
+
+1. First step
+2. Second step
+
+> A quotation.
+
+<Aside>A note for the reader.</Aside>
+<Aside type="tip">A tip for the reader.</Aside>
+<Aside type="caution">Something to be careful with.</Aside>
+<Aside type="danger">Something that can cause damage.</Aside>
+
+| Resource type | Provider | Status |
+| --- | --- | --- |
+| `network.switch` | Cisco | active |
+| `compute.vm` | Microsoft Azure | active |
+| `storage.volume` | Amazon AWS | inactive |
+
+```json title="example.json"
+{
+  "version": "1.0.0",
+  "topology": { "resources": [], "connections": [] }
+}
+```
+
+```sh
+osirisjson validate example.json
+```
+
+```mermaid
+flowchart LR
+  A[Producer] --> B[OSIRIS JSON document] --> C[Consumer]
+  subgraph Tools
+    B --> D[Validator]
+  end
+```
+
+```mermaid
+flowchart LR
+  A@{ icon: "lucide:server", form: "square", label: "Server", pos: "b" }
+  B@{ icon: "lucide:file-braces", form: "square", label: "Document", pos: "b" }
+  C@{ icon: "lucide:network", form: "square", label: "Network", pos: "b" }
+  A -->|exports| B <--> C
+  C --o D[Circle]
+  C --x E[Cross]
+```
+
+<Tabs>
+  <TabItem label="Linux">Linux instructions.</TabItem>
+  <TabItem label="Windows">Windows instructions.</TabItem>
+</Tabs>
+
+<Steps>
+1. Install the tool.
+2. Run it.
+</Steps>
+
+<FileTree>
+- public/
+  - examples/
+- src/
+  - styles/
+    - **tokens.css**
+</FileTree>
+
+<CardGrid>
+  <Card title="Card" icon="file-text">Text with a [link](/docs/).</Card>
+  <LinkCard title="Link card" description="The whole card is a link." href="/docs/" />
+</CardGrid>
+
+<LinkButton href="/docs/">Primary</LinkButton>
+<LinkButton href="/docs/" variant="secondary">Secondary</LinkButton>
+<LinkButton href="/docs/" variant="minimal">Minimal</LinkButton>
+
+<Badge text="Default" /> <Badge text="Note" variant="note" /> <Badge text="Success" variant="success" /> <Badge text="Tip" variant="tip" /> <Badge text="Caution" variant="caution" /> <Badge text="Danger" variant="danger" />

@@ -1,4 +1,4 @@
-// The one place to edit the sidebars. Each section of the website can have its
+// The one place to edit the sidebars. Each section of the OSIRIS JSON website can have its
 // own sidebar. They drive both the menu that visitors see
 // (src/components/ui/sidebar/Sidebar.astro) and Starlight's own sidebar, which
 // provides the previous and next page links.

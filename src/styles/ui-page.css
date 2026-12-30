@@ -1,0 +1,299 @@
+/* Styles only for the component page at /ui/. They are not part of the published website.
+   This file also adds the daisyUI classes that the website does not use yet. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source '../ui-page';
+
+@plugin 'daisyui' {
+	prefix: 'd-';
+	themes: false;
+	logs: false;
+	exclude:
+		reset, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, otp, swap, themecontroller, aura,
+		carousel, chat, countdown, diff, dock, hover3d, rating, stack, textrotate;
+}
+
+.ui-swatches {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+	gap: 1rem;
+	padding: 0;
+	list-style: none;
+}
+
+.ui-swatches li {
+	display: grid;
+	gap: 0.25rem;
+	font-size: var(--sl-text-xs);
+}
+
+.ui-swatch {
+	height: 4rem;
+	background-color: var(--ui-swatch);
+}
+
+[data-color='baritone-blue'] {
+	--ui-swatch: var(--osirisjson-baritone-blue);
+}
+
+[data-color='navy'] {
+	--ui-swatch: var(--osirisjson-navy);
+}
+
+[data-color='indigo'] {
+	--ui-swatch: var(--osirisjson-indigo);
+}
+
+[data-color='parchment'] {
+	--ui-swatch: var(--osirisjson-parchment);
+}
+
+[data-color='alabaster'] {
+	--ui-swatch: var(--osirisjson-alabaster);
+}
+
+[data-color='ivory'] {
+	--ui-swatch: var(--osirisjson-ivory);
+}
+
+[data-color='linen'] {
+	--ui-swatch: var(--osirisjson-linen);
+}
+
+[data-color='green'] {
+	--ui-swatch: var(--osirisjson-green);
+}
+
+[data-color='yellow'] {
+	--ui-swatch: var(--osirisjson-yellow);
+}
+
+[data-color='red'] {
+	--ui-swatch: var(--osirisjson-red);
+}
+
+[data-color='midnight'] {
+	--ui-swatch: var(--osirisjson-midnight);
+}
+
+[data-color='slate'] {
+	--ui-swatch: var(--osirisjson-slate);
+}
+
+[data-color='steel'] {
+	--ui-swatch: var(--osirisjson-steel);
+}
+
+[data-color='mist'] {
+	--ui-swatch: var(--osirisjson-mist);
+}
+
+[data-color='fog'] {
+	--ui-swatch: var(--osirisjson-fog);
+}
+
+[data-color='sky'] {
+	--ui-swatch: var(--osirisjson-sky);
+}
+
+[data-color='violet'] {
+	--ui-swatch: var(--osirisjson-violet);
+}
+
+[data-color='coral'] {
+	--ui-swatch: var(--osirisjson-coral);
+}
+
+[data-color='sand'] {
+	--ui-swatch: var(--osirisjson-sand);
+}
+
+[data-color='pewter'] {
+	--ui-swatch: var(--osirisjson-pewter);
+}
+
+[data-color='ocean'] {
+	--ui-swatch: var(--osirisjson-ocean);
+}
+
+[data-color='moss'] {
+	--ui-swatch: var(--osirisjson-moss);
+}
+
+[data-color='plum'] {
+	--ui-swatch: var(--osirisjson-plum);
+}
+
+[data-color='ochre'] {
+	--ui-swatch: var(--osirisjson-ochre);
+}
+
+[data-color='crimson'] {
+	--ui-swatch: var(--osirisjson-crimson);
+}
+
+.ui-type,
+.ui-demos,
+.ui-demos section {
+	display: grid;
+	gap: 1rem;
+	min-width: 0;
+}
+
+.ui-demos {
+	gap: 2.5rem;
+}
+
+.ui-demos section {
+	justify-items: start;
+}
+
+.ui-demos section > :is(.d-alert, .d-collapse, .d-divider, .d-join-vertical),
+.ui-demos section > :is(.d-navbar, .d-footer, .d-mockup-code, .ui-grid) {
+	width: 100%;
+}
+
+.ui-demos h3 {
+	margin: 0;
+	font-size: var(--sl-text-lg);
+}
+
+.ui-type h1 {
+	font-size: var(--sl-text-h1);
+}
+
+.ui-type h2 {
+	font-size: var(--sl-text-h2);
+}
+
+.ui-type h3 {
+	font-size: var(--sl-text-h3);
+}
+
+.ui-type h4 {
+	font-size: var(--sl-text-h4);
+}
+
+.ui-type h5 {
+	font-size: var(--sl-text-h5);
+}
+
+.ui-type h6 {
+	font-size: var(--sl-text-h6);
+}
+
+.ui-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.ui-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	gap: 1rem;
+}
+
+.ui-panel {
+	border: 1px solid var(--sl-color-hairline);
+	background-color: var(--osirisjson-surface);
+	min-width: 12rem;
+}
+
+/* Grouped buttons have the same border as a list. */
+.d-join > .d-btn {
+	border: 1px solid var(--sl-color-hairline);
+}
+
+/* The selected button. */
+.d-join > .d-btn:is(.d-btn-active, [aria-current='page'], [aria-pressed='true']) {
+	background-color: var(--osirisjson-baritone-blue);
+	color: var(--osirisjson-parchment);
+}
+
+/* Accordion: Lucide's plus and minus. */
+.d-collapse-plus > .d-collapse-title::after {
+	content: '';
+	inset-block: 0;
+	inset-inline-end: 1rem;
+	width: 1.5rem;
+	height: 1.5rem;
+	margin-block: auto;
+	background-color: currentColor;
+	-webkit-mask: url('../../node_modules/lucide-static/icons/plus.svg') center / contain no-repeat;
+	mask: url('../../node_modules/lucide-static/icons/plus.svg') center / contain no-repeat;
+}
+
+.d-collapse-plus > :checked ~ .d-collapse-title::after {
+	content: '';
+	-webkit-mask-image: url('../../node_modules/lucide-static/icons/minus.svg');
+	mask-image: url('../../node_modules/lucide-static/icons/minus.svg');
+}
+
+/* Mockups without the three dots. */
+:is(.d-mockup-code, .d-mockup-window, .d-mockup-browser-toolbar)::before {
+	display: none;
+}
+
+.d-mockup-code {
+	color: var(--color-base-content);
+}
+
+.ui-code-label {
+	padding: 0 1rem 0.75rem;
+}
+
+.d-mockup-window {
+	padding-top: 0;
+}
+
+.d-mockup-browser .d-mockup-browser-toolbar {
+	padding-inline: 1rem;
+}
+
+.ui-pad {
+	padding: 1rem;
+}
+
+.ui-box {
+	display: grid;
+	place-items: center;
+	width: 4rem;
+	height: 4rem;
+	background-color: var(--osirisjson-indigo);
+}
+
+.ui-box-large {
+	width: 9rem;
+	height: 6rem;
+}
+
+.ui-value {
+	--d-value: 70;
+}
+
+/* These normally stay at the edge of the window. */
+.ui-in-page {
+	position: relative;
+	inset: auto;
+	z-index: 0;
+}
+
+.ui-drawer .d-drawer-side {
+	z-index: 20;
+}
+
+/* Text that stays readable in both themes. */
+.ui-box,
+.d-avatar-placeholder {
+	color: var(--osirisjson-parchment);
+}
+
+.d-link-accent {
+	color: var(--sl-color-text-accent);
+}
+
+.d-menu-title {
+	color: var(--sl-color-gray-3);
+}

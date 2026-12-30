@@ -1,0 +1,81 @@
+---
+// The website footer: logo and link columns, then a row with the licenses and legal links.
+// All links except the licenses come from src/config/nav.ts.
+import { footerColumns, footerLegalLinks } from '../config/nav';
+import logo from '../assets/logo/osirisjson-logo-color-negative.svg';
+
+const startYear = 2025;
+const currentYear = new Date().getFullYear();
+const copyrightYears = currentYear > startYear ? `${startYear}-${currentYear}` : `${startYear}`;
+---
+
+{/* Starlight blocks the keyboard outside the open mobile menu for elements with "main-frame". */}
+<footer class="site-footer main-frame">
+	<div class="site-footer-inner">
+		<a href="/" class="site-footer-logo">
+			<img src={logo.src} width={logo.width} height={logo.height} alt="OSIRIS JSON home" />
+		</a>
+		<nav class="site-footer-columns" aria-label="Footer">
+			{
+				footerColumns.map(({ title, items }) => (
+					<div>
+						<h2>{title}</h2>
+						<ul>
+							{items.map((item) => (
+								<li>
+									<a
+										href={item.href}
+										target={item.target}
+										rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
+									>
+										{item.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</nav>
+	</div>
+	<div class="site-footer-bottom">
+		<div class="site-footer-text">
+			<p>
+				Content licensed under <a
+					href="https://creativecommons.org/licenses/by/4.0/"
+					target="_blank"
+					rel="noopener noreferrer">CC BY 4.0</a
+				>, code under <a
+					href="https://www.apache.org/licenses/LICENSE-2.0"
+					target="_blank"
+					rel="noopener noreferrer">Apache 2.0</a
+				>. <a
+					href="https://github.com/osirisjson/osirisjson-docs#license-and-legal-notices"
+					target="_blank"
+					rel="noopener noreferrer">License information</a
+				>
+			</p>
+			<p>
+				&copy; {copyrightYears} OSIRIS JSON Open Specification for Infrastructure Resource Interchange
+				Schema
+			</p>
+		</div>
+		<nav aria-label="Legal and contact">
+			<ul>
+				{
+					footerLegalLinks.map((item) => (
+						<li>
+							<a
+								href={item.href}
+								target={item.target}
+								rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
+							>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</footer>

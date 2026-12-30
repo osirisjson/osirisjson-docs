@@ -1,0 +1,35 @@
+---
+// A window above the page. Open it with a button that has `data-open-modal-id={id}`.
+import Icon from './Icon.astro';
+
+interface Props {
+	id: string;
+	title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<dialog id={id} class="d-modal not-content" aria-labelledby={`${id}-title`}>
+	<div class="d-modal-box">
+		<h2 id={`${id}-title`}>{title}</h2>
+		<slot />
+		<form method="dialog" class="ui-modal-close">
+			<button class="d-btn d-btn-ghost d-btn-sm d-btn-square" aria-label="Close">
+				<Icon name="x" />
+			</button>
+		</form>
+	</div>
+	<form method="dialog" class="d-modal-backdrop">
+		<button tabindex="-1" aria-hidden="true">Close</button>
+	</form>
+</dialog>
+
+<script>
+	document.addEventListener('click', (event) => {
+		const button = (event.target as Element).closest<HTMLElement>('[data-open-modal-id]');
+		if (!button) return;
+		const dialog = document.getElementById(button.dataset.openModalId!);
+		if (dialog instanceof HTMLDialogElement) dialog.showModal();
+	});
+</script>

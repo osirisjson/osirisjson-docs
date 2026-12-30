@@ -7,7 +7,7 @@
    viewBox="0 0 38.364581 9.2604207"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4.3 (1:1.4.3+202512261034+0d15f75042)"
+   inkscape:version="1.4.4 (1:1.4.4+202605061435+dcaf3e7d9e)"
    sodipodi:docname="osirisjson-logo-color-positive.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -29,12 +29,12 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      inkscape:zoom="5.6568543"
-     inkscape:cx="79.461124"
+     inkscape:cx="79.549512"
      inkscape:cy="35.532115"
-     inkscape:window-width="1762"
-     inkscape:window-height="1078"
-     inkscape:window-x="2977"
-     inkscape:window-y="146"
+     inkscape:window-width="1337"
+     inkscape:window-height="1216"
+     inkscape:window-x="26"
+     inkscape:window-y="23"
      inkscape:window-maximized="0"
      inkscape:current-layer="layer1"
      showgrid="true">
@@ -148,6 +148,7 @@
         </dc:subject>
         <dc:description>OSIRIS JSON Logo in positive BW version</dc:description>
         <dc:date>12-12-2025</dc:date>
+        <dc:source>osirisjson.org</dc:source>
       </cc:Work>
     </rdf:RDF>
   </metadata>

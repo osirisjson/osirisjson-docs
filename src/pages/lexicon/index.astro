@@ -8,6 +8,6 @@ if (!entry) throw new Error('Missing src/content/lexicon/index.mdx');
 const { Content, headings } = await render(entry);
 ---
 
-<SectionPage data={entry.data} headings={headings}>
+<SectionPage entry={entry} headings={headings}>
 	<Content />
 </SectionPage>

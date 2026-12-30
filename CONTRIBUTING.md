@@ -78,12 +78,14 @@ which are Markdown files that can also use components.
 | --------------------------------- | --------------------------------------------------------------- |
 | `src/content/docs/`               | OSIRIS JSON Documentation                                       |
 | `src/content/home/`               | The OSIRIS JSON homepage and the 404 page                       |
-| `src/content/` (other folders)    | The other sections of the website, one folder each              |
+| `src/content/` (other folders)    | The other sections of the OSIRIS JSON website, one folder each              |
 | `src/assets/`                     | Images used in pages                                            |
 | `src/components/`                 | Header, footer, sidebar and other interface parts               |
 | `src/config/sidebar.ts`           | The sidebar menu, and the order of previous and next page links |
-| `src/config/nav.ts`               | Links in the header menu                                        |
-| `src/styles/osirisjson-theme.css` | Colors, fonts and layout                                        |
+| `src/config/nav.ts`               | Links in the header menu and the footer                         |
+| `src/styles/tokens.css`           | Colors and fonts                                                |
+| `src/styles/osirisjson-theme.css` | Layout and the look of each page                                |
+| `src/components/ui/`              | Shared components. See them at `/ui/` during `npm run dev`      |
 | `public/`                         | Files published unchanged, such as icons and JSON examples      |
 | `astro.config.mjs`                | Site settings                                                   |
 

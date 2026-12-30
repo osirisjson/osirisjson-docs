@@ -7,7 +7,7 @@
    viewBox="0 0 38.364581 9.2604207"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4.3 (1:1.4.3+202512261034+0d15f75042)"
+   inkscape:version="1.4.4 (1:1.4.4+202605061435+dcaf3e7d9e)"
    sodipodi:docname="osirisjson-logo-color-negative.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -29,14 +29,14 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      inkscape:zoom="5.6568543"
-     inkscape:cx="79.284347"
+     inkscape:cx="79.195959"
      inkscape:cy="35.532115"
-     inkscape:window-width="1762"
-     inkscape:window-height="1078"
-     inkscape:window-x="3001"
-     inkscape:window-y="137"
+     inkscape:window-width="2384"
+     inkscape:window-height="1554"
+     inkscape:window-x="26"
+     inkscape:window-y="23"
      inkscape:window-maximized="0"
-     inkscape:current-layer="layer1"
+     inkscape:current-layer="g1"
      showgrid="true">
     <inkscape:grid
        id="grid1"
@@ -71,42 +71,42 @@
          sodipodi:nodetypes="ccsscssccssccssc"
          inkscape:label="left-curly-bracket" />
       <path
-         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.248591;fill:#f0fdfa;fill-opacity:1"
+         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.248591;fill:#ffffff;fill-opacity:1"
          d="m 3.9687501,5.2916647 c 0,1.8520826 0.7937501,2.6458323 2.6458334,2.6458323 1.8520834,0 2.6458335,-0.7937497 2.6458335,-2.6458323 V 3.9687485 c 0,-1.8520826 -0.7937501,-2.6458323 -2.6458335,-2.6458323 -1.8520833,0 -2.6458334,0.7937497 -2.6458334,2.6458323 z m 2.6458334,1.5874994 c -1.0583333,0 -1.3229167,-0.7937497 -1.3229167,-1.5874994 V 3.9687485 c 0,-0.7937497 0.2645834,-1.5874994 1.3229167,-1.5874994 1.0583334,0 1.3229168,0.7937497 1.3229168,1.5874994 v 1.3229162 c 0,0.8027993 -0.2645834,1.5874994 -1.3229168,1.5874994 z"
          id="text1-2"
          aria-label="O"
          sodipodi:nodetypes="ssssssssssssss"
          inkscape:label="o-letter" />
       <path
-         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.251969;fill:#f0fdfa;fill-opacity:1"
+         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.251969;fill:#ffffff;fill-opacity:1"
          d="m 13.229167,7.937497 c 1.5875,0 2.645834,-0.6359719 2.645834,-2.004731 0,-1.9640175 -2.203434,-1.6580473 -3.502477,-2.2201928 -0.173498,-0.1311504 -0.20169,-0.2729912 -0.20169,-0.5375744 0,-0.5291665 0.504841,-0.7811315 1.058333,-0.7937497 0.529167,0 1.058333,0.2645832 1.322917,0.7937497 h 1.322917 c -0.0684,-0.6401893 -0.736727,-1.8520826 -2.645834,-1.8520826 -1.477938,0 -2.38125,0.7937497 -2.38125,1.8520826 0,2.741817 3.704167,1.3229162 3.704167,2.9104156 0,0.5291664 -0.529167,0.7937497 -1.322917,0.7937497 -0.529167,0 -1.322917,0 -1.322917,-1.058333 h -1.322916 c 0,1.5874995 1.322916,2.1166659 2.645833,2.1166659 z"
          id="text1-0"
          aria-label="S"
          sodipodi:nodetypes="sscssccssssccs"
          inkscape:label="s-letter" />
       <path
-         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.245979;fill:#f0fdfa;fill-opacity:1"
+         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.245979;fill:#ffffff;fill-opacity:1"
          d="M 17.197917,1.3229162 V 7.937497 h 1.322917 V 1.3229162 Z"
          id="text1-75"
          aria-label="I"
          sodipodi:nodetypes="ccccc"
          inkscape:label="i-letter" />
       <path
-         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.249088;fill:#f0fdfa;fill-opacity:1"
+         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.249088;fill:#ffffff;fill-opacity:1"
          d="m 22.225001,5.2916647 1.346734,2.6458323 h 1.563682 l -1.5875,-2.9104156 C 24.607479,4.7725826 24.910492,4.2329131 24.880542,3.2743181 24.836473,1.8638154 23.812501,1.3229162 22.489584,1.3229162 H 19.843751 V 7.937497 h 1.322916 V 5.2916647 Z M 21.166667,4.2333317 V 2.3812491 h 1.322917 c 0.79375,0 1.029482,0.304372 1.022693,0.9047621 -0.0077,0.6836232 -0.228943,0.9473205 -1.022693,0.9473205 z"
          id="text1-7"
          aria-label="R"
          sodipodi:nodetypes="ccccsscccccccsssc"
          inkscape:label="r-letter" />
       <path
-         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.245979;fill:#f0fdfa;fill-opacity:1"
+         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.245979;fill:#ffffff;fill-opacity:1"
          d="M 26.458334,1.3229162 V 7.937497 h 1.322917 V 1.3229162 Z"
          id="text1-75-3"
          aria-label="I"
          sodipodi:nodetypes="ccccc"
          inkscape:label="i-letter" />
       <path
-         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.251969;fill:#f0fdfa;fill-opacity:1"
+         style="font-weight:bold;font-size:10.5833px;line-height:1.25;font-family:D-DIN;-inkscape-font-specification:'D-DIN Bold';stroke-width:0.251969;fill:#ffffff;fill-opacity:1"
          d="m 31.750001,7.937497 c 1.5875,0 2.645834,-0.6359719 2.645834,-2.004731 0,-1.9640175 -2.203434,-1.6580473 -3.502477,-2.2201928 -0.173498,-0.1311504 -0.20169,-0.2729912 -0.20169,-0.5375744 0,-0.5291665 0.504841,-0.7811315 1.058333,-0.7937497 0.529167,0 1.058333,0.2645832 1.322917,0.7937497 h 1.322917 c -0.0684,-0.6401893 -0.736727,-1.8520826 -2.645834,-1.8520826 -1.477938,0 -2.38125,0.7937497 -2.38125,1.8520826 0,2.741817 3.704167,1.3229162 3.704167,2.9104156 0,0.5291664 -0.529167,0.7937497 -1.322917,0.7937497 -0.529167,0 -1.322917,0 -1.322917,-1.058333 h -1.322916 c 0,1.5874995 1.322916,2.1166659 2.645833,2.1166659 z"
          id="text1-0-8"
          aria-label="S"
@@ -149,6 +149,7 @@
         </dc:subject>
         <dc:date>12-12-2025</dc:date>
         <dc:description>OSIRIS JSON Logo in negative colored version</dc:description>
+        <dc:source>osirisjson.org</dc:source>
       </cc:Work>
     </rdf:RDF>
   </metadata>

@@ -8,6 +8,6 @@ if (!entry) throw new Error('Missing src/content/download/index.mdx');
 const { Content, headings } = await render(entry);
 ---
 
-<SectionPage data={entry.data} headings={headings}>
+<SectionPage entry={entry} headings={headings}>
 	<Content />
 </SectionPage>
