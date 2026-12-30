@@ -1,0 +1,73 @@
+{
+	"$schema": "https://osirisjson.org/schema/v1.0/osiris.schema.json",
+	"version": "1.0.0",
+	"metadata": {
+		"timestamp": "2026-01-10T17:00:00Z",
+		"generator": {
+			"name": "manual",
+			"version": "1.0.0"
+		},
+		"scope": {
+			"name": "Switch and router",
+			"description": "A small example with two network devices and the cable between them. All names and addresses are made up."
+		}
+	},
+	"topology": {
+		"resources": [
+			{
+				"id": "example::router-01",
+				"type": "network.router",
+				"name": "router-01",
+				"description": "Router that connects the office to the internet",
+				"provider": {
+					"name": "custom",
+					"namespace": "osiris.com.example",
+					"native_id": "router-01"
+				},
+				"status": "active",
+				"properties": {
+					"management": {
+						"hostname": "router-01.example.com",
+						"ip_address": "192.0.2.1"
+					}
+				}
+			},
+			{
+				"id": "example::switch-01",
+				"type": "network.switch",
+				"name": "switch-01",
+				"description": "Switch that connects the devices in the office",
+				"provider": {
+					"name": "custom",
+					"namespace": "osiris.com.example",
+					"native_id": "switch-01"
+				},
+				"status": "active",
+				"properties": {
+					"management": {
+						"hostname": "switch-01.example.com",
+						"ip_address": "192.0.2.2"
+					}
+				}
+			}
+		],
+		"connections": [
+			{
+				"id": "router-01-to-switch-01",
+				"type": "physical.ethernet",
+				"source": "example::router-01",
+				"target": "example::switch-01",
+				"direction": "bidirectional",
+				"name": "Router to switch",
+				"properties": {
+					"source_interface": {
+						"name": "GigabitEthernet0/1"
+					},
+					"target_interface": {
+						"name": "GigabitEthernet1/0/24"
+					}
+				}
+			}
+		]
+	}
+}
