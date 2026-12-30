@@ -1,0 +1,86 @@
+---
+// Pictures with a description, one at a time. It never moves by itself, and visitors can also swipe,
+// scroll or use the arrow keys. Without JavaScript only the buttons are missing.
+import type { ImageMetadata } from 'astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import Media from './Media.astro';
+
+interface Props {
+	/** What the pictures have in common, for screen readers. */
+	label: string;
+	slides: {
+		title: string;
+		description: string;
+		/** An empty box keeps its place until the picture is ready. */
+		image?: ImageMetadata;
+		/** What the picture shows. */
+		alt?: string;
+	}[];
+}
+
+const { label, slides } = Astro.props;
+---
+
+<div class="ui-carousel not-content" role="group" aria-label={label} data-carousel>
+	<ul class="ui-carousel-slides" tabindex="0" aria-label={label}>
+		{
+			slides.map(({ title, description, image, alt }) => (
+				<li data-title={title}>
+					<Media zoom={Boolean(image)}>
+						{image ? (
+							<img
+								src={image.src}
+								width={image.width}
+								height={image.height}
+								alt={alt ?? title}
+								loading="lazy"
+							/>
+						) : (
+							<span class="ui-carousel-empty" />
+						)}
+					</Media>
+					<p>
+						<strong>{title}</strong>
+						{description}
+					</p>
+				</li>
+			))
+		}
+	</ul>
+	<div class="ui-carousel-controls">
+		<Button variant="secondary" size="sm" square aria-label="Previous picture" data-step="-1">
+			<Icon name="chevron-left" />
+		</Button>
+		<span aria-live="polite" data-position>{slides[0]?.title}, 1 of {slides.length}</span>
+		<Button variant="secondary" size="sm" square aria-label="Next picture" data-step="1">
+			<Icon name="chevron-right" />
+		</Button>
+	</div>
+</div>
+
+<script>
+	for (const carousel of document.querySelectorAll('[data-carousel]')) {
+		const list = carousel.querySelector('ul')!;
+		const slides = [...list.children] as HTMLElement[];
+		const position = carousel.querySelector('[data-position]')!;
+		const current = () => Math.round(list.scrollLeft / list.clientWidth);
+
+		list.addEventListener(
+			'scroll',
+			() => {
+				const text = `${slides[current()]?.dataset.title}, ${current() + 1} of ${slides.length}`;
+				if (position.textContent !== text) position.textContent = text;
+			},
+			{ passive: true },
+		);
+
+		carousel.addEventListener('click', (event) => {
+			const button = (event.target as Element).closest<HTMLElement>('[data-step]');
+			if (!button) return;
+			// After the last picture comes the first one again.
+			const next = (current() + Number(button.dataset.step) + slides.length) % slides.length;
+			list.scrollTo({ left: next * list.clientWidth });
+		});
+	}
+</script>

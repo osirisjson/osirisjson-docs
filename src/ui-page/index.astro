@@ -8,10 +8,12 @@ import {
 	Breadcrumbs,
 	Button,
 	Card,
+	Carousel,
 	Choice,
 	Collapse,
 	Field,
 	Icon,
+	Media,
 	Modal,
 	Select,
 	Stat,
@@ -20,6 +22,8 @@ import {
 	Table,
 	Tabs,
 } from '../components/ui';
+import logo from '../assets/icons/brand/microsoft.svg';
+import picture from '../assets/hero/home/osiris-json-workflow-still.webp';
 import { readPalette } from '../config/palette';
 import Daisy from './daisyui.astro';
 import * as markdown from './markdown.mdx';
@@ -136,7 +140,29 @@ const states = ['info', 'success', 'warning', 'error'] as const;
 					<Button slot="actions" size="sm" href="/docs/">Read more</Button>
 				</Card>
 				<Card title="Card as a link" level={4} href="/docs/"><p>The whole card is a link.</p></Card>
+				<Card title="Card as a link, with its action" level={4} href="/docs/" action="Read more"
+					><p>The whole card is a link.</p></Card
+				>
+				<Card title="Card with an icon" level={4} icon="network"><p>Text inside the card.</p></Card>
+				<Card title="Card with a logo" level={4} logo={logo}><p>Text inside the card.</p></Card>
 			</div>
+		</section>
+		<section>
+			<h3>Media</h3>
+			<p>Around every image, animation and video. The button opens a larger picture.</p>
+			<Media>
+				<img src={picture.src} width={picture.width} height={picture.height} alt="Example" />
+			</Media>
+		</section>
+		<section>
+			<h3>Carousel</h3>
+			<Carousel
+				label="Example pictures"
+				slides={[
+					{ title: 'First', description: 'With a picture.', image: picture, alt: 'Example' },
+					{ title: 'Second', description: 'The picture is not ready yet.' },
+				]}
+			/>
 		</section>
 		<section>
 			<h3>Field, Select and Choice</h3>

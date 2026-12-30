@@ -1,0 +1,67 @@
+---
+// Gives an image, animation or video the cut corners and the border of the other boxes, and a button
+// that opens it larger. Images on their own line in a Markdown page only get the border and corners.
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+	/** Set to `false` when there is nothing to enlarge. */
+	zoom?: boolean;
+}
+
+const { zoom = true } = Astro.props;
+---
+
+<span class="ui-media not-content">
+	<slot />
+	{
+		zoom && (
+			<>
+				<Button
+					variant="secondary"
+					size="sm"
+					square
+					class="ui-media-zoom"
+					aria-label="Enlarge picture"
+					aria-haspopup="dialog"
+					data-zoom
+				>
+					<Icon name="zoom-in" />
+				</Button>
+				<template>
+					<dialog class="d-modal not-content" aria-label="Enlarged picture">
+						<div class="d-modal-box ui-zoom">
+							<form method="dialog" class="ui-modal-close">
+								<button class="d-btn d-btn-ghost d-btn-sm d-btn-square" aria-label="Close">
+									<Icon name="x" />
+								</button>
+							</form>
+							<div class="ui-zoom-picture" tabindex="0" role="group" aria-label="Picture" />
+						</div>
+						<form method="dialog" class="d-modal-backdrop">
+							<button tabindex="-1" aria-hidden="true">
+								Close
+							</button>
+						</form>
+					</dialog>
+				</template>
+			</>
+		)
+	}
+</span>
+
+<script>
+	document.addEventListener('click', (event) => {
+		const media = (event.target as Element).closest('[data-zoom]')?.closest('.ui-media');
+		const picture = media?.querySelector('picture, img, video');
+		const template = media?.querySelector('template')?.content.querySelector('dialog');
+		if (!picture || !template) return;
+
+		// The window only exists while it is open.
+		const dialog = document.importNode(template, true);
+		dialog.querySelector('.ui-zoom-picture')!.append(picture.cloneNode(true));
+		dialog.addEventListener('close', () => dialog.remove());
+		document.body.append(dialog);
+		dialog.showModal();
+	});
+</script>
