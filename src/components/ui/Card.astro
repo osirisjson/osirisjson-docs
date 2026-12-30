@@ -1,20 +1,46 @@
 ---
+import type { SvgComponent } from 'astro/types';
+import Icon from './Icon.astro';
+
 interface Props {
 	title: string;
 	/** Makes the whole card a link. */
 	href?: string;
+	/** What the link does, such as "Read the guide". Shown at the bottom, with an arrow. */
+	action?: string;
 	/** Heading level, to fit the page around the card. */
 	level?: 2 | 3 | 4;
+	/** An icon from https://lucide.dev/icons/, on the left of the title. */
+	icon?: string;
+	/**
+	 * An SVG file, shown in the text color instead of the title. The title becomes its text for
+	 * screen readers.
+	 */
+	logo?: SvgComponent;
 }
 
-const { title, href, level = 3 } = Astro.props;
+const { title, href, action, level = 3, icon, logo: Logo } = Astro.props;
 const Heading = `h${level}` as 'h2' | 'h3' | 'h4';
+const Name = href ? 'a' : 'span';
 ---
 
 <article class="d-card not-content">
 	<div class="d-card-body">
-		<Heading class="d-card-title">{href ? <a href={href}>{title}</a> : title}</Heading>
+		<Heading class="d-card-title">
+			{icon && <Icon name={icon} />}
+			<Name href={href}>
+				{Logo ? <Logo class="ui-card-logo" role="img" aria-label={title} /> : title}
+			</Name>
+		</Heading>
 		<slot />
+		{
+			action && (
+				<p class="ui-card-action">
+					{action}
+					<Icon name="arrow-right" />
+				</p>
+			)
+		}
 		{
 			Astro.slots.has('actions') && (
 				<div class="d-card-actions">

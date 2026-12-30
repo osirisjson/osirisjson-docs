@@ -292,9 +292,46 @@
 	font-size: var(--sl-text-lg);
 }
 
+/* The icon stays beside the first line of a long title. */
+.d-card-title > .ui-icon {
+	flex-shrink: 0;
+	align-self: flex-start;
+	height: 1lh;
+	color: var(--sl-color-text-accent);
+}
+
+.ui-card-logo {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: 2rem;
+	margin-bottom: 0.75rem;
+	color: var(--sl-color-text);
+}
+
+/* The build only replaces plain colors. This also replaces gradients and styles in the file. */
+.ui-card-logo * {
+	fill: currentColor !important;
+}
+
 .d-card-title a {
 	color: inherit;
 	text-decoration: none;
+}
+
+/* At the bottom of the card, also when the cards beside it have more text. */
+.ui-card-action {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: auto 0 0;
+	padding-top: 1rem;
+	color: var(--sl-color-text-accent);
+}
+
+/* daisyUI stretches paragraphs, which would move the action out of line with the other cards. */
+.d-card-body:has(> .ui-card-action) > p {
+	flex-grow: 0;
 }
 
 /* The whole card opens its link. */
@@ -308,11 +345,131 @@
 	position: relative;
 }
 
+/* One slide at a time, side by side in a list that scrolls. */
+.ui-carousel-slides {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	overflow-x: auto;
+	list-style: none;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.ui-carousel-slides > li {
+	flex: 0 0 100%;
+	min-width: 0;
+	scroll-snap-align: start;
+}
+
+.ui-carousel-slides .ui-media {
+	width: 100%;
+}
+
+/* Every picture has the same shape, so that the text below does not move. */
+.ui-carousel-slides img,
+.ui-carousel-empty {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: contain;
+	background: var(--osirisjson-box-bg);
+}
+
+.ui-carousel-slides p {
+	margin: 1rem 0 0;
+}
+
+.ui-carousel-slides strong {
+	display: block;
+}
+
+.ui-carousel-controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 1rem;
+	font-size: var(--sl-text-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ui-carousel-slides {
+		scroll-behavior: smooth;
+	}
+}
+
+@media (scripting: none) {
+	.ui-carousel-slides {
+		scrollbar-width: auto;
+	}
+
+	.ui-carousel-controls {
+		display: none;
+	}
+}
+
+/* Images, animations and videos. In Markdown, the paragraph of an image is its frame. */
+.ui-media,
+.hero > .hero-html,
+.sl-markdown-content p:has(> img:only-child) {
+	display: block;
+	box-sizing: border-box;
+	width: fit-content;
+	max-width: 100%;
+}
+
+:is(.ui-media, .hero > .hero-html) :is(img, video),
+.sl-markdown-content p > img:only-child {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.ui-media > .ui-media-zoom {
+	position: absolute;
+	inset-block-start: 0.5rem;
+	inset-inline-end: 0.5rem;
+	z-index: 1;
+}
+
+/* Readable on every picture. */
+.ui-media > .ui-media-zoom:not(:hover) {
+	background: var(--sl-color-bg);
+	color: var(--sl-color-white);
+}
+
+@media (scripting: none) {
+	.ui-media > .ui-media-zoom {
+		display: none;
+	}
+}
+
+.d-modal-box.ui-zoom {
+	width: fit-content;
+	max-width: calc(100vw - 2rem);
+	padding: 3.5rem 1rem 1rem;
+}
+
+.ui-zoom-picture {
+	overflow: auto;
+}
+
+/* Wider than a phone, so that small text is readable. Visitors scroll to see the rest. */
+.ui-zoom-picture :is(img, video) {
+	display: block;
+	width: auto;
+	min-width: 60rem;
+	max-width: 100%;
+	height: auto;
+}
+
 /*
- * Cards, notices, buttons and fields, also those in Markdown pages: the top left and bottom right corners
+ * Cards, notices, buttons, fields and images, also those in Markdown pages: the top left and bottom right corners
  * are cut off diagonally. The ::after draws the 1px border along the cuts.
  */
-:where(.d-alert, .d-card, .starlight-aside, .card, .sl-link-card) {
+:where(.d-alert, .d-card, .starlight-aside, .card, .sl-link-card),
+:where(.ui-media, .hero-html, .sl-markdown-content p:has(> img:only-child)) {
 	--ui-cut-border: var(--sl-color-hairline);
 }
 
@@ -330,6 +487,7 @@
 
 :is(.d-alert, .d-card, .starlight-aside, .card, .sl-link-card, .sl-link-button),
 :is(.ui-control, .d-toggle, label.d-input),
+:is(.ui-media, .hero-html, .sl-markdown-content p:has(> img:only-child)),
 .d-btn:not(.d-btn-circle, .d-join-item) {
 	--ui-cut: 0.5rem;
 	border: 1px solid var(--ui-cut-border);
@@ -350,13 +508,14 @@
 }
 
 :where(.d-alert, .d-card, .starlight-aside, .card, .sl-link-card, .sl-link-button, .d-btn),
-:where(.ui-control) {
+:where(.ui-control, .ui-media, .hero-html, .sl-markdown-content p:has(> img:only-child)) {
 	position: relative;
 }
 
 /* Two triangles, cut by the shape above. This way the line is 1px wide at every size. */
 :is(.d-alert, .d-card, .starlight-aside, .card, .sl-link-card, .sl-link-button)::after,
 :is(.ui-control, .d-toggle, label.d-input)::after,
+:is(.ui-media, .hero-html, .sl-markdown-content p:has(> img:only-child))::after,
 .d-btn:not(.d-btn-circle, .d-join-item, input)::after {
 	--ui-cut-line: calc(var(--ui-cut) + var(--ui-cut-width, 1.414px));
 	content: '';
@@ -478,6 +637,13 @@
 .d-stat-title,
 .d-stat-desc {
 	color: var(--sl-color-gray-3);
+}
+
+/* The page behind a window is blurred, as it is behind an enlarged Mermaid diagram. */
+.d-modal {
+	background: var(--sl-color-backdrop-overlay);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
 }
 
 .d-modal-box {
