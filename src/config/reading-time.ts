@@ -7,6 +7,6 @@ export function readingTime(markdown: string): number {
 		.replace(/^(import|export) .*$/gm, ' ')
 		.replace(/<[^>]*>/g, ' ')
 		.replace(/\]\([^)]*\)/g, ' ')
-		.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu);
+		.match(/[\p{L}\p{N}][\p{L}\p{N}'\u2019.-]*/gu);
 	return Math.max(1, Math.round((words?.length ?? 0) / wordsPerMinute));
 }

@@ -52,7 +52,7 @@ Use the matrix below to find the right entry point.
 
 | If you are                                    | Reference URI                                                                                                                    | Will help you                                                                                         |
 | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| **New to OSIRIS JSON**                             | [OSIRIS-ADG-1.0](https://github.com/osirisjson/osiris/tree/main/docs/guidelines/v1.0/OSIRIS-ARCHITECTURE.md)                     | Understand the “why”, ecosystem boundaries and non-negotiable rules                                   |
+| **New to OSIRIS JSON**                             | [OSIRIS-ADG-1.0](https://github.com/osirisjson/osiris/tree/main/docs/guidelines/v1.0/OSIRIS-ARCHITECTURE.md)                     | Understand the "why", ecosystem boundaries and non-negotiable rules                                   |
 | Implementing validation logic (rules)         | [OSIRIS-ADG-VL-1.0](https://github.com/osirisjson/osiris/tree/main/docs/guidelines/v1.0/OSIRIS-VALIDATION-LEVELS.md)             | Understand structural/semantic/domain validation and how to add or evolve rules safely                |
 | Working on OSIRIS JSON Producers (vendor integration)    | [OSIRIS-ADG-PR-1.0](https://github.com/osirisjson/osiris/tree/main/docs/guidelines/v1.0/OSIRIS-PRODUCER-GUIDELINES.md)           | Map vendor/platform data into OSIRIS JSON consistently (IDs, resources, relationships, fixtures)           |
 | Working on editor features (VS Code/VSCodium) | [OSIRIS-ADG-EI-1.0](https://github.com/osirisjson/osiris/tree/main/docs/guidelines/v1.0/OSIRIS-EDITOR-INTEGRATION-GUIDELINES.md) | Consume `@osirisjson/core` diagnostics, implement UX patterns and keep editor performance predictable |
@@ -60,7 +60,7 @@ Use the matrix below to find the right entry point.
 | Working on the CLI                            | [OSIRIS-ADG-TLB-CLI-1.0](https://github.com/osirisjson/osiris-toolbox/tree/main/docs/guidelines/v1.0/OSIRIS-TOOLBOX-CLI.md)      | Understand command orchestration, output formats and CI-friendly behaviors                            |
 | Working on validation engine internals        | [OSIRIS-ADG-TLB-CORE-1.0](https://github.com/osirisjson/osiris-toolbox/tree/main/docs/guidelines/v1.0/OSIRIS-TOOLBOX-CORE.md)    | Understand schema loading, rule execution pipeline, diagnostics model and performance constraints     |
 | Working on OSIRIS JSON Producers SDK internals             | [OSIRIS-ADG-PR-SDK-1.0](https://github.com/osirisjson/osiris-producers/tree/main/docs/guidelines/v1.0/OSIRIS-PRODUCER-SDK.md)    | Understand OSIRIS JSON Producers base classes, mapping helpers, ID strategy and shared utilities                   |
-| Unsure where your change belongs              | Section “Repository boundaries” in this document                                                                                 | Choose the correct repo/package to avoid duplication and dependency violations                        |
+| Unsure where your change belongs              | Section "Repository boundaries" in this document                                                                                 | Choose the correct repo/package to avoid duplication and dependency violations                        |
 | Working on the spec/schema itself             | [OSIRIS JSON specification](https://github.com/osirisjson/osiris/tree/main/specification/v1.0/OSIRIS-JSON-v1.0.md)               | Understand the OSIRIS JSON spec, schema and normative examples                                             |
 | Contributing rules & governance               | [OSIRIS JSON community](/docs/community/contributing/)                                                        | Understand how you can contribute to OSIRIS JSON                                                           |
 
@@ -107,33 +107,33 @@ OSIRIS JSON generated documents are standard **JSON** files and are expected to 
 
 ```text
 osirisjson/
-├── .github
-│   ├── ISSUE_TEMPLATE/
-│   ├── workflows/
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   ├── CODE_OF_CONDUCT.md
-│   ├── COMMUNITY_GUIDE.md
-│   ├── FUNDING.yml
-│   ├── GOVERNANCE.md
-│   ├── MEMBERS.md
-│   ├── README.md
-│   ├── SECURITY.md
-│   └── SUPPORT.md
-├── osiris                      # Canonical specification, schema sources, guidelines and normative examples
-├── osiris-toolbox              # NPM packages: core validation, IDEs/tooling SDK and CLI
-│   ├── core
-│   ├── sdk
-│   └── cli
-├── osiris-producers            # OSIRIS JSON Producers SDK + vendor-specific OSIRIS JSON Producers (parsers/exporters)
-├── osiris-editor-integrations  # Editor integrations (VS Code/VSCodium today; others later)
-└── osiris-mcp                  # Future MCP server
+|-- .github
+|   |-- ISSUE_TEMPLATE/
+|   |-- workflows/
+|   |-- PULL_REQUEST_TEMPLATE.md
+|   |-- CODE_OF_CONDUCT.md
+|   |-- COMMUNITY_GUIDE.md
+|   |-- FUNDING.yml
+|   |-- GOVERNANCE.md
+|   |-- MEMBERS.md
+|   |-- README.md
+|   |-- SECURITY.md
+|   `-- SUPPORT.md
+|-- osiris                      # Canonical specification, schema sources, guidelines and normative examples
+|-- osiris-toolbox              # NPM packages: core validation, IDEs/tooling SDK and CLI
+|   |-- core
+|   |-- sdk
+|   `-- cli
+|-- osiris-producers            # OSIRIS JSON Producers SDK + vendor-specific OSIRIS JSON Producers (parsers/exporters)
+|-- osiris-editor-integrations  # Editor integrations (VS Code/VSCodium today; others later)
+`-- osiris-mcp                  # Future MCP server
 ```
 
 #### 2.1.2 Repository responsibilities
 
 | osiris                                                           | osiris-toolbox                                                                                                        | osiris-producers                                                                                                               | osiris-editor-integrations                                               | .github                                                     | osiris-mcp                                                                   |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Canonical OSIRIS JSON specification aligned to released versions | OSIRIS JSON Core validation engine (structural, semantic and domain validation)                                       | Vendor-specific OSIRIS JSON Producers implementations (e.g. Cisco NX-OS, Azure)                                                             | Real-time OSIRIS JSON validation powered by the shared validation engine | -                                                           | Community health files, contribution templates and security/support policies | MCP server implementation for automation and ecosystem integrations |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Canonical OSIRIS JSON specification aligned to released versions | OSIRIS JSON Core validation engine (structural, semantic and domain validation)                                       | Vendor-specific OSIRIS JSON Producers implementations (e.g. Cisco NX-OS, Azure)                                                             | Real-time OSIRIS JSON validation powered by the shared validation engine | Community health files, contribution templates and security/support policies | MCP server implementation for automation and ecosystem integrations |
 | Canonical OSIRIS JSON core schema aligned to released versions   | OSIRIS JSON Schema validation with enhanced, user-friendly error reporting                                            | Shared OSIRIS JSON Producers utilities and fixtures where vendor-specific reuse is needed                                                   | Schema-aware autocomplete and navigation                                 | Standardized issue and PR workflows across all repositories | -                                                                            |
 | Docs and guidelines to support development and project grow      | Shared error model and diagnostics format consumed by CLI and editor integrations                                     | Integration and regression test suites for each of the OSIRIS JSON Producers                                                                            | Rich diagnostics with actionable messages and quick fixes                | -                                                           | -                                                                            |
 | Normative examples referenced by the specification               | OSIRIS JSON TypeScript SDK for OSIRIS JSON Consumers such as IDEs and tooling (document types, diagnostic utilities, integration helpers) | OSIRIS JSON Producers SDK for transport primitives, normalization helpers, ID generation and shared OSIRIS JSON Producers patterns | Future integrations (e.g. draw.io export/preview workflows)              | -                                                           | -                                                                            |
@@ -200,7 +200,7 @@ The OSIRIS JSON Producers repository contains first-party OSIRIS JSON Producers 
 
 **Command contract:**
 `osirisjson-producer <vendor> [subcommand] [flags]`
-The osirisjson-producer CLI is designed as a dispatcher. Vendor backends are treated as interchangeable executables and **MAY** be implemented in any language (Go, C, Rust, etc.), provided they are invoked by the dispatcher, emit a valid OSIRIS JSON document and follow the tool’s standard behavior (stdout for the document, stderr for diagnostics, exit codes).
+The osirisjson-producer CLI is designed as a dispatcher. Vendor backends are treated as interchangeable executables and **MAY** be implemented in any language (Go, C, Rust, etc.), provided they are invoked by the dispatcher, emit a valid OSIRIS JSON document and follow the tool's standard behavior (stdout for the document, stderr for diagnostics, exit codes).
 
 #### 2.3.1 OSIRIS JSON Producers SDK for Go
 
@@ -221,7 +221,7 @@ The purpose is to provide reusable Go building blocks for building vendor-specif
 #### 2.4.1 The "forbidden direction" rule
 
 OSIRIS JSON packages are layered to prevent circular dependencies and to keep the validation engine portable.
-Dependencies **MUST** only flow “down” towards more foundational layers.
+Dependencies **MUST** only flow "down" towards more foundational layers.
 
 - `@osirisjson/core` **MUST NOT** depend on `@osirisjson/sdk`, `@osirisjson/cli`, `osiris-producers`, or any editor integration.
 - `@osirisjson/cli` **MAY** depend on `@osirisjson/core`.
@@ -281,7 +281,7 @@ OSIRIS JSON versioning is designed to keep the ecosystem compatible while allowi
 - OSIRIS JSON Producers and extensions **SHOULD** declare which OSIRIS JSON `MAJOR` they support (documentation and/or package metadata)
 - Breaking changes to diagnostic shapes, rule identifiers, or CLI contract **MUST** be a toolbox `MAJOR` bump
 
-**Rationale:** a stable major alignment prevents ecosystem “split brain” where OSIRIS JSON Producers, editors and CI disagree on what “valid” means.
+**Rationale:** a stable major alignment prevents ecosystem "split brain" where OSIRIS JSON Producers, editors and CI disagree on what "valid" means.
 
 ---
 
@@ -302,7 +302,7 @@ The OSIRIS JSON **canonical toolbox** (validation engine + CLI + reference SDK) 
 The main drivers are **ecosystem alignment** and **code reuse**:
 
 - IDEs like VS Code/VSCodium extensions run on Node: sharing diagnostics/schema/validation logic is direct
-- One runtime for CLI + core + editor integrations reduces “split brain” behavior and duplication
+- One runtime for CLI + core + editor integrations reduces "split brain" behavior and duplication
 - NPM makes SemVer alignment and dependency composition straightforward for an ecosystem.
 - TypeScript provides strong typing for diagnostics, rule APIs and SDK builders without sacrificing iteration speed.
 
@@ -319,7 +319,7 @@ This does not change OSIRIS JSON interoperability: OSIRIS JSON Producers still e
 
 #### Two SDKs by audience
 
-To avoid mixing concerns, OSIRIS JSON treats “SDK” as audience-specific:
+To avoid mixing concerns, OSIRIS JSON treats "SDK" as audience-specific:
 
 - **Tooling SDK (TypeScript):** aligns with `@osirisjson/core` contracts and editor integrations (`@osirisjson/sdk` in the toolbox).
 - **OSIRIS JSON Producers/acquisition SDK (Go):** lives with OSIRIS JSON Producers written in Go and provides transport and normalization helpers for building exporters at scale.
@@ -336,7 +336,7 @@ To avoid mixing concerns, OSIRIS JSON treats “SDK” as audience-specific:
 | Build complexity for contributors                         | Low                        | Medium                                      | Low                    | High                    |
 | Ecosystem reach for infra scripting                       | High                       | High                                        | Very high              | Medium                  |
 | Cross-platform UX                                         | High                       | High                                        | Medium (env friction)  | Medium/High             |
-| Best fit for “canonical shared validator”                 | Yes                        | Possible (but defeats editor/runtime reuse) | Possible               | Possible                |
+| Best fit for "canonical shared validator"                 | Yes                        | Possible (but defeats editor/runtime reuse) | Possible               | Possible                |
 
 **Conclusion:**
 TypeScript/NPM remains the most pragmatic choice for the **canonical toolbox** because it maximizes reuse across CLI+core+editor integrations with the lowest contributor friction. Go for OSIRIS JSON Producers remain first-class providing strong performance in complex scenarios generating large snapshots.
@@ -546,7 +546,7 @@ A **diagnostic** represents a single validation finding emitted by `@osirisjson/
 |---|---|
 | `range` | Document range `{start,end}` with `{line,character}` when source text is available (0-based, LSP-style recommended). |
 | `rule` | Implementation-defined rule key (optional). `code` remains the primary contract identifier. |
-| `related` | Related locations for cross-reference issues (e.g. “also referenced here”). |
+| `related` | Related locations for cross-reference issues (e.g. "also referenced here"). |
 | `fix` | Structured quick-fix metadata (only when safe, deterministic and non-destructive). |
 
 **Example (illustrative, not normative):**
@@ -712,8 +712,8 @@ OSIRIS JSON tooling must remain reliable on **large documents** and in **interac
 | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Validation **SHOULD** be linear-time where possible (single-pass indexing + lookups).                                       | `@osirisjson/core` should build indexes once (e.g. `id` > `location`) and reuse them across checks.                                             |
 | Schema loading **MUST** be available offline/local and **SHOULD** be cached (no network dependency during validation runs). | OSIRIS JSON Consumers **MAY** resolve `$schema` via local cache/bundled schema; the canonical endpoint remains authoritative for versioned resolution.      |
-| Editors **MUST** debounce validation and **MUST NOT** block the UI thread.                                                  | Prefer incremental parsing, background workers and “validate-on-idle” strategies for large documents.                                           |
-| Diagnostics emission **SHOULD** be bounded and predictable (avoid flooding).                                                | Cap repeated errors (e.g. “first `N` occurrences”), group similar findings and prefer high-signal messages.                                     |
+| Editors **MUST** debounce validation and **MUST NOT** block the UI thread.                                                  | Prefer incremental parsing, background workers and "validate-on-idle" strategies for large documents.                                           |
+| Diagnostics emission **SHOULD** be bounded and predictable (avoid flooding).                                                | Cap repeated errors (e.g. "first `N` occurrences"), group similar findings and prefer high-signal messages.                                     |
 | OSIRIS JSON Producers **SHOULD** support partitioning for very large infrastructures.                                                   | OSIRIS JSON Producers **MAY** split exports by logical boundaries (region, account, environment, site). `metadata.scope` **MUST** make boundaries explicit. |
 
 ---
@@ -727,8 +727,8 @@ OSIRIS JSON is an interchange format. It **MUST** be safe to share under control
 | Data minimization       | OSIRIS JSON Producers **SHOULD** include only the minimum data required for the intended use case.                                                                | Organizations **SHOULD** classify exports (e.g. `prod` vs `dev`, `audience`, `retention`) according to internal policy.        |
 | No secrets in documents | OSIRIS JSON documents **MUST NOT** contain credentials, secrets, or authentication material (passwords, tokens, API keys, private keys, secret keys). | Apply access controls, encryption at rest and retention policies aligned to classification.                                    |
 | Redaction and detection | OSIRIS JSON Producers **MUST** exclude known secret-bearing fields and **SHOULD** scan for common credential patterns before emission.                            | Treat OSIRIS JSON snapshots as potentially sensitive: restrict sharing, log access and rotate credentials if exposure is suspected. |
-| Safe failure behavior   | OSIRIS JSON Producers **SHOULD** fail the export or emit a clear error if credentials are detected.                                                               | Prefer “fail closed” for regulated environments; document redaction strategy and limitations.                                  |
-| Document intent         | OSIRIS JSON Producers **SHOULD** document intended audience and purpose using `metadata.scope` (or equivalent descriptive metadata).                              | Use scope to support automated policies (e.g. forbid publishing “prod” exports to public locations).                           |
+| Safe failure behavior   | OSIRIS JSON Producers **SHOULD** fail the export or emit a clear error if credentials are detected.                                                               | Prefer "fail closed" for regulated environments; document redaction strategy and limitations.                                  |
+| Document intent         | OSIRIS JSON Producers **SHOULD** document intended audience and purpose using `metadata.scope` (or equivalent descriptive metadata).                              | Use scope to support automated policies (e.g. forbid publishing "prod" exports to public locations).                           |
 
 ---
 
