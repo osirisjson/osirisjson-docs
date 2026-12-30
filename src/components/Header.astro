@@ -1,19 +1,20 @@
 ---
 // The header. On desktop it has two rows:
-//   1. logo, search, then Blog, GitHub, Download and the theme button
-//   2. the sections of the OSIRIS JSON website, from src/config/nav.ts
-// On small screens only the logo and search are here. The rest is in MobileMenuFooter.astro.
+//   1. logo, search, then Blog, Community, GitHub and the theme button
+//   2. the main menu, from src/config/nav.ts
+// On small screens it has one row: logo, search, theme button and Starlight's menu button.
+// The links are in MobileNav.astro.
 import Search from 'virtual:starlight/components/Search';
 
 import NavDropdown from './NavDropdown.astro';
+import NavLink from './NavLink.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { isCurrentSection, navEntries, topLinks, type NavLinkEntry } from '../config/nav';
+import { isCurrentSection, navEntries, topLinks, type NavEntry } from '../config/nav';
 import logoForDark from '../assets/logo/osirisjson-logo-color-negative.svg';
 import logoForLight from '../assets/logo/osirisjson-logo-color-positive.svg';
 
 const { siteTitleHref } = Astro.locals.starlightRoute;
-const current = (entry: NavLinkEntry) =>
-	isCurrentSection(entry, Astro.url.pathname) ? 'true' : undefined;
+const isCurrent = (entry: NavEntry) => isCurrentSection(entry, Astro.url.pathname);
 ---
 
 <div class="osirisjson-header">
@@ -34,18 +35,14 @@ const current = (entry: NavLinkEntry) =>
 		<div class="search-wrapper print:hidden">
 			<Search />
 		</div>
-		<div class="header-actions sl-hidden md:sl-flex print:hidden">
+		<div class="header-actions sl-flex print:hidden">
 			{
 				topLinks.map((entry) => (
-					<a
-						href={entry.href}
-						target={entry.target}
-						rel={entry.target === '_blank' ? 'noopener noreferrer' : undefined}
-						class="nav-link nav-underline"
-						aria-current={current(entry)}
-					>
-						{entry.label}
-					</a>
+					<NavLink
+						{...entry}
+						current={isCurrent(entry)}
+						class="nav-link nav-underline sl-hidden md:sl-block"
+					/>
 				))
 			}
 			<ThemeToggle />
@@ -55,11 +52,9 @@ const current = (entry: NavLinkEntry) =>
 		{
 			navEntries.map((entry) =>
 				entry.type === 'dropdown' ? (
-					<NavDropdown label={entry.label} groups={entry.groups} align={entry.align} />
+					<NavDropdown entry={entry} current={isCurrent(entry)} />
 				) : (
-					<a href={entry.href} class="nav-link nav-underline" aria-current={current(entry)}>
-						{entry.label}
-					</a>
+					<NavLink {...entry} current={isCurrent(entry)} class="nav-link nav-underline" />
 				),
 			)
 		}

@@ -1,42 +1,103 @@
 ---
+// The theme button. Its icon shows the choice of the visitor, or their device while the theme
+// follows the device. The dropdown, which opens like the menus, has the choices.
+// ThemeProvider.astro applies the saved choice when a page opens.
 import Icon from './ui/Icon.astro';
 
-interface Props {
-	class?: string;
-}
+const panelId = 'theme-choices';
+// The device is a phone on small screens and a monitor on wide ones.
+const themes = [
+	{ value: 'light', label: 'Light', icons: [{ name: 'sun' }] },
+	{ value: 'dark', label: 'Dark', icons: [{ name: 'moon' }] },
+	{
+		value: 'system',
+		label: 'Device',
+		icons: [
+			{ name: 'smartphone', class: 'md:sl-hidden' },
+			{ name: 'monitor', class: 'sl-hidden md:sl-block' },
+		],
+	},
+];
 ---
 
-<button
-	type="button"
-	class:list={['theme-toggle', Astro.props.class]}
-	data-theme-toggle
-	aria-label="Light theme"
-	aria-pressed="false"
-	title="Switch between dark and light"
->
-	<Icon name="sun-moon" />
-</button>
+<div class="theme-toggle nav-dropdown align-end" data-nav-dropdown data-theme-toggle>
+	<button
+		type="button"
+		class="theme-toggle-trigger"
+		aria-label="Theme"
+		aria-expanded="false"
+		aria-controls={panelId}
+	>
+		{
+			themes.map(({ value, icons }) => (
+				<span class={`icon-${value}`}>
+					{icons.map((icon) => (
+						<Icon {...icon} />
+					))}
+				</span>
+			))
+		}
+	</button>
+	<div class="nav-dropdown-panel" id={panelId}>
+		<div class="nav-dropdown-panel-inner" role="group" aria-label="Theme">
+			{
+				themes.map(({ value, label, icons }) => (
+					<button type="button" data-theme-choice={value} aria-pressed="false">
+						{icons.map((icon) => (
+							<Icon {...icon} />
+						))}
+						{label}
+					</button>
+				))
+			}
+		</div>
+	</div>
+</div>
 
 <script>
-	const root = document.documentElement;
-	const buttons = document.querySelectorAll('[data-theme-toggle]');
+	import { setOpen } from './dropdown';
 
-	const showState = () => {
-		const isLight = root.dataset.theme === 'light';
-		buttons.forEach((button) => button.setAttribute('aria-pressed', String(isLight)));
+	const key = 'starlight-theme';
+	const toggles = document.querySelectorAll<HTMLElement>('[data-theme-toggle]');
+
+	const savedChoice = () => {
+		try {
+			const saved = localStorage.getItem(key);
+			return saved === 'light' || saved === 'dark' ? saved : 'system';
+		} catch {
+			return 'system';
+		}
+	};
+	const showChoice = (choice: string) =>
+		toggles.forEach((toggle) => {
+			toggle.dataset.choice = choice;
+			toggle
+				.querySelectorAll<HTMLElement>('[data-theme-choice]')
+				.forEach((button) =>
+					button.setAttribute('aria-pressed', String(button.dataset.themeChoice === choice)),
+				);
+		});
+
+	const choose = (choice: string) => {
+		try {
+			if (choice === 'system') localStorage.removeItem(key);
+			else localStorage.setItem(key, choice);
+		} catch {
+			// The choice then lasts until the next page.
+		}
+		const deviceTheme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		document.documentElement.dataset.theme = choice === 'system' ? deviceTheme : choice;
+		showChoice(choice);
 	};
 
-	buttons.forEach((button) =>
-		button.addEventListener('click', () => {
-			root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-			try {
-				localStorage.setItem('starlight-theme', root.dataset.theme);
-			} catch {
-				// The choice then lasts until the next page.
-			}
-		}),
+	toggles.forEach((toggle) =>
+		toggle.querySelectorAll<HTMLElement>('[data-theme-choice]').forEach((button) =>
+			button.addEventListener('click', () => {
+				choose(button.dataset.themeChoice!);
+				toggle.querySelector('button')?.focus();
+				setOpen(toggle, false);
+			}),
+		),
 	);
-	showState();
-	// The theme also changes with the visitor's device.
-	new MutationObserver(showState).observe(root, { attributeFilter: ['data-theme'] });
+	showChoice(savedChoice());
 </script>

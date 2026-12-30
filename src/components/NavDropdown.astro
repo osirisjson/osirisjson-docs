@@ -1,48 +1,37 @@
 ---
-import type { NavGroup } from '../config/nav';
+import type { NavDropdownEntry } from '../config/nav';
+import NavLink from './NavLink.astro';
 import Icon from './ui/Icon.astro';
 
 interface Props {
-	label: string;
-	groups: NavGroup[];
-	align?: 'start' | 'end';
-	class?: string;
+	entry: NavDropdownEntry;
+	current?: boolean;
 }
 
-const { label, groups, align = 'start', class: className } = Astro.props;
+const { entry, current } = Astro.props;
+const panelId = `menu-${entry.label.toLowerCase()}`;
 ---
 
-<div
-	class="nav-dropdown"
-	class:list={[className, align === 'end' && 'align-end']}
-	data-nav-dropdown
->
+<div class:list={['nav-dropdown', entry.align === 'end' && 'align-end']} data-nav-dropdown>
 	<button
-		class="nav-dropdown-trigger nav-underline"
+		class:list={['nav-dropdown-trigger nav-underline', current && 'is-current']}
 		type="button"
-		aria-haspopup="true"
 		aria-expanded="false"
+		aria-controls={panelId}
 	>
-		<span>{label}</span>
+		<span>{entry.label}</span>
 		<Icon name="chevron-down" class="chevron" />
 	</button>
-	<div class="nav-dropdown-panel">
+	<div class="nav-dropdown-panel" id={panelId}>
 		<div class="nav-dropdown-panel-inner">
 			{
-				groups.map((group, i) => (
+				entry.groups.map((group, i) => (
 					<div class:list={[i > 0 && 'group-divider']}>
 						{group.title && <p class="group-title">{group.title}</p>}
-						<ul>
+						<ul aria-label={group.title}>
 							{group.items.map((item) => (
 								<li>
-									<a
-										href={item.href}
-										target={item.target}
-										rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
-										class="nav-underline"
-									>
-										{item.label}
-									</a>
+									<NavLink {...item} class="nav-underline" />
 								</li>
 							))}
 						</ul>
@@ -54,75 +43,5 @@ const { label, groups, align = 'start', class: className } = Astro.props;
 </div>
 
 <script>
-	const CLOSE_DELAY_MS = 500;
-
-	const initNavDropdowns = () => {
-		const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dropdown]'));
-		const closeTimers = new WeakMap<Element, ReturnType<typeof setTimeout>>();
-
-		const open = (dropdown: Element) => {
-			const timer = closeTimers.get(dropdown);
-			if (timer) clearTimeout(timer);
-			dropdown.classList.add('is-open');
-			dropdown.querySelector('button')?.setAttribute('aria-expanded', 'true');
-		};
-
-		const closeImmediately = (dropdown: Element) => {
-			const timer = closeTimers.get(dropdown);
-			if (timer) clearTimeout(timer);
-			dropdown.classList.remove('is-open');
-			dropdown.querySelector('button')?.setAttribute('aria-expanded', 'false');
-		};
-
-		const closeWithDelay = (dropdown: Element) => {
-			const timer = closeTimers.get(dropdown);
-			if (timer) clearTimeout(timer);
-			closeTimers.set(
-				dropdown,
-				setTimeout(() => closeImmediately(dropdown), CLOSE_DELAY_MS),
-			);
-		};
-
-		dropdowns.forEach((dropdown) => {
-			const trigger = dropdown.querySelector('button');
-
-			dropdown.addEventListener('mouseenter', () => {
-				dropdowns.forEach((other) => other !== dropdown && closeImmediately(other));
-				open(dropdown);
-			});
-			dropdown.addEventListener('mouseleave', () => closeWithDelay(dropdown));
-			// The keyboard moved on to another link.
-			dropdown.addEventListener('focusout', (event) => {
-				const next = event.relatedTarget;
-				if (next instanceof Node && !dropdown.contains(next)) closeImmediately(dropdown);
-			});
-
-			trigger?.addEventListener('click', () => {
-				const isOpen = dropdown.classList.contains('is-open');
-				dropdowns.forEach((other) => other !== dropdown && closeImmediately(other));
-				if (isOpen) closeImmediately(dropdown);
-				else open(dropdown);
-			});
-		});
-
-		document.addEventListener('click', (event) => {
-			dropdowns.forEach((dropdown) => {
-				if (!dropdown.contains(event.target as Node)) closeImmediately(dropdown);
-			});
-		});
-
-		document.addEventListener('keydown', (event) => {
-			if (event.key !== 'Escape') return;
-			dropdowns.forEach((dropdown) => {
-				if (dropdown.contains(document.activeElement)) dropdown.querySelector('button')?.focus();
-				closeImmediately(dropdown);
-			});
-		});
-	};
-
-	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', initNavDropdowns, { once: true });
-	} else {
-		initNavDropdowns();
-	}
+	import './dropdown';
 </script>
