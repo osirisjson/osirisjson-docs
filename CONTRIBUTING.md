@@ -78,7 +78,7 @@ which are Markdown files that can also use components.
 | --------------------------------- | --------------------------------------------------------------- |
 | `src/content/docs/`               | OSIRIS JSON Documentation                                       |
 | `src/content/home/`               | The OSIRIS JSON homepage and the 404 page                       |
-| `src/content/` (other folders)    | The other sections of the OSIRIS JSON website, one folder each              |
+| `src/content/` (other folders)    | The other sections of the OSIRIS JSON website, one folder each  |
 | `src/assets/`                     | Images used in pages                                            |
 | `src/components/`                 | Header, footer, sidebar and other interface parts               |
 | `src/config/sidebar.ts`           | The sidebar menu, and the order of previous and next page links |

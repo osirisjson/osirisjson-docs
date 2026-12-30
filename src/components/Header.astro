@@ -57,11 +57,7 @@ const current = (entry: NavLinkEntry) =>
 				entry.type === 'dropdown' ? (
 					<NavDropdown label={entry.label} groups={entry.groups} align={entry.align} />
 				) : (
-					<a
-						href={entry.href}
-						class="nav-link nav-underline"
-						aria-current={current(entry)}
-					>
+					<a href={entry.href} class="nav-link nav-underline" aria-current={current(entry)}>
 						{entry.label}
 					</a>
 				),
